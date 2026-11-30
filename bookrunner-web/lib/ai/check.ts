@@ -11,7 +11,7 @@
 
 import type { AnalyzeInput, Firm, ISODate, ModelSuggestion, PersonRef, Quoted, Suggestion } from "../contracts";
 import { resolveDate } from "../dates";
-import { resolveFirm } from "../firms/resolve";
+import { resolveFirmText } from "../firms/catalog";
 import { matchPerson } from "./match";
 
 export interface CheckContext {
@@ -30,17 +30,6 @@ const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 export function quoteFound(note: string, quote: string | null | undefined): boolean {
   if (!quote || !norm(quote)) return false;
   return norm(note).includes(norm(quote));
-}
-
-type FirmResult = { kind: "match"; id: string } | { kind: "unclear" };
-
-function firmFor(text: string, userFirms: Firm[]): FirmResult {
-  const builtIn = resolveFirm(text);
-  if (builtIn.kind === "match") return { kind: "match", id: builtIn.firm.id };
-  if (builtIn.kind === "ambiguous") return { kind: "unclear" };
-  const key = text.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const mine = userFirms.filter((f) => [f.name, ...f.aliases].some((a) => a.toLowerCase().replace(/[^a-z0-9]/g, "") === key));
-  return mine.length === 1 ? { kind: "match", id: mine[0].id } : { kind: "unclear" };
 }
 
 export function checkSuggestions(model: ModelSuggestion[], ctx: CheckContext): Suggestion[] {
@@ -85,7 +74,7 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
   };
 
   // Keeps only the optional fields whose quote is in the note, and works out the firm.
-  const keepFound = (fields: Fields, prefix: string): { kept: Fields; firmId: string | null } => {
+  const keepFound = (fields: Fields, prefix: string, knownGroup: string | null = null): { kept: Fields; firmId: string | null } => {
     const kept: Fields = {};
     for (const key of OPTIONAL_FIELDS) {
       const value = fields[key];
@@ -96,8 +85,9 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
     }
     let firmId: string | null = null;
     if (kept.firm) {
-      const firm = firmFor(kept.firm.value, ctx.userFirms);
-      if (firm.kind === "match") firmId = firm.id;
+      // Ambiguous shorthand, a typo or an unknown firm all become a question.
+      const firm = resolveFirmText(kept.firm.value, kept.group?.value ?? knownGroup, ctx.userFirms);
+      if (firm.kind === "match") firmId = firm.firm.id;
       else needsAnswer = true;
     }
     return { kept, firmId };
@@ -127,7 +117,8 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
     }
     case "update_person": {
       requiredPerson("person", m.person);
-      const { kept, firmId } = keepFound(m.set as Fields, "set.");
+      const current = "existingId" in m.person ? ctx.people.find((p) => p.id === (m.person as { existingId: string }).existingId) : undefined;
+      const { kept, firmId } = keepFound(m.set as Fields, "set.", current?.group ?? null);
       if (Object.keys(kept).length === 0) requiredOk = false; // nothing left to change
       body = { kind: m.kind, person: m.person, set: kept, ...(kept.firm ? { firmId } : {}) };
       break;
