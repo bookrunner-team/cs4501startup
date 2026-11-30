@@ -1,0 +1,39 @@
+{
+  "key": "eba008b0c32ed8fe",
+  "note": "follow up w/ Ben Kim in 2 wks",
+  "writtenOn": "2026-12-28",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.173Z",
+  "people": {
+    "18a04887-f6db-427f-8a59-a5a9ebb4ffba": "Sarah Chen",
+    "544db625-a889-447a-91f4-aab21e7ca79c": "Jordan Lee",
+    "7aaf3a7a-a330-4526-9b3d-c5192b5a0892": "Priya Shah",
+    "d0ab0bfe-ec98-4fb9-93a8-811b739b27d7": "Ben Kim",
+    "aeb1a398-3038-4d37-bdf0-24a05c97bee4": "Marcus Webb",
+    "b692d2f2-0796-47b7-afd9-bce9f3721544": "Alex Rivera",
+    "e35935eb-b362-48a4-8838-8b026e466380": "Dana Ortiz"
+  },
+  "openTasks": {
+    "5b423280-9b30-418f-af05-d1a22bc9afb0": "Reach out to Jordan",
+    "bc39e144-8531-426e-8a76-adc731094479": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "d0ab0bfe-ec98-4fb9-93a8-811b739b27d7",
+          "quote": "Ben Kim"
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Ben Kim",
+        "duePhrase": {
+          "value": "in 2 wks",
+          "quote": "in 2 wks"
+        }
+      }
+    ]
+  }
+}

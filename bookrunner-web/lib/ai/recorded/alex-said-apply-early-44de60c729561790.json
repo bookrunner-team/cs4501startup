@@ -1,0 +1,38 @@
+{
+  "key": "44de60c729561790",
+  "note": "Alex said apply early",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.164Z",
+  "people": {
+    "5506a83c-adae-43c6-9a7a-986b4ff27336": "Sarah Chen",
+    "b0bde8be-8a3d-491d-90ba-9eb36bfcab6c": "Jordan Lee",
+    "214d2fec-f305-4d69-8504-dc44fd412180": "Priya Shah",
+    "7259f59a-42f3-44dd-bde7-1c67c566c4ef": "Ben Kim",
+    "c1d580f4-9513-4506-ba26-e92ad84fe591": "Marcus Webb",
+    "22b0567c-4bbe-4cd3-94a9-755c8e0d690f": "Alex Rivera",
+    "090713e8-6339-4cf3-bc4d-a68e58fd1304": "Dana Ortiz",
+    "c12d5309-0f23-4e5d-bd7f-c8524add254b": "Alex Shah"
+  },
+  "openTasks": {
+    "e15919c0-24fe-47e5-982a-3fea2bda9976": "Reach out to Jordan",
+    "1032c166-9e52-484a-b43c-0b8eb7dfa714": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "22b0567c-4bbe-4cd3-94a9-755c8e0d690f",
+          "quote": "Alex"
+        },
+        "text": {
+          "value": "apply early",
+          "quote": "apply early"
+        }
+      }
+    ]
+  }
+}

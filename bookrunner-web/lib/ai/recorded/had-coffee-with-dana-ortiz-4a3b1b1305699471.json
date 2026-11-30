@@ -1,0 +1,50 @@
+{
+  "key": "4a3b1b1305699471",
+  "note": "had coffee with Dana Ortiz",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.178Z",
+  "people": {
+    "82bfa6f8-4874-4a79-becc-59683e073528": "Sarah Chen",
+    "5a3f4beb-fbc2-4e38-878b-3659ec50de03": "Jordan Lee",
+    "fdfd7cf4-cf6d-4298-adc0-e773bda4da80": "Priya Shah",
+    "330ca85c-6a76-443e-a8f3-f9e717490343": "Ben Kim",
+    "6a262f2c-2140-443b-839e-720453e9d97a": "Marcus Webb",
+    "b9d60a47-e5ba-4c21-b9d7-5e926a1349b3": "Alex Rivera",
+    "9f295749-3ed2-40ec-8a2a-7ed15922ad77": "Dana Ortiz"
+  },
+  "openTasks": {
+    "24f18ee8-bb56-40f3-a9cf-59fcdeb4afa4": "Reach out to Jordan",
+    "a908e7ff-4b2d-4b96-934f-47d46e0bf805": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "9f295749-3ed2-40ec-8a2a-7ed15922ad77",
+          "quote": "Dana Ortiz"
+        },
+        "text": {
+          "value": "had coffee",
+          "quote": "had coffee"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "9f295749-3ed2-40ec-8a2a-7ed15922ad77",
+          "quote": "Dana Ortiz"
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Dana Ortiz",
+        "duePhrase": {
+          "value": "in 1 week",
+          "quote": null
+        }
+      }
+    ]
+  }
+}

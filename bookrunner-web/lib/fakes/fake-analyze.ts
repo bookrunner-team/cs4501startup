@@ -32,8 +32,11 @@ import { BUILT_IN_FIRMS } from "./memory-db";
 
 const RAMBLE =
   "Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. ";
-// E03: about 1,500 words, with the follow-up only in the last line.
-export const LONG_NOTE = RAMBLE.repeat(53).trim() + "\nfollow up in 2 wks with Ben Kim";
+// E03: as long as a note can be (just under the 5,000-character limit, about 800 words),
+// with the follow-up only in the last line. The edge case says 1,500 words, which can't
+// fit in 5,000 characters; raised with the team.
+const LAST_LINE = "\nfollow up in 2 wks with Ben Kim";
+export const LONG_NOTE = RAMBLE.repeat(40).slice(0, 4990 - LAST_LINE.length).trim() + LAST_LINE;
 
 export interface FakeCase {
   edgeCase: string; // E-number from edge-cases.md

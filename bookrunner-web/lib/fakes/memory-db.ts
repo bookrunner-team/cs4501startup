@@ -24,18 +24,12 @@ import type {
   Task,
   UserId,
 } from "../contracts";
-import { FIRMS } from "../firms/data";
-import { resolveFirm } from "../firms/resolve";
+import { BUILT_IN_FIRMS, resolveFirmText } from "../firms/catalog";
 import { SEED_INTROS, SEED_NOTES, SEED_PEOPLE, SEED_TASKS } from "./seed";
 
 const MAX_CHAIN_STEPS = 10;
 
-// Built-in firms in the shared Firm shape. Groups and private equity firms arrive with
-// the firm work (Feature 8); Carlyle is here now so fake-analyze's E19 answer resolves.
-export const BUILT_IN_FIRMS: Firm[] = [
-  ...FIRMS.map((f): Firm => ({ id: f.id, name: f.name, kind: "bank", aliases: [...f.aliases], groups: [], ownerId: null })),
-  { id: "carlyle", name: "The Carlyle Group", kind: "private_equity", aliases: ["Carlyle"], groups: [], ownerId: null },
-];
+export { BUILT_IN_FIRMS };
 
 export const SAMPLE_PEER_TIPS: PeerTip[] = [
   { id: "sample-lazard-rx", topic: "Lazard RX", text: "Most students got in through an introduction, not a cold email.", contributors: 12, sample: true },
@@ -373,6 +367,8 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
           case "new_intro": {
             const from = personFor(change, s.from, created, "introduced_you");
             const to = personFor(change, s.to, created);
+            // The student said the reverse of a saved link is right: it replaces it, so no loop.
+            for (const l of mine(store.links.values())) if (l.fromPersonId === to.id && l.toPersonId === from.id) drop(change, "links", l.id);
             addLink(change, from.id, to.id, note.id);
             touched.push(to.id);
             break;
@@ -482,7 +478,7 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
           skipped++;
           continue;
         }
-        const match = row.firmText ? resolveFirm(row.firmText) : null;
+        const match = row.firmText ? resolveFirmText(row.firmText, row.group) : null;
         const fieldSources: Person["fieldSources"] = { name: "import" };
         if (row.title) fieldSources.title = "import";
         if (match?.kind === "match") fieldSources.firmId = "import";
