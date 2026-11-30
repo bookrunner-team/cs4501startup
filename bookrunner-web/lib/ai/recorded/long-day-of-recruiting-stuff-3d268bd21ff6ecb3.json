@@ -1,0 +1,39 @@
+{
+  "key": "3d268bd21ff6ecb3",
+  "note": "Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the sum\nfollow up in 2 wks with Ben Kim",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.158Z",
+  "people": {
+    "0210ee54-ef1a-4145-b11a-a6dfb9909c71": "Sarah Chen",
+    "ba76c48e-2802-4511-bb87-9306a88daa5c": "Jordan Lee",
+    "4c0cb760-49b7-44ca-8c8a-15d793229190": "Priya Shah",
+    "5b11efc7-332f-4ea0-ade4-8c144eeaacfd": "Ben Kim",
+    "dc26606a-f3f4-4730-bcfb-b9c9745dedf8": "Marcus Webb",
+    "72709e10-13b8-4a05-8673-dc46aa3d33ce": "Alex Rivera",
+    "a0f5e114-3f79-43ff-9ba7-fbe1a94eb952": "Dana Ortiz"
+  },
+  "openTasks": {
+    "ef30586e-645d-4229-a4ec-cf743d6a2974": "Reach out to Jordan",
+    "7e37f0bc-adf1-4ff7-a6e3-ac4f02540fc4": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "5b11efc7-332f-4ea0-ade4-8c144eeaacfd",
+          "quote": "Ben Kim"
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Ben Kim",
+        "duePhrase": {
+          "value": "in 2 wks",
+          "quote": "in 2 wks"
+        }
+      }
+    ]
+  }
+}

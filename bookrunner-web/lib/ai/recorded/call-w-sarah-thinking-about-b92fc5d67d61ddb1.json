@@ -1,0 +1,37 @@
+{
+  "key": "b92fc5d67d61ddb1",
+  "note": "call w/ Sarah, thinking about RX",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.163Z",
+  "people": {
+    "81e290d3-0188-476b-b1df-2c55eec6ef27": "Sarah Chen",
+    "a94a80bd-6f5c-43c1-abbc-966c768cf501": "Jordan Lee",
+    "b2b1224a-00d3-4e75-ab20-de0d94e51c32": "Priya Shah",
+    "98f36727-9283-44ab-aa7d-eb36dbe594e2": "Ben Kim",
+    "28a2a324-b273-43b6-83aa-bcfdfd576845": "Marcus Webb",
+    "eb5397b2-50fd-485d-8472-ebff9a01e727": "Alex Rivera",
+    "1b0a89e0-ded3-4629-b0d9-1408b8bfe100": "Dana Ortiz"
+  },
+  "openTasks": {
+    "24840117-260b-409d-bd45-0cc6fc838aa9": "Reach out to Jordan",
+    "bcd1ccc1-2335-4648-80f6-66e17403538d": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "81e290d3-0188-476b-b1df-2c55eec6ef27",
+          "quote": "Sarah"
+        },
+        "text": {
+          "value": "thinking about RX",
+          "quote": "thinking about RX"
+        }
+      }
+    ]
+  }
+}

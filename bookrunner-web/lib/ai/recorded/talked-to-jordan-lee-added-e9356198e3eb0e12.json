@@ -1,0 +1,49 @@
+{
+  "key": "e9356198e3eb0e12",
+  "note": "talked to Jordan Lee, added me to the UVA list",
+  "writtenOn": "2026-10-28",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.179Z",
+  "people": {
+    "f4748409-e359-4b31-b9be-c5194d49f6de": "Sarah Chen",
+    "8cf34f49-529e-4a35-aea3-87e47e16eedc": "Jordan Lee",
+    "60888869-eee4-47a6-af0d-f2b69cbac414": "Priya Shah",
+    "8103edff-6327-4fce-b542-113a6adc1b3e": "Ben Kim",
+    "20662394-0de6-4ded-b486-9658969ae72e": "Marcus Webb",
+    "e17cfac1-78a5-458d-8118-d36487ecbbbe": "Alex Rivera",
+    "75efcdc8-7ca5-45dc-8fc0-4d8a93cdf161": "Dana Ortiz"
+  },
+  "openTasks": {
+    "d4072e1f-6bc8-496b-8912-332e522b9838": "Reach out to Jordan",
+    "80b468fe-69dd-4856-b80f-43469de5ebb9": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "close_task",
+        "taskId": "d4072e1f-6bc8-496b-8912-332e522b9838",
+        "person": {
+          "existingId": "8cf34f49-529e-4a35-aea3-87e47e16eedc",
+          "quote": "Jordan Lee"
+        },
+        "evidence": {
+          "value": "talked to Jordan Lee",
+          "quote": "talked to Jordan Lee"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "8cf34f49-529e-4a35-aea3-87e47e16eedc",
+          "quote": "Jordan Lee"
+        },
+        "text": {
+          "value": "added me to the UVA list",
+          "quote": "added me to the UVA list"
+        }
+      }
+    ]
+  }
+}

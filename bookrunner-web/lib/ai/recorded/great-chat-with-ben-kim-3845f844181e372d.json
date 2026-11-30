@@ -1,0 +1,50 @@
+{
+  "key": "3845f844181e372d",
+  "note": "great chat with Ben Kim",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.177Z",
+  "people": {
+    "5f4a133c-bc3f-4ea4-af3b-36f1c2ad16f2": "Sarah Chen",
+    "312fb74e-5451-4dc9-8f01-81f237ac160c": "Jordan Lee",
+    "f37195ff-c1f0-4b4f-b156-7586ab020909": "Priya Shah",
+    "755f28d2-ad45-4a05-9c38-ff257112fb71": "Ben Kim",
+    "92874cb6-a2a6-426c-8ee9-90a28e804877": "Marcus Webb",
+    "ea6bc50c-a711-41ea-b57e-7c1dc7d31ba5": "Alex Rivera",
+    "7daa5fee-a470-4caf-8ae2-a41add16c7fd": "Dana Ortiz"
+  },
+  "openTasks": {
+    "6381c9f2-dacf-4c08-b871-525bfbe538cb": "Reach out to Jordan",
+    "be5d0b90-a5fd-4707-8598-83457651b9c1": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "755f28d2-ad45-4a05-9c38-ff257112fb71",
+          "quote": "Ben Kim"
+        },
+        "text": {
+          "value": "great chat",
+          "quote": "great chat"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "755f28d2-ad45-4a05-9c38-ff257112fb71",
+          "quote": "Ben Kim"
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Ben Kim",
+        "duePhrase": {
+          "value": "in 2 weeks",
+          "quote": "in 2 weeks"
+        }
+      }
+    ]
+  }
+}

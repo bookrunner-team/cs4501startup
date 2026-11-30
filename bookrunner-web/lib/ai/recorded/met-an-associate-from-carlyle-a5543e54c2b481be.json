@@ -1,0 +1,41 @@
+{
+  "key": "a5543e54c2b481be",
+  "note": "met an associate from Carlyle at the info session",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.168Z",
+  "people": {
+    "a4d9b8d5-36af-439b-be50-e84c0aab05f5": "Sarah Chen",
+    "ca2b421a-fc7a-4eab-8480-8eacd1532092": "Jordan Lee",
+    "e6e302ee-79c1-4ba0-a0b1-7406d2b1bd0d": "Priya Shah",
+    "814db6be-f02e-499f-a67c-c24ee0ff7e3a": "Ben Kim",
+    "6980eda9-4f22-4906-acd8-822e9b5583bc": "Marcus Webb",
+    "e743e6d0-2109-4437-871e-a84b7d16e578": "Alex Rivera",
+    "e22ba521-491e-443a-aee5-5ca6c88bb3b9": "Dana Ortiz"
+  },
+  "openTasks": {
+    "cceb3768-8f76-4d07-b559-c02008919d3a": "Reach out to Jordan",
+    "6510ce74-186a-4aad-8684-1956cb2582a3": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Carlyle associate",
+          "quote": null
+        },
+        "title": {
+          "value": "Associate",
+          "quote": "associate"
+        },
+        "firm": {
+          "value": "Carlyle",
+          "quote": "Carlyle"
+        }
+      }
+    ]
+  }
+}

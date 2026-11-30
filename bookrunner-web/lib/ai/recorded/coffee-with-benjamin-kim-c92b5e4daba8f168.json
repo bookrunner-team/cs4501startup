@@ -1,0 +1,37 @@
+{
+  "key": "c92b5e4daba8f168",
+  "note": "coffee with Benjamin Kim",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.165Z",
+  "people": {
+    "c383ebf8-2817-4b59-bb80-debb86bd86f2": "Sarah Chen",
+    "1ae1cb94-3919-4953-9609-5bda20b6543a": "Jordan Lee",
+    "1b26d364-d9c2-4bef-8f01-b07ed70da81d": "Priya Shah",
+    "7e9d0f06-0e12-48e1-9b65-475e65f28224": "Ben Kim",
+    "758f9441-9e7c-476e-8350-e10619ead34d": "Marcus Webb",
+    "b7baeaa0-b78e-4742-aeb8-35f9a1991a03": "Alex Rivera",
+    "4f49a20f-366e-42e8-ac3d-909af48c59a9": "Dana Ortiz"
+  },
+  "openTasks": {
+    "452ff9ff-5ff8-48ff-ab55-3ca88b4b66f1": "Reach out to Jordan",
+    "1cc1290b-29ce-42d5-a476-30b8cb3f46d1": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "7e9d0f06-0e12-48e1-9b65-475e65f28224",
+          "quote": "Benjamin Kim"
+        },
+        "text": {
+          "value": "coffee",
+          "quote": "coffee"
+        }
+      }
+    ]
+  }
+}

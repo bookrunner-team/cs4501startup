@@ -1,5 +1,5 @@
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PipelineResult } from "../../../lib/contracts";
 import { TODAY } from "../../../lib/dates";
 import { MAX_NOTE_CHARS } from "../../../lib/limits";
@@ -27,6 +27,13 @@ function request(body: unknown): Request {
     body: JSON.stringify(body),
   });
 }
+
+// These tests mock the pipeline; a real key in the shell must not change what they do.
+beforeEach(() => {
+  vi.stubEnv("ANTHROPIC_API_KEY", "");
+  vi.stubEnv("LLM_FAKE", "");
+});
+afterEach(() => vi.unstubAllEnvs());
 
 describe("#48 POST /api/extract", () => {
   beforeEach(() => {

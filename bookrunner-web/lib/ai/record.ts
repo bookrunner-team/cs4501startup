@@ -1,0 +1,113 @@
+// npm run record: run every note in FAKE_CASES through the real model and save each
+// answer to lib/ai/recorded/, so fake mode (LLM_FAKE=1) can replay them with no key.
+//
+//   npm run record                  uses ANTHROPIC_API_KEY (Ausdin only; never commit the key)
+//   npm run record -- --from-fakes  writes starter answers from lib/fakes/fake-analyze
+//                                   (marked "hand-written"), for when there's no key
+//
+// Notes the code rejects before the model (empty, instructions, off-topic, name only)
+// are skipped: there's nothing to record.
+
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import Anthropic from "@anthropic-ai/sdk";
+import type { AnalyzeInput, LlmClient, Suggestion } from "../contracts";
+import { createMemoryDb, createMemoryStore } from "../fakes/memory-db";
+import { FAKE_CASES, fakeAnalyze, type FakeCase } from "../fakes/fake-analyze";
+import { ClaudeClient } from "../llm/client";
+import { CLAUDE_MODEL } from "../llm/model";
+import { makeAnalyzeNote } from "./analyze";
+import { recordingKey } from "./recorded-client";
+import type { Recording } from "./recorded/types";
+import { inputFrom } from "./testing";
+
+const DIR = join(__dirname, "recorded");
+const fromFakes = process.argv.includes("--from-fakes");
+
+async function caseInput(c: FakeCase): Promise<AnalyzeInput> {
+  const db = createMemoryDb({ store: createMemoryStore(), userId: "recorder" });
+  for (const name of c.extraPeople ?? []) {
+    const note = await db.saveDraftNote({ text: name, source: "typed", quickLog: null, writtenOn: c.writtenOn, personId: null });
+    await db.saveReviewedNote(note.id, [{ id: "x", confidence: 1, check: { quotes: {}, dateFromCode: false, secondOpinion: "not_needed" }, state: "ready", kind: "new_person", name: { value: name, quote: name }, firmId: null }], {});
+  }
+  return inputFrom(db, c.noteText, c.writtenOn);
+}
+
+// The model's answer the stand-in implies: its suggestions minus what code fills in.
+async function answerFromFakes(input: AnalyzeInput): Promise<unknown> {
+  const result = await fakeAnalyze(input);
+  if (result.kind !== "review") return null;
+  const strip = ({ id: _i, confidence: _c, check: _k, state: _s, due: _d, firmId: _f, ...rest }: Suggestion & { due?: unknown; firmId?: unknown }) => rest;
+  return { verdict: "networking_note", suggestions: result.suggestions.map((s) => strip(s)) };
+}
+
+function slug(note: string): string {
+  return note.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").split("-").slice(0, 5).join("-") || "note";
+}
+
+async function main() {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!fromFakes && !apiKey) throw new Error("Set ANTHROPIC_API_KEY, or run with --from-fakes.");
+  const live: LlmClient | null = fromFakes ? null : new ClaudeClient(new Anthropic({ apiKey }), { model: CLAUDE_MODEL });
+
+  mkdirSync(DIR, { recursive: true });
+  const results: { file: string; recording: Recording }[] = [];
+  for (const c of FAKE_CASES) {
+    const input = await caseInput(c);
+    let raw: unknown = undefined;
+    let failure: unknown = null;
+    const capture: LlmClient = {
+      async completeJson(system, user, schema) {
+        try {
+          raw = live ? await live.completeJson(system, user, schema) : await answerFromFakes(input);
+          return raw;
+        } catch (error) {
+          failure = error;
+          throw error;
+        }
+      },
+    };
+    await makeAnalyzeNote({ llm: capture })(input);
+    if (failure && raw === undefined) {
+      // Stop before touching the saved recordings, and say why.
+      const cause = failure instanceof Error && failure.cause instanceof Error ? ` (${failure.cause.message})` : "";
+      throw new Error(`${c.edgeCase} failed: ${failure instanceof Error ? failure.message : String(failure)}${cause}. Nothing was changed in lib/ai/recorded/.`);
+    }
+    if (raw === undefined || raw === null) {
+      console.log(`skip  ${c.edgeCase} (handled before the model)`);
+      continue;
+    }
+    const key = recordingKey(c.noteText, c.writtenOn);
+    const recording: Recording = {
+      key,
+      note: c.noteText,
+      writtenOn: c.writtenOn,
+      source: fromFakes ? "hand-written" : "recorded",
+      model: fromFakes ? null : CLAUDE_MODEL,
+      recordedAt: new Date().toISOString(),
+      people: Object.fromEntries(input.people.map((p) => [p.id, p.name])),
+      openTasks: Object.fromEntries(input.openTasks.map((t) => [t.id, t.label])),
+      response: raw,
+    };
+    const file = `${slug(c.noteText)}-${key}.json`;
+    results.push({ file, recording });
+    console.log(`got   ${c.edgeCase} → ${file}`);
+  }
+
+  // Every note worked: now replace the old recordings.
+  for (const f of readdirSync(DIR)) if (f.endsWith(".json")) rmSync(join(DIR, f));
+  for (const { file, recording } of results) writeFileSync(join(DIR, file), JSON.stringify(recording, null, 2) + "\n");
+  const files = results.map((r) => r.file);
+
+  const imports = files.map((f, i) => `import r${i} from "./${f}";`).join("\n");
+  writeFileSync(
+    join(DIR, "index.ts"),
+    `// Generated by \`npm run record\`. Don't edit by hand.\nimport type { Recording } from "./types";\n${imports}\n\nexport type { Recording };\nexport const RECORDINGS: Recording[] = [${files.map((_, i) => `r${i}`).join(", ")}] as Recording[];\n`,
+  );
+  console.log(`\n${files.length} recordings in lib/ai/recorded/`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
