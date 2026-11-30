@@ -12,6 +12,7 @@
 import type { AnalyzeInput, Firm, ISODate, ModelSuggestion, PersonRef, Quoted, Suggestion } from "../contracts";
 import { resolveDate } from "../dates";
 import { resolveFirm } from "../firms/resolve";
+import { matchPerson } from "./match";
 
 export interface CheckContext {
   noteText: string;
@@ -58,13 +59,29 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
     quotes[path] = ok;
     if (!ok) requiredOk = false;
   };
+  // Who a suggestion is about. The quote must be in the note, and code checks the
+  // model's match: a clear match passes, an unsure one (nickname, typo, first name only)
+  // needs an answer, and a match the quote doesn't point to fails.
   const requiredPerson = (path: string, ref: PersonRef) => {
     if ("existingId" in ref) {
       required(path, ref.quote);
-      if (!livePeople.has(ref.existingId)) requiredOk = false; // matched to someone not in the app
+      if (!livePeople.has(ref.existingId)) {
+        requiredOk = false; // matched to someone not in the app
+        return;
+      }
+      const match = matchPerson(ref.quote, ctx.people);
+      if (match.kind === "exact" && match.personId === ref.existingId) return;
+      if (match.kind === "ask_same" && match.personId === ref.existingId) needsAnswer = true;
+      else if (match.kind === "ask_which" && match.personIds.includes(ref.existingId)) needsAnswer = true;
+      else requiredOk = false;
     } else {
       required(path, ref.newName.quote);
+      newNameCheck(ref.newName.value);
     }
+  };
+  // Someone the model calls new may already be in the app under another spelling.
+  const newNameCheck = (name: string) => {
+    if (matchPerson(name, ctx.people).kind !== "new") needsAnswer = true;
   };
 
   // Keeps only the optional fields whose quote is in the note, and works out the firm.
@@ -102,6 +119,7 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
   switch (m.kind) {
     case "new_person": {
       required("name", m.name.quote);
+      newNameCheck(m.name.value);
       const { kind, name, ...fields } = m;
       const { kept, firmId } = keepFound(fields as Fields, "");
       body = { kind, name, ...kept, firmId };
