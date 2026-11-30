@@ -1,0 +1,12 @@
+{
+  "uncertainMappings": {
+    "Contact Name": "name",
+    "Co.": "firmText",
+    "Team": "group"
+  },
+  "firmCorrections": {
+    "Cannacord": "Canaccord Genuity",
+    "Evercor": "Evercore"
+  },
+  "asksToMoveFirmFromTitle": "Carlyle"
+}
