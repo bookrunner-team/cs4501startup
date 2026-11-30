@@ -51,19 +51,28 @@ async function main() {
   const live: LlmClient | null = fromFakes ? null : new ClaudeClient(new Anthropic({ apiKey }), { model: CLAUDE_MODEL });
 
   mkdirSync(DIR, { recursive: true });
-  for (const f of readdirSync(DIR)) if (f.endsWith(".json")) rmSync(join(DIR, f));
-
-  const files: string[] = [];
+  const results: { file: string; recording: Recording }[] = [];
   for (const c of FAKE_CASES) {
     const input = await caseInput(c);
     let raw: unknown = undefined;
+    let failure: unknown = null;
     const capture: LlmClient = {
       async completeJson(system, user, schema) {
-        raw = live ? await live.completeJson(system, user, schema) : await answerFromFakes(input);
-        return raw;
+        try {
+          raw = live ? await live.completeJson(system, user, schema) : await answerFromFakes(input);
+          return raw;
+        } catch (error) {
+          failure = error;
+          throw error;
+        }
       },
     };
     await makeAnalyzeNote({ llm: capture })(input);
+    if (failure && raw === undefined) {
+      // Stop before touching the saved recordings, and say why.
+      const cause = failure instanceof Error && failure.cause instanceof Error ? ` (${failure.cause.message})` : "";
+      throw new Error(`${c.edgeCase} failed: ${failure instanceof Error ? failure.message : String(failure)}${cause}. Nothing was changed in lib/ai/recorded/.`);
+    }
     if (raw === undefined || raw === null) {
       console.log(`skip  ${c.edgeCase} (handled before the model)`);
       continue;
@@ -81,10 +90,14 @@ async function main() {
       response: raw,
     };
     const file = `${slug(c.noteText)}-${key}.json`;
-    writeFileSync(join(DIR, file), JSON.stringify(recording, null, 2) + "\n");
-    files.push(file);
-    console.log(`saved ${c.edgeCase} → ${file}`);
+    results.push({ file, recording });
+    console.log(`got   ${c.edgeCase} → ${file}`);
   }
+
+  // Every note worked: now replace the old recordings.
+  for (const f of readdirSync(DIR)) if (f.endsWith(".json")) rmSync(join(DIR, f));
+  for (const { file, recording } of results) writeFileSync(join(DIR, file), JSON.stringify(recording, null, 2) + "\n");
+  const files = results.map((r) => r.file);
 
   const imports = files.map((f, i) => `import r${i} from "./${f}";`).join("\n");
   writeFileSync(

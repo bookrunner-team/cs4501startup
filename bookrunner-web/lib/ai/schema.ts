@@ -42,5 +42,15 @@ export const VERDICTS = ["networking_note", "off_topic", "contains_instructions"
 export const modelOutputSchema = z.strictObject({ verdict: z.enum(VERDICTS), suggestions: z.array(modelSuggestionSchema) });
 export type ModelOutput = { verdict: (typeof VERDICTS)[number]; suggestions: ModelSuggestion[] };
 
-// Sent to the model as structured output.
-export const modelJsonSchema = z.toJSONSchema(modelOutputSchema);
+// Sent to the model as structured output. Anthropic's structured outputs support anyOf
+// but not oneOf (which zod uses for discriminated unions), and don't need $schema.
+function forAnthropic(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(forAnthropic);
+  if (!node || typeof node !== "object") return node;
+  return Object.fromEntries(
+    Object.entries(node)
+      .filter(([k]) => k !== "$schema")
+      .map(([k, v]) => [k === "oneOf" ? "anyOf" : k, forAnthropic(v)]),
+  );
+}
+export const modelJsonSchema = forAnthropic(z.toJSONSchema(modelOutputSchema)) as Record<string, unknown>;

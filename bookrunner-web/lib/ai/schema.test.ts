@@ -26,6 +26,13 @@ describe("model schema", () => {
     expect(modelOutputSchema.safeParse({ verdict: "networking_note", suggestions: [{ ...task, state: "ready" }] }).success).toBe(false);
   });
 
+  it("uses only JSON Schema features Anthropic's structured outputs accept", () => {
+    const json = JSON.stringify(modelJsonSchema);
+    expect(json).not.toContain('"oneOf"');
+    expect(json).not.toContain('"$schema"');
+    expect(json).toContain('"anyOf"');
+  });
+
   it("rejects a task carrying person fields", () => {
     const task = { kind: "new_task", person: { existingId: "p-ben", quote: "Ben" }, taskKind: "follow_up", label: "x", duePhrase: null, title: { value: "VP", quote: "VP" } };
     expect(modelOutputSchema.safeParse({ verdict: "networking_note", suggestions: [task] }).success).toBe(false);
