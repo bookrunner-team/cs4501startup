@@ -1,22 +1,23 @@
 {
   "key": "40d552f424459d9f",
+  "kind": "analyze",
   "note": "coffee w/ Tyler Brooks, 2nd yr analyst at GS M&A",
   "writtenOn": "2026-10-21",
   "source": "hand-written",
   "model": null,
-  "recordedAt": "2026-11-30T18:57:35.167Z",
+  "recordedAt": "2026-11-30T19:34:55.421Z",
   "people": {
-    "48b0f332-4709-4882-b4e7-af7a4e62b75a": "Sarah Chen",
-    "846a270e-f9d9-47d8-85d6-4f5eb88a65c9": "Jordan Lee",
-    "e3f72244-4675-4751-8d00-160507fe316c": "Priya Shah",
-    "90eb4f61-c035-4082-b164-21ac4a97adf9": "Ben Kim",
-    "cfab8d04-0af9-4766-9907-bc8ff0a38a6c": "Marcus Webb",
-    "2f1cceea-5bbe-4c6e-8a64-12e123840130": "Alex Rivera",
-    "7ed27210-5d55-4d82-a139-f20ce4e2187b": "Dana Ortiz"
+    "b84f71e9-c539-408b-bce3-5450eb2bf3f6": "Sarah Chen",
+    "16a6b77c-1435-4209-b080-8b32692e443e": "Jordan Lee",
+    "750d090b-0e60-4d6d-873f-c2af5ce27ee0": "Priya Shah",
+    "dbe9e4e6-74d5-4bc8-aaff-c907949ebdc6": "Ben Kim",
+    "448acf82-54d7-4dbf-8097-ed4c6c1e128f": "Marcus Webb",
+    "3c4f4af2-cfbe-4363-a5c2-6722e97d3072": "Alex Rivera",
+    "558bf966-441d-4521-a84f-3f79e0d64735": "Dana Ortiz"
   },
   "openTasks": {
-    "419c7f59-cf19-467a-8e46-e55a195bc02f": "Reach out to Jordan",
-    "5c8380ce-64dd-4a54-9f07-fec0ab0edc80": "Follow up with Ben Kim"
+    "6007644d-c82c-4e6f-9e84-efe861dfda52": "Reach out to Jordan",
+    "837ffd89-6b0f-4158-95bd-c638d11dc8dc": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",

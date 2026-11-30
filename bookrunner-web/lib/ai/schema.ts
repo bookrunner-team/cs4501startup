@@ -44,7 +44,7 @@ export type ModelOutput = { verdict: (typeof VERDICTS)[number]; suggestions: Mod
 
 // Sent to the model as structured output. Anthropic's structured outputs support anyOf
 // but not oneOf (which zod uses for discriminated unions), and don't need $schema.
-function forAnthropic(node: unknown): unknown {
+export function forAnthropic(node: unknown): unknown {
   if (Array.isArray(node)) return node.map(forAnthropic);
   if (!node || typeof node !== "object") return node;
   return Object.fromEntries(

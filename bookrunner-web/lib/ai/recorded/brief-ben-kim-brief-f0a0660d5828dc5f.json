@@ -1,0 +1,23 @@
+{
+  "key": "f0a0660d5828dc5f",
+  "kind": "brief",
+  "note": "ABOUT: Ben Kim (Analyst, M&A, Centerview)\n<<<SAVED_NOTES\n[N1 2026-10-21] coffee w/ Ben Kim, Centerview M&A. talked about the healthcare deal he staffed and his move from Chicago. follow up in 2 wks\nSAVED_NOTES>>>",
+  "writtenOn": "prompt",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.447Z",
+  "people": {},
+  "openTasks": {},
+  "response": {
+    "points": [
+      {
+        "text": "coffee w/ Ben Kim, Centerview M&A",
+        "evidence": "coffee w/ Ben Kim, Centerview M&A",
+        "note": "N1"
+      }
+    ],
+    "askAbout": [
+      "What does a typical week look like in M&A?"
+    ]
+  }
+}

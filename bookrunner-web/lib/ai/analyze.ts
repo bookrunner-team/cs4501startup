@@ -12,7 +12,7 @@
 
 import type { AnalyzeInput, AnalyzeNote, AnalyzeResult, LlmClient } from "../contracts";
 import { MAX_NOTE_CHARS } from "../limits";
-import { LlmError } from "../llm/client";
+import { askJson } from "./ask";
 import { checkDetailed, type CheckContext, type Checked } from "./check";
 import { matchPerson } from "./match";
 import { buildQuestions } from "./questions";
@@ -113,38 +113,20 @@ function userMessage(input: AnalyzeInput, retryNote: string | null): string {
   ].join("\n");
 }
 
-class Timeout extends Error {}
-
-function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
-  let timer: ReturnType<typeof setTimeout>;
-  return Promise.race([
-    promise,
-    new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Timeout()), ms); }),
-  ]).finally(() => clearTimeout(timer));
-}
-
 type ModelAnswer = { ok: true; output: ModelOutput } | { ok: false; message: string };
 
 async function askModel(input: AnalyzeInput, deps: AnalyzeDeps): Promise<ModelAnswer> {
-  let retryNote: string | null = null;
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    let raw: unknown;
-    try {
-      raw = await withTimeout(deps.llm.completeJson(SYSTEM_PROMPT, userMessage(input, retryNote), modelJsonSchema), deps.timeoutMs ?? MAIN_MODEL_TIMEOUT_MS);
-    } catch (error) {
-      if (error instanceof Timeout) return { ok: false, message: TIMEOUT_MESSAGE }; // no retry: it would double the wait
-      // An error meant for the student (fake mode's "no recording") is shown as is, no retry.
-      if (error instanceof Error && "userMessage" in error && typeof error.userMessage === "string") return { ok: false, message: error.userMessage };
-      if (!(error instanceof LlmError)) throw error;
-      retryNote = "Your previous answer was not valid JSON. Answer again with valid JSON only.";
-      continue;
-    }
-    const parsed = modelOutputSchema.safeParse(raw);
-    if (parsed.success) return { ok: true, output: parsed.data as ModelOutput };
-    const issues = parsed.error.issues.slice(0, 5).map((i) => `${i.path.join(".") || "(top)"}: ${i.message}`).join("; ");
-    retryNote = `Your previous answer did not match the required shape (${issues}). Answer again using only the fields in the schema.`;
-  }
-  return { ok: false, message: BROKEN_MESSAGE };
+  const answer = await askJson({
+    llm: deps.llm,
+    system: SYSTEM_PROMPT,
+    user: (retryNote) => userMessage(input, retryNote),
+    jsonSchema: modelJsonSchema,
+    shape: modelOutputSchema,
+    timeoutMs: deps.timeoutMs ?? MAIN_MODEL_TIMEOUT_MS,
+  });
+  if (answer.ok) return { ok: true, output: answer.value as ModelOutput };
+  if (answer.reason === "user") return { ok: false, message: answer.message };
+  return { ok: false, message: answer.reason === "timeout" ? TIMEOUT_MESSAGE : BROKEN_MESSAGE };
 }
 
 // ── 4. task and intro rules ──────────────────────────────────────────────────

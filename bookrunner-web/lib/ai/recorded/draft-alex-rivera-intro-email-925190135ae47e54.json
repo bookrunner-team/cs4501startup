@@ -1,0 +1,25 @@
+{
+  "key": "925190135ae47e54",
+  "kind": "draft",
+  "note": "KIND: intro_email\nTO: Alex Rivera (Analyst, M&A, PJT Partners)\nINTRODUCED_BY: Sarah Chen\n<<<SAVED_NOTES\n[N1 2026-10-15] Sarah intro'd me to Alex Rivera at PJT M&A\nSAVED_NOTES>>>",
+  "writtenOn": "prompt",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.448Z",
+  "people": {},
+  "openTasks": {},
+  "response": {
+    "subject": "Introduction via Sarah Chen",
+    "greetingName": "Alex",
+    "signoff": "Best,",
+    "paragraphs": [
+      "Sarah Chen suggested I reach out. I'm a student recruiting for investment banking and would love 15 minutes to hear about your path."
+    ],
+    "claims": [
+      {
+        "text": "Sarah Chen suggested I reach out",
+        "evidence": "Sarah intro'd me to Alex Rivera at PJT M&A"
+      }
+    ]
+  }
+}

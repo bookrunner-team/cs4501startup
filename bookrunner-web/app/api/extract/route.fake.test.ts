@@ -70,6 +70,6 @@ describe("#48 API key handling", () => {
       .filter((path) => readFileSync(path, "utf8").includes("ANTHROPIC_API_KEY"))
       .map((path) => path.replace(`${process.cwd()}/`, ""));
     // The API routes (server only) and the local `npm run record` script.
-    expect(readers.sort()).toEqual(["app/api/extract/route.ts", "app/api/notes/analyze/route.ts", "lib/ai/record.ts"]);
+    expect(readers.sort()).toEqual(["app/api/ai-llm.ts", "app/api/extract/route.ts", "app/api/notes/analyze/route.ts", "lib/ai/record.ts"]);
   });
 });

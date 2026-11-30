@@ -1,7 +1,8 @@
 // One recorded model answer. `people` and `openTasks` are the ids the prompt had at
 // recording time, so replay can swap them for the current account's ids.
 export interface Recording {
-  key: string; // recordingKey(note, writtenOn)
+  key: string; // recordingKey(note, writtenOn); drafts and briefs: recordingKey(prompt, "prompt")
+  kind?: "analyze" | "draft" | "brief";
   note: string;
   writtenOn: string;
   source: "recorded" | "hand-written"; // hand-written = starter answers until `npm run record` runs

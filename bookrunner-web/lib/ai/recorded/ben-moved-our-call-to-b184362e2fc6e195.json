@@ -1,31 +1,32 @@
 {
   "key": "b184362e2fc6e195",
+  "kind": "analyze",
   "note": "Ben moved our call to next week",
   "writtenOn": "2026-10-28",
   "source": "hand-written",
   "model": null,
-  "recordedAt": "2026-11-30T18:57:35.180Z",
+  "recordedAt": "2026-11-30T19:34:55.435Z",
   "people": {
-    "2aa646f2-b32a-48c8-bac3-0054a7de89c4": "Sarah Chen",
-    "97e57f1a-d782-449a-be54-c17482f5b769": "Jordan Lee",
-    "1768df27-16b6-4d30-8c1f-d40f84b2a919": "Priya Shah",
-    "e805607b-3150-4233-b014-60c85cb0f877": "Ben Kim",
-    "44d920e5-11ce-42fc-a1f8-56b1c2c7f926": "Marcus Webb",
-    "f4bcf55d-8bab-4a31-8f95-f5e259862dc2": "Alex Rivera",
-    "7193c3cd-8139-41a7-be74-5eaf0825378f": "Dana Ortiz"
+    "1ec844d4-cf0b-4529-9fc5-44cbccce9081": "Sarah Chen",
+    "812ec2ab-47d5-435b-ad14-bfa84dcf7381": "Jordan Lee",
+    "c4518175-4fcd-459c-acae-6ca50dae23b4": "Priya Shah",
+    "a543434f-5f91-4ce7-81c2-53781955134c": "Ben Kim",
+    "2b1c4287-99b3-4566-83a9-9244e4f3eac5": "Marcus Webb",
+    "6c46c305-29b1-4786-8430-281eefad97c9": "Alex Rivera",
+    "8b986ce4-afb8-4422-825e-68064790b6d7": "Dana Ortiz"
   },
   "openTasks": {
-    "c8b5abc8-1a9f-4e2d-9685-bb49c6fcafc8": "Reach out to Jordan",
-    "d9504a0a-b59f-4855-a064-112413a80246": "Follow up with Ben Kim"
+    "963bbb14-2c23-4f68-b8a8-0bac58515c85": "Reach out to Jordan",
+    "d512fcc0-1e71-4040-a142-104c835613ed": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
         "kind": "update_task",
-        "taskId": "d9504a0a-b59f-4855-a064-112413a80246",
+        "taskId": "d512fcc0-1e71-4040-a142-104c835613ed",
         "person": {
-          "existingId": "e805607b-3150-4233-b014-60c85cb0f877",
+          "existingId": "a543434f-5f91-4ce7-81c2-53781955134c",
           "quote": "Ben"
         },
         "duePhrase": {
