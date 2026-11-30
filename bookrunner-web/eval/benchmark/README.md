@@ -1,15 +1,15 @@
 # Bookrunner LLM validation benchmark
 
-22 cases, including the 21 original cases and the approved B22. Each case is one call note run against a fixed starting database, with the exact output the pipeline should produce: fields, tasks, referrals, questions to the user, or a rejection.
+23 cases, including the 21 original cases and the approved B22 and B23. Each case is one call note run against a fixed starting database, with the exact output the pipeline should produce: fields, tasks, referrals, questions to the user, or a rejection.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `seed-db.json` | Starting state for every case: 14 firms with their groups, 9 contacts, 3 open tasks. Reset before each case. |
-| `cases/B01.json` … `B22.json` | One case each: `note`, `expected`, and `why`. B16 has three variants (a, b, c). |
+| `cases/B01.json` … `B23.json` | One case each: `note`, `expected`, and `why`. B16 has three variants (a, b, c). |
 | `score.mjs` | Scorer. `node score.mjs <outputsDir>` prints PASS/FAIL per case and the failing checks. |
-| `score.test.mjs` | Tests for the scorer (`node --test score.test.mjs`, 41 passing). Perfect outputs pass, known failure modes fail. |
+| `score.test.mjs` | Tests for the scorer (`node --test score.test.mjs`, 44 passing). Perfect outputs pass, known failure modes fail. |
 
 **Reference date for all cases is Wed 2026-10-21**, the same "today" as `alpha/fixtures-draft` (note-14's "monday" = Oct 26, note-04's "after thanksgiving" = Nov 30).
 
@@ -76,3 +76,4 @@ A `contact` reference is an existing id (`c-marcus`), an existing name (`Marcus 
 | B20 | 19 | Jordan's chat closes Priya's "reach out to Jordan"; others untouched |
 | B21 | 20 | Scrambled field order |
 | B22 | P1 | Create Chris Nguyen and preserve Chris Park |
+| B23 | P2 | Update Marcus Lee’s firm and record the move in his timeline |

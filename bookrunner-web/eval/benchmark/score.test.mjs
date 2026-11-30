@@ -66,3 +66,22 @@ test("B22 fails when Chris Nguyen is created and Chris Park is also updated", ()
   assert.equal(result.pass, false);
   assert.deepEqual(result.checks.filter(({ ok }) => !ok).map(({ id }) => id), ["contact:extra:c-chris"]);
 });
+
+test("B23 fails when a second Marcus Lee is created instead of updating c-marcus", () => {
+  const result = run("B23", (out) => {
+    out.contacts = [{ action: "create", name: "Marcus Lee", firm: "cvp", group: "M&A" }];
+  });
+  assert.equal(result.pass, false);
+  assert.deepEqual(result.checks.filter(({ ok }) => !ok).map(({ id }) => id), [
+    "contact:c-marcus",
+    "contact:extra:Marcus Lee",
+  ]);
+});
+
+test("B23 fails when the firm move is missing from Marcus Lee's timeline", () => {
+  const result = run("B23", (out) => { out.timeline = []; });
+  assert.equal(result.pass, false);
+  assert.deepEqual(result.checks.filter(({ ok }) => !ok).map(({ id }) => id), [
+    "timeline:c-marcus:2026-10-21",
+  ]);
+});
