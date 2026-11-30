@@ -1,0 +1,40 @@
+{
+  "key": "d8dd5bdf883f6ab7",
+  "kind": "analyze",
+  "note": "ping Ben Kim after Thanksgiving",
+  "writtenOn": "2026-11-23",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.427Z",
+  "people": {
+    "2424abf4-ffb7-4339-85b4-d637dd571306": "Sarah Chen",
+    "4a1d9d73-32ae-4662-be67-83ab701f40a1": "Jordan Lee",
+    "6387a98f-732f-4be4-821d-d36c33c96f0c": "Priya Shah",
+    "0ba8e707-d37b-4aa8-b28f-029cd841439d": "Ben Kim",
+    "b73ba6d9-b130-4cd6-acbb-c2958fdaf6cc": "Marcus Webb",
+    "aef08874-89e6-4080-9cee-ecdd3b8d8347": "Alex Rivera",
+    "67c87425-e6c8-47a4-8076-42806b1172de": "Dana Ortiz"
+  },
+  "openTasks": {
+    "a585a4d6-e0d9-43a0-a6ca-ffb6ecfe8100": "Reach out to Jordan",
+    "80d90ccc-0e91-4e3f-b040-3d28cda23a55": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "0ba8e707-d37b-4aa8-b28f-029cd841439d",
+          "quote": "Ben Kim"
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Ben Kim",
+        "duePhrase": {
+          "value": "after Thanksgiving",
+          "quote": "after Thanksgiving"
+        }
+      }
+    ]
+  }
+}

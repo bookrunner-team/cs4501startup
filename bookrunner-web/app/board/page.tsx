@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AppShell } from "@/components/AppShell";
+import { ExcelImport } from "@/components/excel/ExcelImport";
 import { STAGES } from "@/lib/stages";
 import { useStore } from "@/lib/store";
 import type { Tier } from "@/lib/types";
@@ -10,7 +11,7 @@ import type { Tier } from "@/lib/types";
 const TIERS: (Tier | "All banks")[] = ["All banks", "Bulge bracket", "Elite boutique", "Middle market"];
 
 export default function BoardPage() {
-  const { state } = useStore();
+  const { state, dispatch } = useStore();
   const [tier, setTier] = useState<Tier | "All banks">("All banks");
   const [query, setQuery] = useState("");
 
@@ -53,6 +54,8 @@ export default function BoardPage() {
         </div>
       </div>
 
+      <ExcelImport onImport={(rows) => dispatch({ type: "import_contacts", rows, batchId: crypto.randomUUID() })} />
+
       <div className="chips" role="group" aria-label="Filter by bank type">
         {TIERS.map((t) => (
           <button key={t} className={`chip${tier === t ? " on" : ""}`} aria-pressed={tier === t} onClick={() => setTier(t)}>
@@ -73,7 +76,7 @@ export default function BoardPage() {
                 {people.map((c) => (
                   <Link key={c.id} href={`/contacts/${c.id}`} className="person-card">
                     <span className="person-firm"> {firmOf(c.firmId)?.name ?? "Firm unknown"}</span>
-                    <span className="person-name">{c.name} · {c.title}</span>
+                    <span className="person-name">{c.name}{c.title && ` · ${c.title}`}</span>
                     {c.status ? <span className={`person-status${c.urgent ? " urgent" : ""}`}>{c.status}</span> : null}
                   </Link>
                 ))}

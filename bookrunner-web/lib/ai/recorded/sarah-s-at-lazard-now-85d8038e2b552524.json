@@ -1,0 +1,40 @@
+{
+  "key": "85d8038e2b552524",
+  "kind": "analyze",
+  "note": "Sarah's at Lazard now",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.439Z",
+  "people": {
+    "1289fe15-36e1-4d3c-8561-92d476570723": "Sarah Chen",
+    "2e681098-f07d-4974-b642-0a83ae370363": "Jordan Lee",
+    "1b66893d-1e01-4a9b-aca9-1c75e1494d82": "Priya Shah",
+    "861ff4af-64be-47ee-bf11-eac6f005df2b": "Ben Kim",
+    "9b7e7a62-658b-4c27-a83e-077df0d2e212": "Marcus Webb",
+    "dcd97439-0fed-4645-a06c-5192fdfd7e56": "Alex Rivera",
+    "7b15ec0b-7e44-4035-bf1a-8da1dc15f476": "Dana Ortiz"
+  },
+  "openTasks": {
+    "0f35946e-cfb4-4a0e-b79f-63fc576b284c": "Reach out to Jordan",
+    "25fc5404-7701-4220-b493-49b9859b2a46": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "1289fe15-36e1-4d3c-8561-92d476570723",
+          "quote": "Sarah"
+        },
+        "set": {
+          "firm": {
+            "value": "Lazard",
+            "quote": "Lazard"
+          }
+        }
+      }
+    ]
+  }
+}

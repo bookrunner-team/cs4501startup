@@ -1,0 +1,9 @@
+{
+  "testRunner": "vitest",
+  "mutate": ["lib/firms/*.ts", "lib/llm/*.ts", "lib/pipeline/*.ts", "app/api/**/*.ts", "!**/*.test.ts", "!lib/pipeline/run.fixtures.ts"],
+  "coverageAnalysis": "perTest",
+  "concurrency": 2,
+  "timeoutMS": 30000,
+  "reporters": ["clear-text", "progress", "html"],
+  "thresholds": { "high": 80, "low": 70, "break": 70 }
+}

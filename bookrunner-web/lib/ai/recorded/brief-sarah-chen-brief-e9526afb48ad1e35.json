@@ -1,0 +1,28 @@
+{
+  "key": "e9526afb48ad1e35",
+  "kind": "brief",
+  "note": "ABOUT: Sarah Chen (Analyst, M&A, Evercore)\n<<<SAVED_NOTES\n[N1 2026-10-14] call w/ Sarah Chen at Evercore M&A via Jordan. she said the group is hiring two analysts and to send my resume by Friday\n[N2 2026-10-15] Sarah intro'd me to Alex Rivera at PJT M&A\nSAVED_NOTES>>>",
+  "writtenOn": "prompt",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.445Z",
+  "people": {},
+  "openTasks": {},
+  "response": {
+    "points": [
+      {
+        "text": "call w/ Sarah Chen at Evercore M&A via Jordan",
+        "evidence": "call w/ Sarah Chen at Evercore M&A via Jordan",
+        "note": "N1"
+      },
+      {
+        "text": "Sarah intro'd me to Alex Rivera at PJT M&A",
+        "evidence": "Sarah intro'd me to Alex Rivera at PJT M&A",
+        "note": "N2"
+      }
+    ],
+    "askAbout": [
+      "What does a typical week look like in M&A?"
+    ]
+  }
+}

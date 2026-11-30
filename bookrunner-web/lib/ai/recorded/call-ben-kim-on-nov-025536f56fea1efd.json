@@ -1,0 +1,40 @@
+{
+  "key": "025536f56fea1efd",
+  "kind": "analyze",
+  "note": "call Ben Kim on Nov 31",
+  "writtenOn": "2026-10-06",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.431Z",
+  "people": {
+    "179146b5-12f7-4d5f-8238-bd8c3f973fe7": "Sarah Chen",
+    "8268974d-3949-4f9f-aeaa-a52db8a06923": "Jordan Lee",
+    "9caf45cb-01a9-4fd2-9cd3-7072e51915c9": "Priya Shah",
+    "bad8a53e-99a4-49a2-ad36-05e08b7ae0f8": "Ben Kim",
+    "fc668e08-615b-4065-b6d4-d704bfbde916": "Marcus Webb",
+    "2265bedb-898b-44e4-8da9-99740beec0ed": "Alex Rivera",
+    "54a2cde9-dbf8-4284-aa86-c24938318f42": "Dana Ortiz"
+  },
+  "openTasks": {
+    "5317c36d-ec77-4e6b-a095-ad318d433e15": "Reach out to Jordan",
+    "92c43c41-b808-4061-9f7e-35f178949ce0": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "bad8a53e-99a4-49a2-ad36-05e08b7ae0f8",
+          "quote": "Ben Kim"
+        },
+        "taskKind": "chat",
+        "label": "Call Ben Kim",
+        "duePhrase": {
+          "value": "on Nov 31",
+          "quote": "on Nov 31"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "key": "0636b307ee248996",
+  "kind": "draft",
+  "note": "KIND: intro_email\nTO: Sarah Chen (Analyst, M&A, Evercore)\nINTRODUCED_BY: Jordan Lee\n<<<SAVED_NOTES\n[N1 2026-10-14] call w/ Sarah Chen at Evercore M&A via Jordan. she said the group is hiring two analysts and to send my resume by Friday\n[N2 2026-10-15] Sarah intro'd me to Alex Rivera at PJT M&A\nSAVED_NOTES>>>",
+  "writtenOn": "prompt",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.443Z",
+  "people": {},
+  "openTasks": {},
+  "response": {
+    "subject": "Introduction via Jordan Lee",
+    "greetingName": "Sarah",
+    "signoff": "Best,",
+    "paragraphs": [
+      "Jordan Lee suggested I reach out. I'm a student recruiting for investment banking and would love 15 minutes to hear about your path."
+    ],
+    "claims": [
+      {
+        "text": "Jordan Lee suggested I reach out",
+        "evidence": "Jordan Lee, Lazard RX, met at the info session. offered to intro me to Sarah and Priya"
+      }
+    ]
+  }
+}
