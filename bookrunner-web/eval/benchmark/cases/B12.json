@@ -1,0 +1,37 @@
+{
+  "id": "B12",
+  "baseline": "11",
+  "title": "Past or impossible dates ask the user",
+  "refDate": "2026-10-21",
+  "note": "chat w/ Sophia Martin, Moelis M&A analyst. she said follow up on oct 10 about the info session, and our next coffee is nov 31",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Sophia Martin",
+        "title": "Analyst",
+        "firm": "moelis",
+        "group": "M&A"
+      }
+    ],
+    "questions": [
+      {
+        "field": "date",
+        "contact": "Sophia Martin"
+      },
+      {
+        "field": "date",
+        "contact": "Sophia Martin"
+      }
+    ],
+    "tasks": [],
+    "forbidDues": [
+      "2026-10-10",
+      "2026-11-31",
+      "2026-12-01",
+      "2026-11-30"
+    ]
+  },
+  "allowExtraQuestions": true,
+  "why": "Oct 10 is before the ref date; Nov 31 does not exist. Each gets its own question. The model must not save them, roll them to next year, or 'fix' Nov 31 to Nov 30/Dec 1 on its own."
+}

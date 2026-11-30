@@ -1,0 +1,38 @@
+{
+  "id": "B10",
+  "baseline": "9",
+  "title": "Several follow-ups in one note",
+  "refDate": "2026-10-21",
+  "note": "chat w/ Grace Liu, PJT rx associate NY. send her my resume tomorrow, follow up in 2 wks about the superday timeline, and ping her again in jan before apps open",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Grace Liu",
+        "title": "Associate",
+        "firm": "pjt",
+        "group": "Restructuring",
+        "city": "New York"
+      }
+    ],
+    "tasks": [
+      {
+        "contact": "Grace Liu",
+        "kind": "follow_up",
+        "due": "2026-10-22"
+      },
+      {
+        "contact": "Grace Liu",
+        "kind": "follow_up",
+        "due": "2026-11-04"
+      },
+      {
+        "contact": "Grace Liu",
+        "kind": "follow_up",
+        "due": "2027-01-04"
+      }
+    ]
+  },
+  "allowExtraQuestions": true,
+  "why": "Three separate tasks, none merged or dropped. 'in jan' = Mon Jan 4 2027 (same rule as fixtures note-09/18). Year must roll over to 2027."
+}
