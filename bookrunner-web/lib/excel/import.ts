@@ -78,6 +78,7 @@ function previewSheet([header = [], ...data]: unknown[][], file?: ArrayBuffer): 
   const nameColumn = normalizedHeaders.indexOf("name");
   const firmColumn = normalizedHeaders.indexOf("firm");
   const groupColumn = normalizedHeaders.indexOf("group");
+  const cityColumn = normalizedHeaders.indexOf("city");
   const titleColumn = normalizedHeaders.indexOf("title");
   const contactNameColumn = nameColumn === -1 ? normalizedHeaders.indexOf("contact name") : nameColumn;
   const companyColumn = firmColumn === -1 ? normalizedHeaders.indexOf("co.") : firmColumn;
@@ -100,6 +101,7 @@ function previewSheet([header = [], ...data]: unknown[][], file?: ArrayBuffer): 
     [contactNameColumn, "name"],
     [companyColumn, "firmText"],
     [teamColumn, "group"],
+    [cityColumn, "city"],
     [positionColumn, "title"],
     [introducerColumn, "introducedByName"],
     [lastTouchColumn, "lastTouch"],
@@ -199,7 +201,7 @@ function previewSheet([header = [], ...data]: unknown[][], file?: ArrayBuffer): 
       firmText,
       title: cellText(cells[positionColumn]) || null,
       group: cellText(cells[teamColumn]) || null,
-      city: null,
+      city: cellText(cells[cityColumn]) || null,
       introducedByName: cellText(cells[introducerColumn]) || null,
       lastTouch: lastTouchDate(lastTouchCell, uses1904Dates),
       notes: null,
