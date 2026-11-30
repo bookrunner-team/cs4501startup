@@ -97,8 +97,9 @@ describe("POST /api/notes/analyze", () => {
 describe("fake mode", () => {
   it("ai › fake mode answers every recorded note without a key", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "");
-    expect(RECORDINGS.length).toBeGreaterThanOrEqual(20);
-    for (const rec of RECORDINGS) {
+    const notes = RECORDINGS.filter((r) => (r.kind ?? "analyze") === "analyze");
+    expect(notes.length).toBeGreaterThanOrEqual(20);
+    for (const rec of notes) {
       const edgeCase = FAKE_CASES.find((c) => c.noteText === rec.note && c.writtenOn === rec.writtenOn)?.edgeCase;
       expect(edgeCase, `recording ${rec.key} has no matching case`).toBeDefined();
       const input = await caseInput(edgeCase!);

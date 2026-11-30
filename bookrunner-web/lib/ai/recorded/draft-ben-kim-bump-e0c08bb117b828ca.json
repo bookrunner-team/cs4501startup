@@ -1,0 +1,25 @@
+{
+  "key": "e0c08bb117b828ca",
+  "kind": "draft",
+  "note": "KIND: bump\nTO: Ben Kim (Analyst, M&A, Centerview)\nLAST_TOUCH: Oct 21\n<<<SAVED_NOTES\n[N1 2026-10-21] coffee w/ Ben Kim, Centerview M&A. talked about the healthcare deal he staffed and his move from Chicago. follow up in 2 wks\nSAVED_NOTES>>>",
+  "writtenOn": "prompt",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.447Z",
+  "people": {},
+  "openTasks": {},
+  "response": {
+    "subject": "Following up",
+    "greetingName": "Ben",
+    "signoff": "Best,",
+    "paragraphs": [
+      "I hope you've been well since we spoke on Oct 21. I wanted to follow up and see if you had time for a quick call."
+    ],
+    "claims": [
+      {
+        "text": "talked about the healthcare deal he staffed and his move from Chicago",
+        "evidence": "talked about the healthcare deal he staffed and his move from Chicago"
+      }
+    ]
+  }
+}

@@ -8,10 +8,8 @@ import type { AnalyzeInput, AnalyzeNote } from "@/lib/contracts";
 import { MAX_NOTE_CHARS } from "@/lib/limits";
 import { DEMO_HOURLY_LIMIT, HOURLY_LIMIT, type UsageLimiter } from "@/lib/ai/usage";
 
-export interface SessionUser {
-  id: string;
-  demo: boolean;
-}
+import type { SessionUser } from "../../session";
+export type { SessionUser };
 
 export interface AnalyzeHandlerDeps {
   getUser: (request: Request) => Promise<SessionUser | null>;

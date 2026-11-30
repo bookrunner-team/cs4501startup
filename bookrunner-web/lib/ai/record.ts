@@ -11,13 +11,14 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
-import type { AnalyzeInput, LlmClient, Suggestion } from "../contracts";
+import type { AnalyzeInput, DraftKind, LlmClient, Suggestion } from "../contracts";
 import { createMemoryDb, createMemoryStore } from "../fakes/memory-db";
-import { FAKE_CASES, fakeAnalyze, type FakeCase } from "../fakes/fake-analyze";
+import { createFakeDrafts, FAKE_CASES, fakeAnalyze, type FakeCase } from "../fakes/fake-analyze";
 import { ClaudeClient } from "../llm/client";
 import { CLAUDE_MODEL } from "../llm/model";
 import { makeAnalyzeNote } from "./analyze";
-import { recordingKey } from "./recorded-client";
+import { makeDraftMessage, makePrepBriefFor } from "./drafts";
+import { PROMPT_KEY_DATE, promptKey, recordingKey } from "./recorded-client";
 import type { Recording } from "./recorded/types";
 import { inputFrom } from "./testing";
 
@@ -80,6 +81,7 @@ async function main() {
     const key = recordingKey(c.noteText, c.writtenOn);
     const recording: Recording = {
       key,
+      kind: "analyze",
       note: c.noteText,
       writtenOn: c.writtenOn,
       source: fromFakes ? "hand-written" : "recorded",
@@ -92,6 +94,63 @@ async function main() {
     const file = `${slug(c.noteText)}-${key}.json`;
     results.push({ file, recording });
     console.log(`got   ${c.edgeCase} → ${file}`);
+  }
+
+  // Drafts and briefs for every sample person, keyed by the prompt.
+  const db = createMemoryDb({ store: createMemoryStore(), userId: "recorder-drafts" });
+  const fake = createFakeDrafts(db);
+  const record = async (label: string, kind: "draft" | "brief", run: (llm: LlmClient) => Promise<unknown>, fromFakes: (user: string) => Promise<unknown>) => {
+    let raw: unknown = undefined;
+    let prompt = "";
+    let failure: unknown = null;
+    await run({
+      async completeJson(system, user, schema) {
+        prompt = user;
+        try {
+          raw = live ? await live.completeJson(system, user, schema) : await fromFakes(user);
+          return raw;
+        } catch (error) {
+          failure = error;
+          throw error;
+        }
+      },
+    });
+    if (failure && raw === undefined) throw new Error(`${label} failed: ${failure instanceof Error ? failure.message : String(failure)}. Nothing was changed in lib/ai/recorded/.`);
+    if (raw === undefined || raw === null) return console.log(`skip  ${label} (no AI call needed)`);
+    const key = promptKey(prompt);
+    const file = `${kind}-${slug(label)}-${key}.json`;
+    results.push({ file, recording: { key, kind, note: prompt, writtenOn: PROMPT_KEY_DATE, source: fromFakes_ ? "hand-written" : "recorded", model: fromFakes_ ? null : CLAUDE_MODEL, recordedAt: new Date().toISOString(), people: {}, openTasks: {}, response: raw } });
+    console.log(`got   ${label} → ${file}`);
+  };
+  const fromFakes_ = fromFakes;
+  for (const person of await db.listPeople()) {
+    for (const kind of ["thank_you", "bump", "intro_email"] as DraftKind[]) {
+      await record(`${person.name} ${kind}`, "draft", (llm) => makeDraftMessage({ llm, db })(person.id, kind), async () => {
+        const r = await fake.draftMessage(person.id, kind);
+        if (r.kind !== "ok") return null;
+        const { subject, greetingName, paragraphs, signoff, claims, removed } = r.draft;
+        // The stand-in's Denver example: the model "says" it, and the check removes it.
+        const denver = removed.includes("our talk about Denver");
+        return {
+          subject, greetingName, signoff,
+          paragraphs: denver ? [...paragraphs, "I also enjoyed our talk about Denver."] : paragraphs,
+          claims: denver ? [...claims, { text: "our talk about Denver", evidence: "talked about Denver" }] : claims,
+        };
+      });
+    }
+    await record(`${person.name} brief`, "brief", (llm) => makePrepBriefFor({ llm, db })(person.id), async (user) => {
+      const r = await fake.prepBriefFor(person.id);
+      if (r.kind !== "ok") return null;
+      const lines = user.split("\n");
+      const noteFor = (evidence: string) => {
+        const line = lines.find((l) => /^\[N\d+ /.test(l) && l.toLowerCase().includes(evidence.toLowerCase()));
+        return line ? line.slice(1, line.indexOf(" ")) : "N1";
+      };
+      return {
+        points: r.brief.points.map((p) => ({ text: p.text, evidence: p.evidence, note: noteFor(p.evidence) })),
+        askAbout: r.brief.askAbout.map((q) => q.replace(/^Suggested question:\s*/i, "")).map((q) => q.charAt(0).toUpperCase() + q.slice(1)),
+      };
+    });
   }
 
   // Every note worked: now replace the old recordings.

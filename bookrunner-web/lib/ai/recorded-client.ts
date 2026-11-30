@@ -56,3 +56,23 @@ export function makeRecordedClient(input: AnalyzeInput, recordings: Recording[] 
     },
   };
 }
+
+// Drafts and briefs: their prompts hold no database ids (notes are labelled N1, N2...),
+// so the recording is keyed by the prompt itself.
+export const PROMPT_KEY_DATE = "prompt";
+
+export function promptKey(user: string): string {
+  const promptOnly = user.replace(/\n\nYour previous answer[^\n]*\n/, "\n"); // a retry note doesn't change the answer
+  return recordingKey(promptOnly, PROMPT_KEY_DATE);
+}
+
+export function makePromptRecordedClient(recordings: Recording[] = RECORDINGS): LlmClient {
+  return {
+    async completeJson(_system, user) {
+      const key = promptKey(user);
+      const recording = recordings.find((r) => r.key === key);
+      if (!recording) throw new NoRecordingError(`No recording for key ${key}`);
+      return recording.response;
+    },
+  };
+}

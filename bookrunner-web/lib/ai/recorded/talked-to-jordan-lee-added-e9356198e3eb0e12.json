@@ -1,31 +1,32 @@
 {
   "key": "e9356198e3eb0e12",
+  "kind": "analyze",
   "note": "talked to Jordan Lee, added me to the UVA list",
   "writtenOn": "2026-10-28",
   "source": "hand-written",
   "model": null,
-  "recordedAt": "2026-11-30T18:57:35.179Z",
+  "recordedAt": "2026-11-30T19:34:55.433Z",
   "people": {
-    "f4748409-e359-4b31-b9be-c5194d49f6de": "Sarah Chen",
-    "8cf34f49-529e-4a35-aea3-87e47e16eedc": "Jordan Lee",
-    "60888869-eee4-47a6-af0d-f2b69cbac414": "Priya Shah",
-    "8103edff-6327-4fce-b542-113a6adc1b3e": "Ben Kim",
-    "20662394-0de6-4ded-b486-9658969ae72e": "Marcus Webb",
-    "e17cfac1-78a5-458d-8118-d36487ecbbbe": "Alex Rivera",
-    "75efcdc8-7ca5-45dc-8fc0-4d8a93cdf161": "Dana Ortiz"
+    "c4b27ad5-6e0d-4138-8ab0-4339fd049f2c": "Sarah Chen",
+    "6b12a90b-9eab-421d-8f90-fcbb970469db": "Jordan Lee",
+    "4452c787-4a93-4a23-95dc-f2798894de5f": "Priya Shah",
+    "559968f4-cbc8-4bf4-b653-7cfa1851925a": "Ben Kim",
+    "029ab23a-a7bb-4783-96e6-94e7ada176ef": "Marcus Webb",
+    "5dd7cf79-2c2f-447b-a358-87472834ea79": "Alex Rivera",
+    "a3b41a4f-eead-43de-819d-66ffc747b1ca": "Dana Ortiz"
   },
   "openTasks": {
-    "d4072e1f-6bc8-496b-8912-332e522b9838": "Reach out to Jordan",
-    "80b468fe-69dd-4856-b80f-43469de5ebb9": "Follow up with Ben Kim"
+    "9f002af3-6308-4ce9-b832-1010c61421a0": "Reach out to Jordan",
+    "2152b7d5-8acb-4916-8fb4-ab7b89fd755f": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
         "kind": "close_task",
-        "taskId": "d4072e1f-6bc8-496b-8912-332e522b9838",
+        "taskId": "9f002af3-6308-4ce9-b832-1010c61421a0",
         "person": {
-          "existingId": "8cf34f49-529e-4a35-aea3-87e47e16eedc",
+          "existingId": "6b12a90b-9eab-421d-8f90-fcbb970469db",
           "quote": "Jordan Lee"
         },
         "evidence": {
@@ -36,7 +37,7 @@
       {
         "kind": "timeline",
         "person": {
-          "existingId": "8cf34f49-529e-4a35-aea3-87e47e16eedc",
+          "existingId": "6b12a90b-9eab-421d-8f90-fcbb970469db",
           "quote": "Jordan Lee"
         },
         "text": {
