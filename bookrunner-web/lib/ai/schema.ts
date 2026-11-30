@@ -1,0 +1,43 @@
+// The shape the model must return, built from ModelSuggestion (lib/contracts.ts).
+//
+// Every object is strict: a field the contract doesn't have (due, firmId, state,
+// confidence, a person field on a task) makes the whole output invalid, so the model
+// can't fill in what code is meant to work out. schema.test.ts checks at compile time
+// that this schema and ModelSuggestion are exactly the same type.
+
+import { z } from "zod";
+import type { ModelSuggestion } from "../contracts";
+
+const quoted = <T extends z.ZodType>(value: T) => z.strictObject({ value, quote: z.string().nullable() });
+
+const stage = z.enum(["to_reach", "emailed", "chat_booked", "chatted", "introduced_you"]);
+const taskKind = z.enum(["thank_you", "follow_up", "reach_out", "chat", "add_notes"]);
+
+const personRef = z.union([
+  z.strictObject({ existingId: z.string(), quote: z.string() }),
+  z.strictObject({ newName: quoted(z.string()) }),
+]);
+
+const personFields = {
+  title: quoted(z.string()).optional(),
+  firm: quoted(z.string()).optional(),
+  group: quoted(z.string()).optional(),
+  city: quoted(z.string()).optional(),
+  stage: quoted(stage).optional(),
+};
+
+export const modelSuggestionSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("new_person"), name: quoted(z.string()), ...personFields }),
+  z.strictObject({ kind: z.literal("update_person"), person: personRef, set: z.strictObject(personFields) }),
+  z.strictObject({ kind: z.literal("new_task"), person: personRef, taskKind, label: z.string(), duePhrase: quoted(z.string()).nullable() }),
+  z.strictObject({ kind: z.literal("update_task"), taskId: z.string(), person: personRef, duePhrase: quoted(z.string()) }),
+  z.strictObject({ kind: z.literal("close_task"), taskId: z.string(), person: personRef, evidence: quoted(z.string()) }),
+  z.strictObject({ kind: z.literal("new_intro"), from: personRef, to: personRef, evidence: quoted(z.string()) }),
+  z.strictObject({ kind: z.literal("timeline"), person: personRef, text: quoted(z.string()) }),
+]);
+
+export const modelOutputSchema = z.strictObject({ suggestions: z.array(modelSuggestionSchema) });
+export type ModelOutput = { suggestions: ModelSuggestion[] };
+
+// Sent to the model as structured output.
+export const modelJsonSchema = z.toJSONSchema(modelOutputSchema);
