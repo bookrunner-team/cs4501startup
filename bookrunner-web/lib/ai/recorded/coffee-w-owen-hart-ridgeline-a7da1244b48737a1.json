@@ -1,0 +1,37 @@
+{
+  "key": "a7da1244b48737a1",
+  "note": "coffee w/ Owen Hart, Ridgeline Capital (PE)",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.169Z",
+  "people": {
+    "11e1c357-5e56-41b4-b356-706d0b4ba5fd": "Sarah Chen",
+    "13bc286d-c65d-4c9e-929f-c7068fc5aa68": "Jordan Lee",
+    "98e42082-89b9-4087-add4-59a92f9af4e3": "Priya Shah",
+    "258a590c-2ade-49a7-b8e9-cd2267e2cbe4": "Ben Kim",
+    "b3213fec-0078-47ec-b900-71e0e018187a": "Marcus Webb",
+    "77db5e28-a846-4e35-b9f1-f6bc36e3d6ae": "Alex Rivera",
+    "9f82263a-dc1a-41c7-b83a-d783715afcdb": "Dana Ortiz"
+  },
+  "openTasks": {
+    "bb616b3d-b0f0-4e4f-a90c-00659bfecea7": "Reach out to Jordan",
+    "dda0ef08-930d-4f40-9124-d98e485561f3": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Owen Hart",
+          "quote": "Owen Hart"
+        },
+        "firm": {
+          "value": "Ridgeline Capital",
+          "quote": "Ridgeline Capital"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "key": "947d84f15d9d6cc6",
+  "note": "coffee w/ Mia Lopez, JPN TNT",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.170Z",
+  "people": {
+    "8ea979fa-f468-4997-afb4-20df6689e874": "Sarah Chen",
+    "d51e79f4-b29c-4af0-95d2-85a36b47291f": "Jordan Lee",
+    "42f7e3ea-a33e-4182-9d00-072af54b6273": "Priya Shah",
+    "2ed3184d-146b-4af8-992d-ac77ac376154": "Ben Kim",
+    "5d39dad2-c7e0-4def-9315-11cc8b5afb58": "Marcus Webb",
+    "9fa85195-58e9-4132-91b0-6bd345c3fc43": "Alex Rivera",
+    "05163d28-452f-4a68-9765-fd3f60811f63": "Dana Ortiz"
+  },
+  "openTasks": {
+    "e6bb77dd-c4c9-4e53-99a3-e3e59c1844d6": "Reach out to Jordan",
+    "0134dc7e-2750-48ef-96f6-5bbe054bdefc": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Mia Lopez",
+          "quote": "Mia Lopez"
+        },
+        "firm": {
+          "value": "JPN",
+          "quote": "JPN"
+        },
+        "group": {
+          "value": "TNT",
+          "quote": "TNT"
+        }
+      }
+    ]
+  }
+}

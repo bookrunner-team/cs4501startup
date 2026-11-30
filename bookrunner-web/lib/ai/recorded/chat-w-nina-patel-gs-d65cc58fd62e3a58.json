@@ -1,0 +1,41 @@
+{
+  "key": "d65cc58fd62e3a58",
+  "note": "chat w/ Nina Patel, GS natural resources",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.167Z",
+  "people": {
+    "e8ba0780-1e96-4b12-b2c9-20605310d1a4": "Sarah Chen",
+    "6d849131-34e5-4bfa-a853-3ef4c4fd655d": "Jordan Lee",
+    "07b0fc53-815d-494f-b3dd-f52acf58b2b8": "Priya Shah",
+    "25af6f09-a0d4-48c6-a833-e8d3bd81f4e3": "Ben Kim",
+    "669e042f-e0ca-4c49-8bbf-50bf2e1e379c": "Marcus Webb",
+    "4ff6c88f-9b8e-4723-bbfb-dc3fe31f3be1": "Alex Rivera",
+    "ce4efe23-8f2b-4b30-945d-71ce378c9800": "Dana Ortiz"
+  },
+  "openTasks": {
+    "7ca635f0-7e65-420a-a285-f6db52ced7f1": "Reach out to Jordan",
+    "1e9cf68c-afe6-43db-9734-d4814c05cc14": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Nina Patel",
+          "quote": "Nina Patel"
+        },
+        "firm": {
+          "value": "GS",
+          "quote": "GS"
+        },
+        "group": {
+          "value": "natural resources",
+          "quote": "natural resources"
+        }
+      }
+    ]
+  }
+}

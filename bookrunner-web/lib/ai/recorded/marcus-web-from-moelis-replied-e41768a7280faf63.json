@@ -1,0 +1,37 @@
+{
+  "key": "e41768a7280faf63",
+  "note": "Marcus Web from Moelis replied",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.166Z",
+  "people": {
+    "830650b6-741c-40df-b564-818128c3fda3": "Sarah Chen",
+    "5098d0bb-b478-454c-95f6-ecc6c6941ca6": "Jordan Lee",
+    "20a5d171-e856-4802-8614-bb873050e4da": "Priya Shah",
+    "dfa12e86-2b46-41c1-8b48-c60ca1e6194c": "Ben Kim",
+    "135494b7-5576-4f01-a851-50dde03f651c": "Marcus Webb",
+    "9be8d50d-5fd3-49bc-a890-1dc8abbeec23": "Alex Rivera",
+    "14b1d1e2-1a4c-410f-8abd-7c2bf6c32328": "Dana Ortiz"
+  },
+  "openTasks": {
+    "cae130d9-c59a-46b3-bbbc-4c9467d435c4": "Reach out to Jordan",
+    "28b3220c-393b-450d-b978-a8a470ec876f": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "135494b7-5576-4f01-a851-50dde03f651c",
+          "quote": "Marcus Web"
+        },
+        "text": {
+          "value": "replied",
+          "quote": "replied"
+        }
+      }
+    ]
+  }
+}

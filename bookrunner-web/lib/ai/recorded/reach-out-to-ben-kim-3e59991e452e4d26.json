@@ -1,0 +1,39 @@
+{
+  "key": "3e59991e452e4d26",
+  "note": "reach out to Ben Kim in jan",
+  "writtenOn": "2026-11-20",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.174Z",
+  "people": {
+    "a15d8afa-70f8-4d95-a896-8f4498d18fe9": "Sarah Chen",
+    "b968ab86-3dba-4672-ae13-f5a1391c91af": "Jordan Lee",
+    "cb0a9ca3-6e68-4e81-b146-f2c877074209": "Priya Shah",
+    "432d7fb8-735d-4ee6-87c5-32b416920911": "Ben Kim",
+    "23808881-3717-4e1e-a22b-141f46269c22": "Marcus Webb",
+    "9751e8c6-cdc6-4e78-8637-50b6c0582fcf": "Alex Rivera",
+    "90e780ed-587c-495a-b809-78f7a249fea7": "Dana Ortiz"
+  },
+  "openTasks": {
+    "bec449ee-089b-446b-b4f1-a64f3c41088b": "Reach out to Jordan",
+    "16727791-c08f-44ba-8e48-b757e558f589": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "432d7fb8-735d-4ee6-87c5-32b416920911",
+          "quote": "Ben Kim"
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to Ben Kim",
+        "duePhrase": {
+          "value": "in jan",
+          "quote": "in jan"
+        }
+      }
+    ]
+  }
+}

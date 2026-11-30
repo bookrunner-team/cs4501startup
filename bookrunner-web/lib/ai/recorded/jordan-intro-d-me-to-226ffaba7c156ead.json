@@ -1,0 +1,41 @@
+{
+  "key": "226ffaba7c156ead",
+  "note": "Jordan intro'd me to Sarah… Jordan connected me with Sarah",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T18:57:35.183Z",
+  "people": {
+    "e9ef0a67-5e8a-4dfa-9231-579daa07f564": "Sarah Chen",
+    "52ef77d9-2a8a-47fd-96aa-97d32e502bd2": "Jordan Lee",
+    "de8184a4-3759-4015-851c-99e1994f5b6e": "Priya Shah",
+    "c853967b-bd68-4dd7-97cd-4a513b821596": "Ben Kim",
+    "881db733-90ae-4302-92cc-27240565ec32": "Marcus Webb",
+    "7376cf20-8f08-4807-a0ce-2a7ea14210b6": "Alex Rivera",
+    "922b88fd-d407-4971-b826-9d1ab83d26c0": "Dana Ortiz"
+  },
+  "openTasks": {
+    "49ca2958-f835-4649-8347-de7fb230bc5d": "Reach out to Jordan",
+    "f73c554f-0669-43ae-8077-77b11fa76f0e": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_intro",
+        "from": {
+          "existingId": "52ef77d9-2a8a-47fd-96aa-97d32e502bd2",
+          "quote": "Jordan"
+        },
+        "to": {
+          "existingId": "e9ef0a67-5e8a-4dfa-9231-579daa07f564",
+          "quote": "Sarah"
+        },
+        "evidence": {
+          "value": "Jordan intro'd me to Sarah",
+          "quote": "Jordan intro'd me to Sarah"
+        }
+      }
+    ]
+  }
+}

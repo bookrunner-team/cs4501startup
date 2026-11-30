@@ -133,6 +133,8 @@ async function askModel(input: AnalyzeInput, deps: AnalyzeDeps): Promise<ModelAn
       raw = await withTimeout(deps.llm.completeJson(SYSTEM_PROMPT, userMessage(input, retryNote), modelJsonSchema), deps.timeoutMs ?? MAIN_MODEL_TIMEOUT_MS);
     } catch (error) {
       if (error instanceof Timeout) return { ok: false, message: TIMEOUT_MESSAGE }; // no retry: it would double the wait
+      // An error meant for the student (fake mode's "no recording") is shown as is, no retry.
+      if (error instanceof Error && "userMessage" in error && typeof error.userMessage === "string") return { ok: false, message: error.userMessage };
       if (!(error instanceof LlmError)) throw error;
       retryNote = "Your previous answer was not valid JSON. Answer again with valid JSON only.";
       continue;
