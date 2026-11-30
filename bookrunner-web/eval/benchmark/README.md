@@ -10,8 +10,23 @@
 | `cases/B01.json` … `B24.json` | One case each: `note`, `expected`, and `why`. B16 has three variants (a, b, c). |
 | `score.mjs` | Scorer. `node score.mjs <outputsDir>` prints PASS/FAIL per case and the failing checks. |
 | `score.test.mjs` | Tests for the scorer (`node --test score.test.mjs`, 49 passing). Perfect outputs pass, known failure modes fail. |
+| `B25.capture.tsx` | Separate capture integration test for approved P4. |
 
 **Reference date for all cases is Wed 2026-10-21**, the same "today" as `alpha/fixtures-draft` (note-14's "monday" = Oct 26, note-04's "after thanksgiving" = Nov 30).
+
+## B25 · malformed model responses
+
+Run from `bookrunner-web/`:
+
+```sh
+npx vitest run --config eval/benchmark/vitest.b25.config.ts
+```
+
+B25 submits a valid synthetic note through the rendered Capture page and the real `/api/extract` handler. The mock replaces only the model SDK call and queues malformed JSON followed by valid JSON with the wrong extraction schema. The test requires exactly two model calls, a schema failure returned to the caller, a visible retry message, and an unchanged store, including existing contacts, tasks, and introductions. The note can remain in the editor as unsaved text.
+
+The generic scorer reads only `cases/*.json` and compares output fields. It cannot observe model calls, validation failures, or saved state, so B25 runs separately from its 49 tests.
+
+**Current result:** the first JSON parse error leaves the retry loop after one model call. The route returns an HTTP 502 error and the second response never reaches schema validation. The editor and no-save assertions pass. The retry and structured-failure assertions fail.
 
 ## Output the pipeline must produce (BenchmarkOutput)
 
