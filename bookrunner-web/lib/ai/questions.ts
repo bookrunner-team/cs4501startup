@@ -74,6 +74,15 @@ function questionsFor(s: Suggestion, reasons: Reason[], ctx: CheckContext): Quic
         const prompt = now ? `Your record says ${now} (set by you). Change to ${r.proposed}?` : `You set this person's ${r.field} yourself. Change it to ${r.proposed}?`;
         return question(qid(s.id, "overwrite", r.field), "overwrite_yours", s.id, prompt, r.proposed, [["Keep", "keep"], [`Change to ${r.proposed}`, "change"]], "keep");
       }
+      case "loop": {
+        // Saving this would make an introduction loop. The default keeps what's saved.
+        const from = name(r.fromId);
+        const to = name(r.toId);
+        if (r.direct) {
+          return question(qid(s.id, "loop"), "other", s.id, `${to} already introduced you to ${from}. Which is right?`, null, [[`${to} introduced ${from}`, "keep"], [`${from} introduced ${to}`, "switch"]], "keep");
+        }
+        return question(qid(s.id, "loop"), "other", s.id, `${from} is already in ${to}'s introduction chain. Save this anyway?`, null, [["Don't save it", "keep"], ["Save it", "switch"]], "keep");
+      }
     }
   });
 }
@@ -143,6 +152,8 @@ export const applyAnswers: ApplyAnswers = (result, answers) => {
       }
     } else if (kind === "date") {
       target.due = answer === "none" ? null : answer;
+    } else if (kind === "loop" && answer === "keep") {
+      nothingLeft.add(s.id);
     } else if (kind === "overwrite" && answer === "keep" && s.kind === "update_person") {
       const key = PERSON_FIELD_KEY[detail as PersonField];
       if (key) delete (s.set as Record<string, unknown>)[key];

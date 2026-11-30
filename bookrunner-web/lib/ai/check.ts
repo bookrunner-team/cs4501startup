@@ -28,7 +28,8 @@ export type Reason =
   | { kind: "person"; path: string; written: string; match: Exclude<MatchResult, { kind: "new" }> }
   | { kind: "firm"; written: string; resolution: Exclude<FirmResolution, { kind: "match" }> }
   | { kind: "date"; phrase: string; resolved: ResolvedDate }
-  | { kind: "overwrite"; field: PersonField; personId: string; proposed: string };
+  | { kind: "overwrite"; field: PersonField; personId: string; proposed: string }
+  | { kind: "loop"; fromId: string; toId: string; direct: boolean };
 
 export interface Checked {
   suggestion: Suggestion;
