@@ -5,3 +5,5 @@ next-env.d.ts
 coverage/
 .env*.local
 test-results.json
+.stryker-tmp/
+reports/
