@@ -1,0 +1,38 @@
+{
+  "key": "984afabc137699b9",
+  "kind": "analyze",
+  "note": "great chat with Marcus Webb, keep in touch",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.431Z",
+  "people": {
+    "4cfae3c6-6de5-4f13-a7c0-2911f230e954": "Sarah Chen",
+    "075d7101-d742-420b-abc5-1ca950e4b2e2": "Jordan Lee",
+    "b145b5d3-02fd-433a-ba72-1812f053c528": "Priya Shah",
+    "cca7c50b-961e-4042-9205-93c2bd84b188": "Ben Kim",
+    "0695aff5-ff18-435f-9d96-5b5933237c26": "Marcus Webb",
+    "8b3bc3cc-353c-4d0a-82ab-1cf236dbf0c9": "Alex Rivera",
+    "9d72292f-cb79-462c-9174-b99480cc7f27": "Dana Ortiz"
+  },
+  "openTasks": {
+    "503d3731-43d0-42a4-8df4-3b2de54fd76a": "Reach out to Jordan",
+    "72f9efc7-1400-4d52-98a8-4736339a1e8f": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "0695aff5-ff18-435f-9d96-5b5933237c26",
+          "quote": "Marcus Webb"
+        },
+        "text": {
+          "value": "great chat",
+          "quote": "great chat"
+        }
+      }
+    ]
+  }
+}

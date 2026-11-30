@@ -27,13 +27,17 @@ import type {
 } from "../contracts";
 import { formatShort } from "../dates";
 import { BUILT_IN_FIRMS } from "./memory-db";
+import { matchPerson } from "../ai/match";
 
 // ── the notes ───────────────────────────────────────────────────────────────
 
 const RAMBLE =
   "Long day of recruiting stuff, went to the info session, grabbed food after, talked about deal flow and what the summer class looks like and how people spend weekends. ";
-// E03: about 1,500 words, with the follow-up only in the last line.
-export const LONG_NOTE = RAMBLE.repeat(53).trim() + "\nfollow up in 2 wks with Ben Kim";
+// E03: as long as a note can be (just under the 5,000-character limit, about 800 words),
+// with the follow-up only in the last line. The edge case says 1,500 words, which can't
+// fit in 5,000 characters; raised with the team.
+const LAST_LINE = "\nfollow up in 2 wks with Ben Kim";
+export const LONG_NOTE = RAMBLE.repeat(40).slice(0, 4990 - LAST_LINE.length).trim() + LAST_LINE;
 
 export interface FakeCase {
   edgeCase: string; // E-number from edge-cases.md
@@ -110,8 +114,10 @@ class Builder {
     if (!p) throw new Error(`fake-analyze: ${name} is not in the input`);
     return { existingId: p.id, quote };
   }
+  // Someone the app already matches exactly, e.g. through a confirmed nickname.
   findByNickname(written: string) {
-    return this.input.people.find((p) => p.removedAt === null && p.nicknames.some((n) => norm(n) === norm(written)));
+    const match = matchPerson(written, this.input.people);
+    return match.kind === "exact" ? this.input.people.find((p) => p.id === match.personId) : undefined;
   }
   byFirstName(first: string) {
     return this.input.people.filter((p) => p.removedAt === null && norm(p.name).split(" ")[0] === norm(first));

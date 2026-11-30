@@ -1,0 +1,42 @@
+{
+  "key": "47f54862d1d63c17",
+  "kind": "analyze",
+  "note": "Priya Shah, via Dana",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.436Z",
+  "people": {
+    "680b06f9-df2b-4d2a-9afc-f231de6a2b51": "Sarah Chen",
+    "ac243cb4-9fae-4719-8487-3c1b7c2b7f30": "Jordan Lee",
+    "e408516f-739e-4098-a092-4ed427e1a666": "Priya Shah",
+    "76a3eac5-52d5-464f-80bb-84df683df1c3": "Ben Kim",
+    "b25b731d-9b4a-482f-9009-00f3e813addd": "Marcus Webb",
+    "f475c86a-f354-4366-8c3b-56df5511819c": "Alex Rivera",
+    "a3100439-4924-490a-87a3-65f7a7a2fc7f": "Dana Ortiz"
+  },
+  "openTasks": {
+    "cd35ba0d-8984-4871-9c1b-12dfd552de66": "Reach out to Jordan",
+    "9005ba4b-dc0f-482f-82e7-26c65f0956b1": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_intro",
+        "from": {
+          "existingId": "a3100439-4924-490a-87a3-65f7a7a2fc7f",
+          "quote": "Dana"
+        },
+        "to": {
+          "existingId": "e408516f-739e-4098-a092-4ed427e1a666",
+          "quote": "Priya Shah"
+        },
+        "evidence": {
+          "value": "via Dana",
+          "quote": "via Dana"
+        }
+      }
+    ]
+  }
+}

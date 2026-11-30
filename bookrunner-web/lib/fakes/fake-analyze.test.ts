@@ -119,7 +119,8 @@ describe("fake analyze shows each path the page must handle", () => {
   });
 
   it("keeps the follow-up at the end of the long note", async () => {
-    expect(LONG_NOTE.split(/\s+/).length).toBeGreaterThan(1400);
+    expect(LONG_NOTE.length).toBeLessThanOrEqual(5000);
+    expect(LONG_NOTE.split(/\s+/).length).toBeGreaterThan(700);
     const r = await run("E03");
     expect(r.kind === "review" && r.suggestions[0]).toMatchObject({ kind: "new_task", due: "2026-11-04" });
   });
@@ -151,6 +152,13 @@ describe("fake analyze shows each path the page must handle", () => {
       await db.saveReviewedNote(note.id, [{ id: "t", confidence: 1, check: { quotes: {}, dateFromCode: false, secondOpinion: "not_needed" }, state: "ready", kind: "timeline", person: { existingId: m.id, quote: "Marcus Web" }, text: { value: "replied", quote: "replied" } }], {});
     });
     expect(marcus.kind === "review" && marcus.questions).toEqual([]);
+
+    const benjamin = await run("E13", async (db) => {
+      const b = (await db.listPeople()).find((p) => p.name === "Ben Kim")!;
+      const note = await db.saveDraftNote({ text: "coffee with Benjamin Kim", source: "typed", quickLog: null, writtenOn: "2026-10-21", personId: null });
+      await db.saveReviewedNote(note.id, [{ id: "t", confidence: 1, check: { quotes: {}, dateFromCode: false, secondOpinion: "not_needed" }, state: "ready", kind: "timeline", person: { existingId: b.id, quote: "Benjamin Kim" }, text: { value: "coffee", quote: "coffee" } }], {});
+    });
+    expect(benjamin.kind === "review" && benjamin.questions).toEqual([]);
 
     const ridgeline = await run("E20", async (db) => {
       await db.addFirm({ name: "Ridgeline Capital", kind: "private_equity", aliases: ["Ridgeline"], groups: [] });

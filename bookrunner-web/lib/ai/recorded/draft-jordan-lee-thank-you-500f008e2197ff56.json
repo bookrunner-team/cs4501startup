@@ -1,0 +1,25 @@
+{
+  "key": "500f008e2197ff56",
+  "kind": "draft",
+  "note": "KIND: thank_you\nTO: Jordan Lee (Associate, RX, Lazard)\n<<<SAVED_NOTES\n[N1 2026-10-02] Jordan Lee, Lazard RX, met at the info session. offered to intro me to Sarah and Priya\nSAVED_NOTES>>>",
+  "writtenOn": "prompt",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.445Z",
+  "people": {},
+  "openTasks": {},
+  "response": {
+    "subject": "Thank you",
+    "greetingName": "Jordan",
+    "signoff": "Best,",
+    "paragraphs": [
+      "Thank you for taking the time to chat. I especially enjoyed hearing met at the info session."
+    ],
+    "claims": [
+      {
+        "text": "met at the info session",
+        "evidence": "met at the info session"
+      }
+    ]
+  }
+}

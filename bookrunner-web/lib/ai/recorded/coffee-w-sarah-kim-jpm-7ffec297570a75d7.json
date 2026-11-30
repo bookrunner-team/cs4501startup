@@ -1,0 +1,42 @@
+{
+  "key": "7ffec297570a75d7",
+  "kind": "analyze",
+  "note": "coffee w/ Sarah Kim, JPM DCM",
+  "writtenOn": "2026-10-21",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.416Z",
+  "people": {
+    "0fcfff4e-b3df-4f3e-9fe4-1a913730dae8": "Sarah Chen",
+    "3002ab38-e100-467f-b9f3-b381742d2cf6": "Jordan Lee",
+    "33c01e2a-8761-451c-89c3-2c6d28f05a90": "Priya Shah",
+    "bb8ba335-df79-46d6-99dd-b26bf7631e8f": "Ben Kim",
+    "35fa6bcf-7bbc-48e2-a6ec-fcb7d64f337b": "Marcus Webb",
+    "f416816a-4763-4cd4-8c46-f7cf7e01579b": "Alex Rivera",
+    "5fe70486-86d9-4f01-b6e6-51f2df082996": "Dana Ortiz"
+  },
+  "openTasks": {
+    "abfddf85-86ba-4ffa-a90a-327f36d51e15": "Reach out to Jordan",
+    "e5a77b56-f170-4851-9a56-200a3a74b645": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Sarah Kim",
+          "quote": "Sarah Kim"
+        },
+        "firm": {
+          "value": "JPM",
+          "quote": "JPM"
+        },
+        "group": {
+          "value": "DCM",
+          "quote": "DCM"
+        }
+      }
+    ]
+  }
+}

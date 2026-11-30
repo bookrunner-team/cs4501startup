@@ -24,18 +24,13 @@ import type {
   Task,
   UserId,
 } from "../contracts";
-import { FIRMS } from "../firms/data";
-import { resolveFirm } from "../firms/resolve";
+import { BUILT_IN_FIRMS, resolveFirmText } from "../firms/catalog";
+import { nicknameToRemember } from "../ai/match";
 import { SEED_INTROS, SEED_NOTES, SEED_PEOPLE, SEED_TASKS } from "./seed";
 
 const MAX_CHAIN_STEPS = 10;
 
-// Built-in firms in the shared Firm shape. Groups and private equity firms arrive with
-// the firm work (Feature 8); Carlyle is here now so fake-analyze's E19 answer resolves.
-export const BUILT_IN_FIRMS: Firm[] = [
-  ...FIRMS.map((f): Firm => ({ id: f.id, name: f.name, kind: "bank", aliases: [...f.aliases], groups: [], ownerId: null })),
-  { id: "carlyle", name: "The Carlyle Group", kind: "private_equity", aliases: ["Carlyle"], groups: [], ownerId: null },
-];
+export { BUILT_IN_FIRMS };
 
 export const SAMPLE_PEER_TIPS: PeerTip[] = [
   { id: "sample-lazard-rx", topic: "Lazard RX", text: "Most students got in through an introduction, not a cold email.", contributors: 12, sample: true },
@@ -236,13 +231,13 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
     return p;
   }
 
-  // A matched quote that isn't the name, the first name or a known nickname is how the
-  // student wrote this person ("Benjamin Kim", "Marcus Web"). Remember it, so the next
-  // note matches with no question (E13, E15).
+  // A matched quote that isn't how the person is known yet is how the student writes
+  // them. Remember it (as a first name if only that differs), so the next note matches
+  // with no question (E13, E15).
   function rememberNickname(change: ChangeRecord, p: StoredPerson, quote: string) {
-    const q = norm(quote);
-    if (!q || q === norm(p.name) || q === firstName(p.name) || p.nicknames.some((n) => norm(n) === q)) return;
-    put(change, "people", { ...p, nicknames: [...p.nicknames, quote.trim()], updatedAt: now() });
+    const nickname = nicknameToRemember(quote, p.name);
+    if (!nickname || p.nicknames.some((n) => norm(n) === norm(nickname))) return;
+    put(change, "people", { ...p, nicknames: [...p.nicknames, nickname], updatedAt: now() });
   }
 
   function applyPersonFields(change: ChangeRecord, p: StoredPerson, fields: Partial<Record<"title" | "group" | "city" | "stage", { value: unknown }>>, firmId?: string | null): StoredPerson {
@@ -373,6 +368,8 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
           case "new_intro": {
             const from = personFor(change, s.from, created, "introduced_you");
             const to = personFor(change, s.to, created);
+            // The student said the reverse of a saved link is right: it replaces it, so no loop.
+            for (const l of mine(store.links.values())) if (l.fromPersonId === to.id && l.toPersonId === from.id) drop(change, "links", l.id);
             addLink(change, from.id, to.id, note.id);
             touched.push(to.id);
             break;
@@ -424,7 +421,8 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
         const dup = mine(store.links.values()).some((o) => o.fromPersonId === from && o.toPersonId === to);
         if (from !== to && !dup) put(change, "links", { ...l, fromPersonId: from, toPersonId: to });
       }
-      const nicknames = [...new Set([...keep.nicknames, gone.name, ...gone.nicknames])].filter((n) => norm(n) !== norm(keep.name));
+      const fromGone = nicknameToRemember(gone.name, keep.name);
+      const nicknames = [...new Set([...keep.nicknames, ...(fromGone ? [fromGone] : []), ...gone.nicknames])].filter((n) => norm(n) !== norm(keep.name));
       put(change, "people", { ...getPerson(keepId), nicknames, updatedAt: now() });
       put(change, "people", { ...gone, removedAt: now() });
       return commit(change);
@@ -482,7 +480,7 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
           skipped++;
           continue;
         }
-        const match = row.firmText ? resolveFirm(row.firmText) : null;
+        const match = row.firmText ? resolveFirmText(row.firmText, row.group) : null;
         const fieldSources: Person["fieldSources"] = { name: "import" };
         if (row.title) fieldSources.title = "import";
         if (match?.kind === "match") fieldSources.firmId = "import";
