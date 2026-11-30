@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { AnalyzeInput } from "../contracts";
 import { checkSuggestions } from "./check";
-import { matchPerson } from "./match";
+import { matchPerson, nicknameToRemember } from "./match";
 
 type P = AnalyzeInput["people"][number];
 const person = (id: string, name: string, nicknames: string[] = []): P => ({ id, name, nicknames, firmId: null, group: null, fieldSources: {}, removedAt: null });
@@ -48,6 +48,28 @@ describe("name matching (E10–E15)", () => {
     expect(matchPerson("Marcus Web", people)).toEqual({ kind: "exact", personId: "marcus" });
     const [s] = checkSuggestions([{ kind: "timeline", person: { existingId: "marcus", quote: "Marcus Web" }, text: { value: "replied", quote: "replied" } }], { noteText: "Marcus Web from Moelis replied", writtenOn: "2026-10-21", people, userFirms: [] });
     expect(s.state).toBe("ready");
+  });
+});
+
+describe("remembering a confirmed name (E13, E15)", () => {
+  it("a confirmed nickname is remembered as the first name: Benjamin", () => {
+    expect(nicknameToRemember("Benjamin Kim", "Ben Kim")).toBe("Benjamin");
+    const people = SEED.map((p) => (p.id === "ben" ? { ...p, nicknames: ["Benjamin"] } : p));
+    expect(matchPerson("Benjamin Kim", people)).toEqual({ kind: "exact", personId: "ben" });
+  });
+
+  it("a confirmed last-name typo is remembered as written: Marcus Web", () => {
+    expect(nicknameToRemember("Marcus Web", "Marcus Webb")).toBe("Marcus Web");
+  });
+
+  it("nothing to remember when the note used the name or the first name", () => {
+    expect(nicknameToRemember("Ben Kim", "Ben Kim")).toBeNull();
+    expect(nicknameToRemember("ben", "Ben Kim")).toBeNull();
+  });
+
+  it("a first-name nickname only counts with the right last name", () => {
+    const people = SEED.map((p) => (p.id === "ben" ? { ...p, nicknames: ["Benjamin"] } : p));
+    expect(matchPerson("Benjamin Lee", people)).toEqual({ kind: "new" });
   });
 });
 

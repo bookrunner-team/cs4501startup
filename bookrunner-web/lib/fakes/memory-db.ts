@@ -25,6 +25,7 @@ import type {
   UserId,
 } from "../contracts";
 import { BUILT_IN_FIRMS, resolveFirmText } from "../firms/catalog";
+import { nicknameToRemember } from "../ai/match";
 import { SEED_INTROS, SEED_NOTES, SEED_PEOPLE, SEED_TASKS } from "./seed";
 
 const MAX_CHAIN_STEPS = 10;
@@ -230,13 +231,13 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
     return p;
   }
 
-  // A matched quote that isn't the name, the first name or a known nickname is how the
-  // student wrote this person ("Benjamin Kim", "Marcus Web"). Remember it, so the next
-  // note matches with no question (E13, E15).
+  // A matched quote that isn't how the person is known yet is how the student writes
+  // them. Remember it (as a first name if only that differs), so the next note matches
+  // with no question (E13, E15).
   function rememberNickname(change: ChangeRecord, p: StoredPerson, quote: string) {
-    const q = norm(quote);
-    if (!q || q === norm(p.name) || q === firstName(p.name) || p.nicknames.some((n) => norm(n) === q)) return;
-    put(change, "people", { ...p, nicknames: [...p.nicknames, quote.trim()], updatedAt: now() });
+    const nickname = nicknameToRemember(quote, p.name);
+    if (!nickname || p.nicknames.some((n) => norm(n) === norm(nickname))) return;
+    put(change, "people", { ...p, nicknames: [...p.nicknames, nickname], updatedAt: now() });
   }
 
   function applyPersonFields(change: ChangeRecord, p: StoredPerson, fields: Partial<Record<"title" | "group" | "city" | "stage", { value: unknown }>>, firmId?: string | null): StoredPerson {
@@ -420,7 +421,8 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
         const dup = mine(store.links.values()).some((o) => o.fromPersonId === from && o.toPersonId === to);
         if (from !== to && !dup) put(change, "links", { ...l, fromPersonId: from, toPersonId: to });
       }
-      const nicknames = [...new Set([...keep.nicknames, gone.name, ...gone.nicknames])].filter((n) => norm(n) !== norm(keep.name));
+      const fromGone = nicknameToRemember(gone.name, keep.name);
+      const nicknames = [...new Set([...keep.nicknames, ...(fromGone ? [fromGone] : []), ...gone.nicknames])].filter((n) => norm(n) !== norm(keep.name));
       put(change, "people", { ...getPerson(keepId), nicknames, updatedAt: now() });
       put(change, "people", { ...gone, removedAt: now() });
       return commit(change);

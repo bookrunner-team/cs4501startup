@@ -115,7 +115,7 @@ export function describeDbContract(make: () => Promise<DbUnderTest>) {
       expect((await db.listPeople()).some((p) => p.name === "Benjamin Kim")).toBe(false);
       const merged = await db.getHistory(ben.id);
       expect(merged.notes.length).toBe(before.ben.notes.length + before.benjamin.notes.length);
-      expect((await byName(db, "Ben Kim")).nicknames).toContain("Benjamin Kim");
+      expect((await byName(db, "Ben Kim")).nicknames).toContain("Benjamin");
 
       await db.undo(change.id);
       expect((await db.getHistory(ben.id)).notes.length).toBe(before.ben.notes.length);
@@ -182,6 +182,14 @@ export function describeDbContract(make: () => Promise<DbUnderTest>) {
       const intro = (id: string): Suggestion => ({ ...checked, id, kind: "new_intro", from: { existingId: jordan.id, quote: "Jordan" }, to: { existingId: sarah.id, quote: "Sarah" }, evidence: { value: "Jordan intro'd me to Sarah", quote: "Jordan intro'd me to Sarah" } });
       await db.saveReviewedNote(note.id, [intro("1"), intro("2")], {});
       expect((await db.listIntroLinks()).length).toBe(before);
+    });
+
+    it("a confirmed nickname is saved as the first name (E13)", async () => {
+      const { db } = await make();
+      const ben = await byName(db, "Ben Kim");
+      const note = await db.saveDraftNote({ text: "coffee with Benjamin Kim", source: "typed", quickLog: null, writtenOn: "2026-10-28", personId: null });
+      await db.saveReviewedNote(note.id, [{ ...checked, id: "t", kind: "timeline", person: { existingId: ben.id, quote: "Benjamin Kim" }, text: { value: "coffee", quote: "coffee" } }], {});
+      expect((await byName(db, "Ben Kim")).nicknames).toEqual(["Benjamin"]);
     });
 
     it("remembers how the student wrote a matched name", async () => {

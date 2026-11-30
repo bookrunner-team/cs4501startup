@@ -116,17 +116,25 @@ export function matchPerson(written: string, people: Candidate[]): MatchResult {
   const w = norm(written);
   if (!w) return { kind: "new" };
 
-  // 1. Full name or a remembered spelling.
-  const exact = live.filter((p) => norm(p.name) === w || p.nicknames.some((n) => norm(n) === w));
+  const { first, last } = split(written);
+  // A one-word nickname ("Benjamin") is another first name: it matches only with the right last name.
+  const firstNames = (p: Candidate) => [split(p.name).first, ...p.nicknames.filter((n) => !norm(n).includes(" ")).map(norm)];
+
+  // 1. Full name, a remembered spelling ("Marcus Web"), or a nickname plus the last name.
+  const exact = live.filter((p) => {
+    if (norm(p.name) === w) return true;
+    if (p.nicknames.some((n) => norm(n).includes(" ") && norm(n) === w)) return true;
+    const them = split(p.name);
+    return last !== null && them.last === last && firstNames(p).includes(first);
+  });
   if (exact.length === 1) return { kind: "exact", personId: exact[0].id };
   if (exact.length > 1) return { kind: "ask_which", personIds: exact.map((p) => p.id) };
 
-  const { first, last } = split(written);
   const close: { id: Id; reason: "nickname" | "typo" | "first_name_only" }[] = [];
 
   for (const p of live) {
     const them = split(p.name);
-    const firstMatch = sameFirstName(first, them.first);
+    const firstMatch = firstNames(p).includes(first) ? "same" : sameFirstName(first, them.first);
     if (!firstMatch) continue;
 
     if (last === null || them.last === null) {
@@ -144,4 +152,17 @@ export function matchPerson(written: string, people: Candidate[]): MatchResult {
   if (close.length === 1) return { kind: "ask_same", personId: close[0].id, reason: close[0].reason };
   if (close.length > 1) return { kind: "ask_which", personIds: close.map((c) => c.id) };
   return { kind: "new" };
+}
+
+// What to remember once the student confirms that `written` is `personName` (E13, E15).
+//   "Benjamin Kim" for Ben Kim   → "Benjamin"     (same last name: a first-name nickname)
+//   "Marcus Web" for Marcus Webb → "Marcus Web"   (the spelling the student uses)
+//   "Ben Kim" or "Ben"           → nothing        (already how they're known)
+export function nicknameToRemember(written: string, personName: string): string | null {
+  const w = split(written);
+  const p = split(personName);
+  if (!w.first || norm(written) === norm(personName)) return null;
+  if (w.last === null && w.first === p.first) return null;
+  if (w.last !== null && w.last === p.last) return written.trim().split(/\s+/)[0];
+  return written.trim().replace(/\s+/g, " ");
 }
