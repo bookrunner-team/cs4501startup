@@ -3,16 +3,18 @@
 // Every quote the model gives is looked for in the note on its own (case and spacing
 // ignored). Code, never the model, fills in `due` (resolveDate) and `firmId` (the firm
 // list), and sets `state` by the table in section 6 of the data formats:
-//   - a required quote missing or not found      → suggested_not_added
-//   - an optional quote missing or not found     → that field is dropped
-//   - firm not clear, or the date rule says ask  → needs_answer
-//   - otherwise                                   → ready
-// Questions, the 3-question cap, name matching and the second opinion build on this.
+//   - a required quote missing or not found            → suggested_not_added
+//   - an optional quote missing or not found           → that field is dropped
+//   - person unsure, firm unclear, date rule says ask,  → needs_answer
+//     or it would overwrite a field set by you
+//   - otherwise                                         → ready
+// checkDetailed also returns *why* each suggestion needs an answer; questions.ts turns
+// those reasons into QuickQuestions.
 
-import type { AnalyzeInput, Firm, ISODate, ModelSuggestion, PersonRef, Quoted, Suggestion } from "../contracts";
+import type { AnalyzeInput, Firm, ISODate, ModelSuggestion, PersonField, PersonRef, Quoted, ResolvedDate, Suggestion } from "../contracts";
 import { resolveDate } from "../dates";
-import { resolveFirmText } from "../firms/catalog";
-import { matchPerson } from "./match";
+import { resolveFirmText, type FirmResolution } from "../firms/catalog";
+import { matchPerson, type MatchResult } from "./match";
 
 export interface CheckContext {
   noteText: string;
@@ -21,9 +23,22 @@ export interface CheckContext {
   userFirms: Firm[];
 }
 
+// Why a suggestion needs an answer. `path` is where in the suggestion it applies.
+export type Reason =
+  | { kind: "person"; path: string; written: string; match: Exclude<MatchResult, { kind: "new" }> }
+  | { kind: "firm"; written: string; resolution: Exclude<FirmResolution, { kind: "match" }> }
+  | { kind: "date"; phrase: string; resolved: ResolvedDate }
+  | { kind: "overwrite"; field: PersonField; personId: string; proposed: string };
+
+export interface Checked {
+  suggestion: Suggestion;
+  reasons: Reason[];
+}
+
 type State = Suggestion["state"];
 type Fields = { title?: Quoted<string>; firm?: Quoted<string>; group?: Quoted<string>; city?: Quoted<string>; stage?: Quoted<string> };
 const OPTIONAL_FIELDS = ["title", "firm", "group", "city", "stage"] as const;
+const FIELD_FOR: Record<(typeof OPTIONAL_FIELDS)[number], PersonField> = { title: "title", firm: "firmId", group: "group", city: "city", stage: "stage" };
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
@@ -33,14 +48,18 @@ export function quoteFound(note: string, quote: string | null | undefined): bool
 }
 
 export function checkSuggestions(model: ModelSuggestion[], ctx: CheckContext): Suggestion[] {
+  return checkDetailed(model, ctx).map((c) => c.suggestion);
+}
+
+export function checkDetailed(model: ModelSuggestion[], ctx: CheckContext): Checked[] {
   const livePeople = new Set(ctx.people.filter((p) => p.removedAt === null).map((p) => p.id));
   return model.map((m) => checkOne(m, ctx, livePeople));
 }
 
-function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>): Suggestion {
+function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>): Checked {
   const quotes: Record<string, boolean> = {};
+  const reasons: Reason[] = [];
   let requiredOk = true;
-  let needsAnswer = false;
   let dateFromCode = false;
 
   const required = (path: string, quote: string | null) => {
@@ -48,6 +67,7 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
     quotes[path] = ok;
     if (!ok) requiredOk = false;
   };
+
   // Who a suggestion is about. The quote must be in the note, and code checks the
   // model's match: a clear match passes, an unsure one (nickname, typo, first name only)
   // needs an answer, and a match the quote doesn't point to fails.
@@ -60,17 +80,20 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
       }
       const match = matchPerson(ref.quote, ctx.people);
       if (match.kind === "exact" && match.personId === ref.existingId) return;
-      if (match.kind === "ask_same" && match.personId === ref.existingId) needsAnswer = true;
-      else if (match.kind === "ask_which" && match.personIds.includes(ref.existingId)) needsAnswer = true;
-      else requiredOk = false;
+      if ((match.kind === "ask_same" && match.personId === ref.existingId) || (match.kind === "ask_which" && match.personIds.includes(ref.existingId))) {
+        reasons.push({ kind: "person", path, written: ref.quote, match });
+      } else {
+        requiredOk = false;
+      }
     } else {
       required(path, ref.newName.quote);
-      newNameCheck(ref.newName.value);
+      newNameCheck(path, ref.newName.value);
     }
   };
   // Someone the model calls new may already be in the app under another spelling.
-  const newNameCheck = (name: string) => {
-    if (matchPerson(name, ctx.people).kind !== "new") needsAnswer = true;
+  const newNameCheck = (path: string, name: string) => {
+    const match = matchPerson(name, ctx.people);
+    if (match.kind !== "new") reasons.push({ kind: "person", path, written: name, match });
   };
 
   // Keeps only the optional fields whose quote is in the note, and works out the firm.
@@ -88,20 +111,19 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
       // Ambiguous shorthand, a typo or an unknown firm all become a question.
       const firm = resolveFirmText(kept.firm.value, kept.group?.value ?? knownGroup, ctx.userFirms);
       if (firm.kind === "match") firmId = firm.firm.id;
-      else needsAnswer = true;
+      else reasons.push({ kind: "firm", written: kept.firm.value, resolution: firm });
     }
     return { kept, firmId };
   };
 
   // The date comes only from resolveDate, and only from a phrase that is in the note.
-  const dateFor = (phrase: Quoted<string> | null, isRequired: boolean): ISODate | null => {
+  const dateFor = (phrase: Quoted<string> | null): ISODate | null => {
     if (!phrase) return null;
-    if (isRequired) required("duePhrase", phrase.quote);
-    else quotes.duePhrase = quoteFound(ctx.noteText, phrase.quote);
+    required("duePhrase", phrase.quote);
     if (!quotes.duePhrase) return null;
     const resolved = resolveDate(phrase.value, ctx.writtenOn);
     dateFromCode = true;
-    if (resolved.ask) needsAnswer = true;
+    if (resolved.ask) reasons.push({ kind: "date", phrase: phrase.value, resolved });
     return resolved.date;
   };
 
@@ -109,7 +131,7 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
   switch (m.kind) {
     case "new_person": {
       required("name", m.name.quote);
-      newNameCheck(m.name.value);
+      newNameCheck("name", m.name.value);
       const { kind, name, ...fields } = m;
       const { kept, firmId } = keepFound(fields as Fields, "");
       body = { kind, name, ...kept, firmId };
@@ -119,19 +141,28 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
       requiredPerson("person", m.person);
       const current = "existingId" in m.person ? ctx.people.find((p) => p.id === (m.person as { existingId: string }).existingId) : undefined;
       const { kept, firmId } = keepFound(m.set as Fields, "set.", current?.group ?? null);
+      // Never overwrite a field the student set: ask instead (default Keep).
+      if (current) {
+        for (const key of OPTIONAL_FIELDS) {
+          const value = kept[key];
+          if (value && current.fieldSources[FIELD_FOR[key]] === "you") {
+            reasons.push({ kind: "overwrite", field: FIELD_FOR[key], personId: current.id, proposed: value.value });
+          }
+        }
+      }
       if (Object.keys(kept).length === 0) requiredOk = false; // nothing left to change
       body = { kind: m.kind, person: m.person, set: kept, ...(kept.firm ? { firmId } : {}) };
       break;
     }
     case "new_task": {
       requiredPerson("person", m.person);
-      const due = dateFor(m.duePhrase, true); // a dated task needs its date phrase quoted
+      const due = dateFor(m.duePhrase); // a dated task needs its date phrase quoted
       body = { ...m, due };
       break;
     }
     case "update_task": {
       requiredPerson("person", m.person);
-      const due = dateFor(m.duePhrase, true);
+      const due = dateFor(m.duePhrase);
       body = { ...m, due };
       break;
     }
@@ -156,16 +187,19 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
     }
   }
 
-  const state: State = !requiredOk ? "suggested_not_added" : needsAnswer ? "needs_answer" : "ready";
+  const state: State = !requiredOk ? "suggested_not_added" : reasons.length ? "needs_answer" : "ready";
   const values = Object.values(quotes);
   const share = values.length ? values.filter(Boolean).length / values.length : 0;
-  const confidence = Math.round((state === "ready" ? 0.6 + 0.4 * share : state === "needs_answer" ? 0.3 + 0.3 * share : 0.3 * share) * 100) / 100;
+  const confidence = Math.round((state === "ready" ? 0.6 + 0.4 * share : state === "needs_answer" ? 0.3 + 0.3 * share - 0.05 * (reasons.length - 1) : 0.3 * share) * 100) / 100;
 
   return {
-    ...body,
-    id: crypto.randomUUID(),
-    confidence,
-    check: { quotes, dateFromCode, secondOpinion: "not_needed" },
-    state,
-  } as Suggestion;
+    suggestion: {
+      ...body,
+      id: crypto.randomUUID(),
+      confidence: Math.max(0, confidence),
+      check: { quotes, dateFromCode, secondOpinion: "not_needed" },
+      state,
+    } as Suggestion,
+    reasons: requiredOk ? reasons : [],
+  };
 }
