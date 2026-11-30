@@ -27,6 +27,7 @@ import type {
 } from "../contracts";
 import { formatShort } from "../dates";
 import { BUILT_IN_FIRMS } from "./memory-db";
+import { matchPerson } from "../ai/match";
 
 // ── the notes ───────────────────────────────────────────────────────────────
 
@@ -113,8 +114,10 @@ class Builder {
     if (!p) throw new Error(`fake-analyze: ${name} is not in the input`);
     return { existingId: p.id, quote };
   }
+  // Someone the app already matches exactly, e.g. through a confirmed nickname.
   findByNickname(written: string) {
-    return this.input.people.find((p) => p.removedAt === null && p.nicknames.some((n) => norm(n) === norm(written)));
+    const match = matchPerson(written, this.input.people);
+    return match.kind === "exact" ? this.input.people.find((p) => p.id === match.personId) : undefined;
   }
   byFirstName(first: string) {
     return this.input.people.filter((p) => p.removedAt === null && norm(p.name).split(" ")[0] === norm(first));

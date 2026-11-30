@@ -153,6 +153,13 @@ describe("fake analyze shows each path the page must handle", () => {
     });
     expect(marcus.kind === "review" && marcus.questions).toEqual([]);
 
+    const benjamin = await run("E13", async (db) => {
+      const b = (await db.listPeople()).find((p) => p.name === "Ben Kim")!;
+      const note = await db.saveDraftNote({ text: "coffee with Benjamin Kim", source: "typed", quickLog: null, writtenOn: "2026-10-21", personId: null });
+      await db.saveReviewedNote(note.id, [{ id: "t", confidence: 1, check: { quotes: {}, dateFromCode: false, secondOpinion: "not_needed" }, state: "ready", kind: "timeline", person: { existingId: b.id, quote: "Benjamin Kim" }, text: { value: "coffee", quote: "coffee" } }], {});
+    });
+    expect(benjamin.kind === "review" && benjamin.questions).toEqual([]);
+
     const ridgeline = await run("E20", async (db) => {
       await db.addFirm({ name: "Ridgeline Capital", kind: "private_equity", aliases: ["Ridgeline"], groups: [] });
     });
