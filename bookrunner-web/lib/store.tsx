@@ -1,7 +1,8 @@
 "use client";
 
-import React, { createContext, useContext, useReducer, type ReactNode } from "react";import { addDays, TODAY } from "./dates";
-import type { Extraction } from "./contracts";
+import React, { createContext, useContext, useReducer, type ReactNode } from "react";
+import { addDays, TODAY } from "./dates";
+import type { Extraction, ImportedPerson } from "./contracts";
 import { CONTACTS, DRAFTS, FIRMS, TASKS } from "./mock-data";
 import type { Contact, Draft, Firm, ProposalKind, Stage, Task } from "./types";
 import { resolveFirm } from "./firms/resolve";
@@ -20,6 +21,7 @@ type Action =
   | { type: "set_stage"; contactId: string; stage: Stage }
   | { type: "set_sender"; name: string }
   | { type: "mark_sent"; contactId: string }
+  | { type: "import_contacts"; rows: ImportedPerson[]; batchId: string }
   | {
     type: "apply_extraction";
     firmId: string;
@@ -46,6 +48,8 @@ function reducer(state: State, action: Action): State {
       };
     case "set_sender":
       return { ...state, senderName: action.name };
+    case "import_contacts":
+      return importContacts(state, action.rows, action.batchId);
     case "mark_sent":
       return {
         ...state,
@@ -74,6 +78,35 @@ const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().t
 // One record per person at a firm, so saving the same notes twice doesn't create duplicates.
 function findContact(contacts: Contact[], name: string, firmId: string): Contact | undefined {
   return contacts.find((c) => c.firmId === firmId && sameName(c.name, name));
+}
+
+function importContacts(state: State, rows: ImportedPerson[], batchId: string): State {
+  const contacts = [...state.contacts];
+  const firms = new Map(state.firms.map((firm) => [firm.id, firm]));
+
+  for (const [index, row] of rows.entries()) {
+    const name = row.name.trim();
+    const match = row.firmText ? resolveFirm(row.firmText) : null;
+    const firm = match?.kind === "match" ? match.firm : undefined;
+    const firmId = firm?.id ?? "";
+    if (!name || findContact(contacts, name, firmId)) continue;
+
+    if (firm && !firms.has(firm.id)) firms.set(firm.id, firm);
+    contacts.push({
+      id: `contact-${batchId}-${index}`,
+      name,
+      firmId,
+      title: row.title ?? "",
+      group: row.group ?? "",
+      city: row.city ?? "",
+      stage: "to_reach",
+      notes: row.notes ?? "",
+      timeline: [],
+    });
+  }
+
+  if (contacts.length === state.contacts.length) return state;
+  return { ...state, contacts, firms: [...firms.values()] };
 }
 
 // Turns the accepted proposals from the sample note into records.
