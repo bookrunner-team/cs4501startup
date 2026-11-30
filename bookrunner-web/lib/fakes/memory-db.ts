@@ -367,6 +367,8 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
           case "new_intro": {
             const from = personFor(change, s.from, created, "introduced_you");
             const to = personFor(change, s.to, created);
+            // The student said the reverse of a saved link is right: it replaces it, so no loop.
+            for (const l of mine(store.links.values())) if (l.fromPersonId === to.id && l.toPersonId === from.id) drop(change, "links", l.id);
             addLink(change, from.id, to.id, note.id);
             touched.push(to.id);
             break;

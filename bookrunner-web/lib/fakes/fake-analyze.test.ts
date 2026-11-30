@@ -119,7 +119,8 @@ describe("fake analyze shows each path the page must handle", () => {
   });
 
   it("keeps the follow-up at the end of the long note", async () => {
-    expect(LONG_NOTE.split(/\s+/).length).toBeGreaterThan(1400);
+    expect(LONG_NOTE.length).toBeLessThanOrEqual(5000);
+    expect(LONG_NOTE.split(/\s+/).length).toBeGreaterThan(700);
     const r = await run("E03");
     expect(r.kind === "review" && r.suggestions[0]).toMatchObject({ kind: "new_task", due: "2026-11-04" });
   });

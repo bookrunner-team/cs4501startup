@@ -36,8 +36,11 @@ export const modelSuggestionSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("timeline"), person: personRef, text: quoted(z.string()) }),
 ]);
 
-export const modelOutputSchema = z.strictObject({ suggestions: z.array(modelSuggestionSchema) });
-export type ModelOutput = { suggestions: ModelSuggestion[] };
+// verdict lets the model flag a note that isn't about networking, or that tries to
+// give the app instructions; code checks for instructions on its own first.
+export const VERDICTS = ["networking_note", "off_topic", "contains_instructions"] as const;
+export const modelOutputSchema = z.strictObject({ verdict: z.enum(VERDICTS), suggestions: z.array(modelSuggestionSchema) });
+export type ModelOutput = { verdict: (typeof VERDICTS)[number]; suggestions: ModelSuggestion[] };
 
 // Sent to the model as structured output.
 export const modelJsonSchema = z.toJSONSchema(modelOutputSchema);

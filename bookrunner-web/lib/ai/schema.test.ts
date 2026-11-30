@@ -20,14 +20,14 @@ describe("model schema", () => {
   it("schema › model output with due or firmId filled in is rejected", () => {
     const task = { kind: "new_task", person: { existingId: "p-ben", quote: "Ben" }, taskKind: "follow_up", label: "Follow up", duePhrase: { value: "in 2 wks", quote: "in 2 wks" } };
     const person = { kind: "new_person", name: { value: "Sam Park", quote: "Sam Park" } };
-    expect(modelOutputSchema.safeParse({ suggestions: [task, person] }).success).toBe(true);
-    expect(modelOutputSchema.safeParse({ suggestions: [{ ...task, due: "2026-11-04" }] }).success).toBe(false);
-    expect(modelOutputSchema.safeParse({ suggestions: [{ ...person, firmId: "gs" }] }).success).toBe(false);
-    expect(modelOutputSchema.safeParse({ suggestions: [{ ...task, state: "ready" }] }).success).toBe(false);
+    expect(modelOutputSchema.safeParse({ verdict: "networking_note", suggestions: [task, person] }).success).toBe(true);
+    expect(modelOutputSchema.safeParse({ verdict: "networking_note", suggestions: [{ ...task, due: "2026-11-04" }] }).success).toBe(false);
+    expect(modelOutputSchema.safeParse({ verdict: "networking_note", suggestions: [{ ...person, firmId: "gs" }] }).success).toBe(false);
+    expect(modelOutputSchema.safeParse({ verdict: "networking_note", suggestions: [{ ...task, state: "ready" }] }).success).toBe(false);
   });
 
   it("rejects a task carrying person fields", () => {
     const task = { kind: "new_task", person: { existingId: "p-ben", quote: "Ben" }, taskKind: "follow_up", label: "x", duePhrase: null, title: { value: "VP", quote: "VP" } };
-    expect(modelOutputSchema.safeParse({ suggestions: [task] }).success).toBe(false);
+    expect(modelOutputSchema.safeParse({ verdict: "networking_note", suggestions: [task] }).success).toBe(false);
   });
 });
