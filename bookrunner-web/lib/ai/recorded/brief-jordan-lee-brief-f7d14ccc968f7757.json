@@ -1,0 +1,23 @@
+{
+  "key": "f7d14ccc968f7757",
+  "kind": "brief",
+  "note": "ABOUT: Jordan Lee (Associate, RX, Lazard)\n<<<SAVED_NOTES\n[N1 2026-10-02] Jordan Lee, Lazard RX, met at the info session. offered to intro me to Sarah and Priya\nSAVED_NOTES>>>",
+  "writtenOn": "prompt",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.446Z",
+  "people": {},
+  "openTasks": {},
+  "response": {
+    "points": [
+      {
+        "text": "Jordan Lee, Lazard RX, met at the info session",
+        "evidence": "Jordan Lee, Lazard RX, met at the info session",
+        "note": "N1"
+      }
+    ],
+    "askAbout": [
+      "What does a typical week look like in RX?"
+    ]
+  }
+}

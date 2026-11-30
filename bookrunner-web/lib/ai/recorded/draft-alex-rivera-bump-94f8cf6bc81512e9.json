@@ -1,0 +1,20 @@
+{
+  "key": "94f8cf6bc81512e9",
+  "kind": "draft",
+  "note": "KIND: bump\nTO: Alex Rivera (Analyst, M&A, PJT Partners)\n<<<SAVED_NOTES\n[N1 2026-10-15] Sarah intro'd me to Alex Rivera at PJT M&A\nSAVED_NOTES>>>",
+  "writtenOn": "prompt",
+  "source": "hand-written",
+  "model": null,
+  "recordedAt": "2026-11-30T19:34:55.448Z",
+  "people": {},
+  "openTasks": {},
+  "response": {
+    "subject": "Following up",
+    "greetingName": "Alex",
+    "signoff": "Best,",
+    "paragraphs": [
+      "Thank you again for your time. I really appreciated it."
+    ],
+    "claims": []
+  }
+}

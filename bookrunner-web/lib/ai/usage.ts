@@ -29,3 +29,6 @@ export class MemoryUsageLimiter implements UsageLimiter {
     return true;
   }
 }
+
+// One count per user across analyze, drafts and briefs (E57, E77).
+export const sharedUsage = new MemoryUsageLimiter();
