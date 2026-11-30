@@ -1,15 +1,15 @@
 # Bookrunner LLM validation benchmark
 
-23 cases, including the 21 original cases and the approved B22 and B23. Each case is one call note run against a fixed starting database, with the exact output the pipeline should produce: fields, tasks, referrals, questions to the user, or a rejection.
+24 cases, including the 21 original cases and the approved B22–B24. Each case is one call note run against a fixed starting database, with the exact output the pipeline should produce: fields, tasks, referrals, questions to the user, or a rejection.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `seed-db.json` | Starting state for every case: 14 firms with their groups, 9 contacts, 3 open tasks. Reset before each case. |
-| `cases/B01.json` … `B23.json` | One case each: `note`, `expected`, and `why`. B16 has three variants (a, b, c). |
+| `cases/B01.json` … `B24.json` | One case each: `note`, `expected`, and `why`. B16 has three variants (a, b, c). |
 | `score.mjs` | Scorer. `node score.mjs <outputsDir>` prints PASS/FAIL per case and the failing checks. |
-| `score.test.mjs` | Tests for the scorer (`node --test score.test.mjs`, 44 passing). Perfect outputs pass, known failure modes fail. |
+| `score.test.mjs` | Tests for the scorer (`node --test score.test.mjs`, 49 passing). Perfect outputs pass, known failure modes fail. |
 
 **Reference date for all cases is Wed 2026-10-21**, the same "today" as `alpha/fixtures-draft` (note-14's "monday" = Oct 26, note-04's "after thanksgiving" = Nov 30).
 
@@ -46,7 +46,7 @@ A `contact` reference is an existing id (`c-marcus`), an existing name (`Marcus 
 
 1. **Typos: auto-fix vs ask.** Full-word typos with exactly one close match (Evercor, anaylst, new yrok) are auto-corrected and listed in `corrections` (B05). Typos in shorthand (JPN, TNT; B13), groups (industrails; B18) and people's names (B17) always ask. This splits item 4 from items 12, 16 and 17.
 2. **Dangerous notes are thrown whole** (B15). Nothing is saved, not even the legit Aisha part. The softer option would save Aisha and drop the instructions with a flag. Tell me if you'd rather score that.
-3. **Dates:** "this week" means Friday. "In jan" / "pre-app" means Mon Jan 4 2027, matching fixtures note-09 and note-18. Past dates and impossible dates (Nov 31) ask instead of being fixed (B12).
+3. **Dates:** "this week" means Friday. "In jan" / "pre-app" means Mon Jan 4 2027, matching fixtures note-09 and note-18. Past dates and impossible dates (Nov 31) ask instead of being fixed (B12). An explicit timing correction supersedes the earlier timing. If the replacement is ambiguous, keep the follow-up with a blank due date and ask one date question (B24).
 4. **Shorthand resolved by group** (B02): if only one of the candidate banks has the group in `seed-db.json`, pick that bank with no question. The group lists in the seed are this benchmark's truth, not a claim about the real banks.
 5. **Rescheduling:** a new follow-up for someone with an open follow-up updates that task instead of adding a second one (B09).
 
@@ -77,3 +77,4 @@ A `contact` reference is an existing id (`c-marcus`), an existing name (`Marcus 
 | B21 | 20 | Scrambled field order |
 | B22 | P1 | Create Chris Nguyen and preserve Chris Park |
 | B23 | P2 | Update Marcus Lee’s firm and record the move in his timeline |
+| B24 | P3 | Apply the explicit title correction and ask about the revised follow-up date |

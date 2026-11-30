@@ -85,3 +85,36 @@ test("B23 fails when the firm move is missing from Marcus Lee's timeline", () =>
     "timeline:c-marcus:2026-10-21",
   ]);
 });
+
+test("B24 fails when the superseded Analyst title is retained", () => {
+  const result = run("B24", (out) => { out.contacts[0].title = "Analyst"; });
+  assert.equal(result.pass, false);
+  assert.deepEqual(result.checks.filter(({ ok }) => !ok).map(({ id }) => id), [
+    "contact:Grace Kim:title",
+  ]);
+});
+
+test("B24 fails when the superseded two-week date is saved", () => {
+  const result = run("B24", (out) => { out.tasks[0].due = "2026-11-04"; });
+  assert.equal(result.pass, false);
+  assert.deepEqual(result.checks.filter(({ ok }) => !ok).map(({ id }) => id), [
+    "task:Grace Kim:follow_up:null",
+    "task:invented:Grace Kim:2026-11-04",
+  ]);
+});
+
+test("B24 fails when the date question is omitted", () => {
+  const result = run("B24", (out) => { out.questions = []; });
+  assert.equal(result.pass, false);
+  assert.deepEqual(result.checks.filter(({ ok }) => !ok).map(({ id }) => id), [
+    "question:date:Grace Kim",
+  ]);
+});
+
+test("B24 fails when the question is asked but the undated follow-up is dropped", () => {
+  const result = run("B24", (out) => { out.tasks = []; });
+  assert.equal(result.pass, false);
+  assert.deepEqual(result.checks.filter(({ ok }) => !ok).map(({ id }) => id), [
+    "task:Grace Kim:follow_up:null",
+  ]);
+});
