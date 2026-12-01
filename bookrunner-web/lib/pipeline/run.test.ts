@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MAX_ATTEMPTS } from "../contracts";
 import type { FirmMatch } from "../contracts";
+import { LlmError } from "../llm/client";
 import { runPipeline } from "./run";
 import { GOLDMAN, GUGGENHEIM, MORGAN, NOTE, TODAY, error, extraction, makeDeps, resolverFor } from "./run.fixtures";
 
@@ -36,9 +37,7 @@ describe("#46 runPipeline extraction retries", () => {
 
   it("[ai] can still pass on the last allowed attempt", async () => {
     const deps = makeDeps();
-    deps.validateExtraction
-      .mockReturnValueOnce([error("schema", "chatDate")])
-      .mockReturnValueOnce([error("ungrounded", "contact.city")]);
+    deps.validateExtraction.mockReturnValueOnce([error("schema", "chatDate")]);
     const result = await runPipeline(NOTE, TODAY, deps);
     expect(result).toMatchObject({ kind: "ok", attempts: MAX_ATTEMPTS });
   });
@@ -49,16 +48,16 @@ describe("#46 runPipeline extraction retries", () => {
     const second = [error("ungrounded", "contact.city")];
     deps.validateExtraction.mockReturnValueOnce(first).mockReturnValueOnce(second);
     const result = await runPipeline(NOTE, TODAY, deps);
-    expect(deps.extract.mock.calls.map((call) => call[2])).toEqual([[], first, second]);
+    expect(deps.extract.mock.calls.map((call) => call[2])).toEqual([[], first]);
     expect(result.trace).toEqual([first, second]);
   });
 
   it("[ai] returns failed with the last errors after MAX_ATTEMPTS and exposes no unvalidated data", async () => {
     const deps = makeDeps();
-    const [a, b, c] = [[error("schema", "a")], [error("schema", "b")], [error("schema", "c")]];
-    deps.validateExtraction.mockReturnValueOnce(a).mockReturnValueOnce(b).mockReturnValueOnce(c);
+    const [a, b] = [[error("schema", "a")], [error("schema", "b")]];
+    deps.validateExtraction.mockReturnValueOnce(a).mockReturnValueOnce(b);
     const result = await runPipeline(NOTE, TODAY, deps);
-    expect(result).toEqual({ kind: "failed", errors: c, attempts: MAX_ATTEMPTS, trace: [a, b, c] });
+    expect(result).toEqual({ kind: "failed", errors: b, attempts: MAX_ATTEMPTS, trace: [a, b] });
     expect(deps.extract).toHaveBeenCalledTimes(MAX_ATTEMPTS);
     expect(deps.draft).not.toHaveBeenCalled();
   });
@@ -168,5 +167,55 @@ describe("#46 runPipeline firm questions", () => {
     expect(result.kind).toBe("failed");
     expect(result.kind === "failed" && result.errors.map((e) => e.code)).toContain("firm_unknown");
     expect(deps.draft).not.toHaveBeenCalled();
+  });
+});
+
+describe("B25 runPipeline malformed model output", () => {
+  const malformed = () => new LlmError("Claude returned invalid JSON", { cause: new SyntaxError("Unexpected end of JSON input") });
+
+  it("[ai] allows exactly one retry: two attempts in all", () => {
+    expect(MAX_ATTEMPTS).toBe(2);
+  });
+
+  it("[ai] retries malformed JSON once and passes when the retry is valid", async () => {
+    const deps = makeDeps();
+    deps.extract.mockRejectedValueOnce(malformed());
+    const result = await runPipeline(NOTE, TODAY, deps);
+    expect(deps.extract).toHaveBeenCalledTimes(2);
+    expect(result).toMatchObject({ kind: "ok", attempts: 2, trace: [[{ code: "schema", field: "response" }]] });
+    // The retry tells the model what went wrong.
+    expect(deps.extract).toHaveBeenLastCalledWith(NOTE, TODAY, [expect.objectContaining({ code: "schema", field: "response" })]);
+  });
+
+  it("[ai] malformed JSON then the wrong schema fails with a schema error after exactly two calls", async () => {
+    const deps = makeDeps();
+    deps.extract.mockRejectedValueOnce(malformed());
+    deps.validateExtraction.mockReturnValueOnce([error("schema", "contact")]);
+    const result = await runPipeline(NOTE, TODAY, deps);
+    expect(deps.extract).toHaveBeenCalledTimes(2);
+    expect(result).toMatchObject({ kind: "failed", attempts: 2, errors: [{ code: "schema", field: "contact" }] });
+  });
+
+  it("[ai] malformed JSON twice fails cleanly instead of throwing", async () => {
+    const deps = makeDeps();
+    deps.extract.mockRejectedValue(malformed());
+    const result = await runPipeline(NOTE, TODAY, deps);
+    expect(deps.extract).toHaveBeenCalledTimes(2);
+    expect(result).toMatchObject({ kind: "failed", attempts: 2, errors: [{ code: "schema", field: "response" }] });
+  });
+
+  it("[ai] other model errors still fail right away", async () => {
+    const deps = makeDeps();
+    deps.extract.mockRejectedValueOnce(new LlmError("Claude request failed: 529 overloaded"));
+    await expect(runPipeline(NOTE, TODAY, deps)).rejects.toThrow("overloaded");
+    expect(deps.extract).toHaveBeenCalledTimes(1);
+  });
+
+  it("[ai] malformed JSON from the draft writer is retried the same way", async () => {
+    const deps = makeDeps();
+    deps.draft.mockRejectedValueOnce(malformed());
+    const result = await runPipeline(NOTE, TODAY, deps);
+    expect(deps.draft).toHaveBeenCalledTimes(2);
+    expect(result).toMatchObject({ kind: "ok", attempts: 2 });
   });
 });

@@ -1,4 +1,5 @@
 import { MAX_ATTEMPTS } from "../contracts";
+import { LlmError } from "../llm/client";
 import type {
   DraftValidator,
   DraftWriter,
@@ -107,6 +108,26 @@ function toContact(extraction: Extraction, firm: Firm, note: string): Contact {
   };
 }
 
+// Broken JSON from the model is a bad answer, not an outage: it uses an attempt and is
+// retried with a note saying what went wrong (B25). Other model errors (network,
+// refusal, cut off) still fail right away.
+const MALFORMED: ValidationError = { code: "schema", field: "response", message: "Your previous answer was not valid JSON. Answer again with valid JSON only." };
+
+function isMalformed(error: unknown): boolean {
+  return error instanceof LlmError && error.cause instanceof SyntaxError;
+}
+
+const MALFORMED_ANSWER: unique symbol = Symbol("malformed answer");
+
+async function orMalformed<T>(call: () => Promise<T>): Promise<T | typeof MALFORMED_ANSWER> {
+  try {
+    return await call();
+  } catch (error) {
+    if (isMalformed(error)) return MALFORMED_ANSWER;
+    throw error;
+  }
+}
+
 export async function runPipeline(note: string, today: string, deps: PipelineDeps): Promise<PipelineResult> {
   if (note.trim() === "") {
     const errors: ValidationError[] = [{ code: "schema", field: "note", message: "The note is empty." }];
@@ -119,7 +140,13 @@ export async function runPipeline(note: string, today: string, deps: PipelineDep
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     if (validated === null) {
-      const extraction = applyFirmAnswer(await deps.extract(note, today, previousErrors), note, deps.resolveFirm);
+      const answer = await orMalformed(() => deps.extract(note, today, previousErrors));
+      if (answer === MALFORMED_ANSWER) {
+        trace.push([MALFORMED]);
+        previousErrors = [MALFORMED];
+        continue;
+      }
+      const extraction = applyFirmAnswer(answer, note, deps.resolveFirm);
       const check = checkExtraction(extraction, note, today, deps);
       if ("errors" in check) {
         trace.push(check.errors);
@@ -137,9 +164,9 @@ export async function runPipeline(note: string, today: string, deps: PipelineDep
       previousErrors = [];
     }
 
-    const draft = await deps.draft(validated.contact, note, previousErrors);
-    const errors = deps.validateDraft(draft, note, validated.contact);
-    if (errors.length === 0) {
+    const draft = await orMalformed(() => deps.draft(validated!.contact, note, previousErrors));
+    const errors = draft === MALFORMED_ANSWER ? [MALFORMED] : deps.validateDraft(draft, note, validated.contact);
+    if (errors.length === 0 && draft !== MALFORMED_ANSWER) {
       return { kind: "ok", extraction: validated.extraction, draft, attempts: attempt, trace };
     }
     trace.push(errors);
