@@ -44,13 +44,42 @@ export type ModelOutput = { verdict: (typeof VERDICTS)[number]; suggestions: Mod
 
 // Sent to the model as structured output. Anthropic's structured outputs support anyOf
 // but not oneOf (which zod uses for discriminated unions), and don't need $schema.
+//
+// Anthropic also allows at most 16 fields with a union type (anyOf, or a type list like
+// ["string", "null"]). Every quote is nullable, which alone is 21, so the model is sent
+// quotes as plain strings, "" meaning "not in the note", and blankQuotesToNull turns ""
+// back into null before the answer is checked. ModelSuggestion doesn't change.
+export const MAX_UNION_FIELDS = 16;
+const NO_QUOTE_HINT = 'Exact words from the note, or "" if the note doesn\'t say it.';
+
 export function forAnthropic(node: unknown): unknown {
   if (Array.isArray(node)) return node.map(forAnthropic);
   if (!node || typeof node !== "object") return node;
   return Object.fromEntries(
     Object.entries(node)
       .filter(([k]) => k !== "$schema")
-      .map(([k, v]) => [k === "oneOf" ? "anyOf" : k, forAnthropic(v)]),
+      .map(([k, v]) => [k === "oneOf" ? "anyOf" : k, k === "properties" ? plainQuotes(forAnthropic(v)) : forAnthropic(v)]),
   );
 }
+
+// { quote: { type: ["string", "null"] } } -> { quote: { type: "string", description } }
+function plainQuotes(properties: unknown): unknown {
+  if (!properties || typeof properties !== "object") return properties;
+  const quote = (properties as Record<string, unknown>).quote as { type?: unknown } | undefined;
+  if (!quote || !Array.isArray(quote.type) || !quote.type.includes("null")) return properties;
+  return { ...properties, quote: { type: "string", description: NO_QUOTE_HINT } };
+}
+
+/** The model's "" quotes back to null, for value/quote pairs only. */
+export function blankQuotesToNull(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(blankQuotesToNull);
+  if (!node || typeof node !== "object") return node;
+  const entries = Object.entries(node).map(([k, v]) => [k, blankQuotesToNull(v)] as const);
+  const obj = Object.fromEntries(entries) as Record<string, unknown>;
+  if ("value" in obj && obj.quote === "") obj.quote = null;
+  return obj;
+}
+
 export const modelJsonSchema = forAnthropic(z.toJSONSchema(modelOutputSchema)) as Record<string, unknown>;
+/** What analyze checks the model's answer against: "" quotes become null first. */
+export const modelAnswerShape = z.preprocess(blankQuotesToNull, modelOutputSchema);
