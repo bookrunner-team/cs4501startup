@@ -19,8 +19,8 @@ Plus the scorer's own tests (`node --test eval/benchmark/score.test.mjs eval/har
 |---|---|---|
 | Ausdin | 6 | ≥ 5 ✅ |
 | Katie | 2 | ≥ 5 |
-| Sean | 0 | ≥ 5 |
-| **Team** | **8** | **≥ 15** |
+| Sean | 5 | ≥ 5 ✅ |
+| **Team** | **13** | **≥ 15** |
 
 Everything else was written by coding agents, test first, and reviewed by us. `npm run metrics` counts `[manual]` tests by git author.
 
