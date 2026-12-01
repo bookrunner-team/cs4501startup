@@ -18,7 +18,7 @@ import type { ApplyAnswers, Id, PersonField, PersonRef, QuestionKind, QuickQuest
 import { MAX_QUESTIONS_PER_NOTE } from "../contracts";
 import { addDays, formatLong } from "../dates";
 import { BUILT_IN_FIRMS } from "../firms/catalog";
-import type { CheckContext, Checked, Reason } from "./check";
+import { nameSpans, type CheckContext, type Checked, type Reason } from "./check";
 
 const BLOCKING: QuestionKind[] = ["which_firm", "same_person", "which_person", "name"];
 const SEP = "|";
@@ -119,6 +119,21 @@ export function buildQuestions(checked: Checked[], ctx: CheckContext): { suggest
     if (c.suggestion.state === "needs_answer") perSuggestion.set(c.suggestion.id, questionsFor(c.suggestion, c.reasons, ctx));
   }
 
+  // One "same person as Ben Kim?" per note, not one per suggestion that mentions him:
+  // the answer applies to every suggestion with that name (see linkedTo in applyAnswers).
+  const asked = new Set<string>();
+  for (const s of suggestions) {
+    const qs = perSuggestion.get(s.id);
+    if (!qs) continue;
+    perSuggestion.set(s.id, qs.filter((q) => {
+      if (q.kind !== "same_person" && q.kind !== "which_person") return true;
+      const key = personQuestionKey(q);
+      if (asked.has(key)) return false;
+      asked.add(key);
+      return true;
+    }));
+  }
+
   // Over the cap: the least confident item with questions becomes "Suggested, not added".
   const total = () => [...perSuggestion.values()].reduce((n, qs) => n + qs.length, 0);
   while (total() > MAX_QUESTIONS_PER_NOTE) {
@@ -132,21 +147,51 @@ export function buildQuestions(checked: Checked[], ctx: CheckContext): { suggest
   return { suggestions, questions };
 }
 
+const personQuestionKey = (q: QuickQuestion) => `${q.kind}|${(q.quote ?? "").toLowerCase()}|${q.options.map((o) => o.value).sort().join(",")}`;
+
+const PERSON_PATHS = ["person", "from", "to"] as const;
+
+/** Other suggestions that name the same person the same way: one answer covers them. */
+function linkedTo(q: QuickQuestion, suggestions: Suggestion[]): { s: Suggestion; path: (typeof PERSON_PATHS)[number] }[] {
+  if (q.kind !== "same_person" && q.kind !== "which_person") return [];
+  const written = (q.quote ?? "").toLowerCase();
+  const ids = new Set(q.options.map((o) => o.value));
+  const out: { s: Suggestion; path: (typeof PERSON_PATHS)[number] }[] = [];
+  for (const s of suggestions) {
+    if (s.id === q.suggestionId || s.state !== "needs_answer") continue;
+    for (const path of PERSON_PATHS) {
+      const ref = (s as unknown as Record<string, unknown>)[path] as PersonRef | undefined;
+      if (!ref || !("existingId" in ref) || !ids.has(ref.existingId)) continue;
+      if (nameSpans(ref.quote).some((span) => span.toLowerCase() === written)) out.push({ s, path });
+    }
+  }
+  return out;
+}
+
 const PERSON_FIELD_KEY: Partial<Record<PersonField, string>> = { title: "title", firmId: "firm", group: "group", city: "city", stage: "stage" };
 
 export const applyAnswers: ApplyAnswers = (result, answers) => {
   const suggestions: Suggestion[] = JSON.parse(JSON.stringify(result.suggestions));
   const byId = new Map(suggestions.map((s) => [s.id, s]));
   const remaining: QuickQuestion[] = [];
+  const alsoWaiting = new Set<Id>(); // linked to an unanswered person question
   const nothingLeft = new Set<Id>();
 
   for (const q of result.questions) {
     const s = q.suggestionId ? byId.get(q.suggestionId) : undefined;
     const given = answers[q.id];
     const answer = given ?? (q.blocksSaving ? undefined : q.defaultValue ?? (q.kind === "date" ? "none" : undefined));
+    const linked = linkedTo(q, suggestions);
     if (!s || answer === undefined) {
       remaining.push(q);
+      for (const l of linked) alsoWaiting.add(l.s.id);
       continue;
+    }
+    for (const l of linked) {
+      const t = l.s as unknown as Record<string, unknown>;
+      const ref = t[l.path] as PersonRef & { existingId: string; quote: string };
+      const name = q.quote ?? ref.quote;
+      t[l.path] = answer === "new" ? { newName: { value: name, quote: name } } : { existingId: answer, quote: ref.quote };
     }
     const { kind, detail } = parseQid(q.id);
     const target = s as unknown as Record<string, unknown>;
@@ -203,7 +248,7 @@ export const applyAnswers: ApplyAnswers = (result, answers) => {
   }
 
   // Re-check in code: answered items are ready; an item still waiting keeps its question.
-  const waiting = new Set(remaining.map((q) => q.suggestionId));
+  const waiting = new Set<Id | null>([...remaining.map((q) => q.suggestionId), ...alsoWaiting]);
   const out = suggestions.map((original) => {
     const s = byId.get(original.id)!;
     if (s.state !== "needs_answer") return s;

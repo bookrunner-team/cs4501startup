@@ -9,7 +9,8 @@ const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/
 // Rank words, most specific first ("vice president" before "president", "md" etc.).
 const TITLES: [string, string[]][] = [
   ["MD", ["managing director", "md"]],
-  ["Director", ["director", "executive director", "ed"]],
+  ["ED", ["executive director", "ed"]],
+  ["Director", ["director"]],
   ["VP", ["vice president", "vp", "svp", "avp"]],
   ["Associate", ["associate", "asso", "assoc"]],
   ["Analyst", ["analyst", "summer analyst", "sa"]],

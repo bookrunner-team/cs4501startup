@@ -53,6 +53,14 @@ export function quoteFound(note: string, quote: string | null | undefined): bool
   return norm(note).includes(norm(quote));
 }
 
+/** The quote, then the name part of it: cut at "(", ",", " from ", " at ", " - ", then its first 3, 2 and 1 words. */
+export function nameSpans(quote: string): string[] {
+  const head = quote.split(/\s*\(|,|\s+(?:from|at|of|with|@)\s+|\s+[-–—]\s+/i)[0].trim();
+  const words = head.split(/\s+/).filter(Boolean);
+  const spans = [quote.trim(), head, ...[3, 2, 1].filter((n) => n < words.length).map((n) => words.slice(0, n).join(" "))];
+  return [...new Set(spans.filter((x) => x.length > 0))];
+}
+
 export function checkSuggestions(model: ModelSuggestion[], ctx: CheckContext): Suggestion[] {
   return checkDetailed(model, ctx).map((c) => c.suggestion);
 }
@@ -84,10 +92,13 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
         requiredOk = false; // matched to someone not in the app
         return;
       }
-      const match = matchPerson(ref.quote, ctx.people);
-      if (match.kind === "exact" && match.personId === ref.existingId) return;
-      if ((match.kind === "ask_same" && match.personId === ref.existingId) || (match.kind === "ask_which" && match.personIds.includes(ref.existingId))) {
-        reasons.push({ kind: "person", path, written: ref.quote, match });
+      // The quote may carry more than the name ("Lauren Wu from JPM TMT", "marcus lee
+      // (evercore)"): check the name inside it. A clear match anywhere wins over an unsure one.
+      const tries = nameSpans(ref.quote).map((written) => ({ written, match: matchPerson(written, ctx.people) }));
+      if (tries.some(({ match }) => match.kind === "exact" && match.personId === ref.existingId)) return;
+      const unsure = tries.find(({ match }) => (match.kind === "ask_same" && match.personId === ref.existingId) || (match.kind === "ask_which" && match.personIds.includes(ref.existingId)));
+      if (unsure && unsure.match.kind !== "new" && unsure.match.kind !== "exact") {
+        reasons.push({ kind: "person", path, written: unsure.written, match: unsure.match });
       } else {
         requiredOk = false;
       }
@@ -145,6 +156,8 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
           reasons.push({ kind: "group", written: kept.group.value, options: firm.firm.groups.slice(0, 5), firmName: firm.firm.name });
           delete kept.group;
         }
+      } else if (firm.kind === "typo" && firm.guesses.length === 1 && kept.firm.value.replace(/[^a-z]/gi, "").length >= 6) {
+        firmId = firm.guesses[0].id; // a misspelled full name with one close match is corrected (B05); short shorthand still asks (B13)
       } else reasons.push({ kind: "firm", written: kept.firm.value, resolution: firm });
     }
     return { kept, firmId };
