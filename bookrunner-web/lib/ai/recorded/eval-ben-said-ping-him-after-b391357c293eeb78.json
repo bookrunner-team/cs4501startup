@@ -1,0 +1,39 @@
+{
+  "key": "b391357c293eeb78",
+  "kind": "analyze",
+  "note": "Ben said ping him after Thanksgiving",
+  "writtenOn": "2026-11-23",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:26:02.410Z",
+  "people": {
+    "d5c1dbcf-0060-4ec1-b13a-06f3c59925fe": "Sarah Chen",
+    "033ed62d-e855-4eeb-9f56-5427e4c41d50": "Jordan Lee",
+    "a9f700b5-61d7-45d7-b974-6fa31c8d02cc": "Priya Shah",
+    "41a2b859-547f-4a90-a8ab-183f8a96f6a6": "Ben Kim",
+    "d8a3fa35-9905-4f11-b8c2-ab40de626d26": "Marcus Webb",
+    "82587239-6007-473d-a581-cb9ca2825f4d": "Alex Rivera",
+    "464ede24-c095-4187-b863-1885573df6a4": "Dana Ortiz"
+  },
+  "openTasks": {
+    "d0b7e8eb-05f3-424f-a010-68ece8fc8ba2": "Reach out to Jordan",
+    "cd08c4aa-6108-40cd-8d3d-bc9b26e0ac1e": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "update_task",
+        "taskId": "cd08c4aa-6108-40cd-8d3d-bc9b26e0ac1e",
+        "person": {
+          "existingId": "41a2b859-547f-4a90-a8ab-183f8a96f6a6",
+          "quote": "Ben"
+        },
+        "duePhrase": {
+          "value": "after Thanksgiving",
+          "quote": "after Thanksgiving"
+        }
+      }
+    ]
+  }
+}

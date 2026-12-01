@@ -3,21 +3,27 @@
   "kind": "draft",
   "note": "KIND: bump\nTO: Priya Shah (Analyst, TMT, Goldman Sachs)\nLAST_TOUCH: Oct 16\n<<<SAVED_NOTES\n[N1 2026-10-16] emailed Priya Shah, GS TMT, via Jordan. she likes semis coverage. reach out to Jordan this week to thank him\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.446Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:30:44.361Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "subject": "Following up",
+    "subject": "Following Up",
     "greetingName": "Priya",
-    "signoff": "Best,",
     "paragraphs": [
-      "I hope you've been well since we spoke on Oct 16. I wanted to follow up and see if you had time for a quick call."
+      "I wanted to follow up on my email from last week — I know things get busy, so I completely understand if it slipped through the cracks.",
+      "I'm still very eager to learn more about your experience in TMT at Goldman, particularly on the semiconductors side. Even a brief chat would mean a lot to me.",
+      "Please let me know if there's a time that works for you — I'm happy to work around your schedule. Thanks so much for considering it!"
     ],
+    "signoff": "Best,",
     "claims": [
       {
-        "text": "she likes semis coverage",
+        "text": "your experience in TMT at Goldman",
+        "evidence": "Analyst, TMT, Goldman Sachs"
+      },
+      {
+        "text": "particularly on the semiconductors side",
         "evidence": "she likes semis coverage"
       }
     ]

@@ -34,7 +34,7 @@ describe("second opinion (Feature 4)", () => {
     const llm = modelSays([{ kind: "new_person", name: { value: "Nina Patel", quote: "Nina Patel" }, firm: { value: "GS", quote: "GS" }, group: { value: "natural resources", quote: "natural resources" } }]);
     const { client, asked } = opinion(false);
     const r = review(await makeAnalyzeNote({ llm, secondOpinion: client })(input));
-    expect(asked[0]).toEqual([expect.objectContaining({ aspect: "firm", claim: '"GS" in this note means Goldman Sachs (group: natural resources).' })]);
+    expect(asked[0]).toEqual([expect.objectContaining({ aspect: "firm", claim: '"GS" in this note means Goldman Sachs (group: Natural Resources).' })]);
     expect(r.suggestions[0]).toMatchObject({ state: "needs_answer", check: { secondOpinion: "disagree" } });
     expect(r.questions[0]).toMatchObject({ kind: "which_firm", blocksSaving: true, prompt: 'Double-check: did "GS" mean Goldman Sachs?' });
     expect(r.secondOpinion).toBe("done");

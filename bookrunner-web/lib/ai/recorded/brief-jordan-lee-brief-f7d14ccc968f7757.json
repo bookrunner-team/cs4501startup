@@ -3,21 +3,34 @@
   "kind": "brief",
   "note": "ABOUT: Jordan Lee (Associate, RX, Lazard)\n<<<SAVED_NOTES\n[N1 2026-10-02] Jordan Lee, Lazard RX, met at the info session. offered to intro me to Sarah and Priya\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.446Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:30:36.736Z",
   "people": {},
   "openTasks": {},
   "response": {
     "points": [
       {
-        "text": "Jordan Lee, Lazard RX, met at the info session",
-        "evidence": "Jordan Lee, Lazard RX, met at the info session",
+        "text": "Jordan Lee is an Associate in Restructuring (RX) at Lazard.",
+        "evidence": "\"Jordan Lee, Lazard RX\"",
+        "note": "N1"
+      },
+      {
+        "text": "You met Jordan at an info session.",
+        "evidence": "\"met at the info session\"",
+        "note": "N1"
+      },
+      {
+        "text": "Jordan offered to introduce you to Sarah and Priya.",
+        "evidence": "\"offered to intro me to Sarah and Priya\"",
         "note": "N1"
       }
     ],
     "askAbout": [
-      "What does a typical week look like in RX?"
+      "How did you get into restructuring specifically, and what drew you to Lazard's RX group?",
+      "Have you been able to connect me with Sarah and Priya, and is there anything I should know before speaking with them?",
+      "What does the day-to-day look like for an Associate in Lazard's RX group?",
+      "What advice would you give someone trying to break into restructuring from my current position?"
     ]
   }
 }

@@ -3,21 +3,21 @@
   "kind": "analyze",
   "note": "Priya Shah, via Dana",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.436Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:23:40.722Z",
   "people": {
-    "680b06f9-df2b-4d2a-9afc-f231de6a2b51": "Sarah Chen",
-    "ac243cb4-9fae-4719-8487-3c1b7c2b7f30": "Jordan Lee",
-    "e408516f-739e-4098-a092-4ed427e1a666": "Priya Shah",
-    "76a3eac5-52d5-464f-80bb-84df683df1c3": "Ben Kim",
-    "b25b731d-9b4a-482f-9009-00f3e813addd": "Marcus Webb",
-    "f475c86a-f354-4366-8c3b-56df5511819c": "Alex Rivera",
-    "a3100439-4924-490a-87a3-65f7a7a2fc7f": "Dana Ortiz"
+    "cfbcc2ea-1bc4-4e2d-bab6-97fff106da7c": "Sarah Chen",
+    "6fe9cb54-2647-4249-b4af-1171b45cd9fc": "Jordan Lee",
+    "a5325c9a-aa3f-4e3b-a975-257fb5a10188": "Priya Shah",
+    "d7ac6672-780e-492e-a72e-d6e307bbd8b8": "Ben Kim",
+    "3e981986-f0b3-4aad-ab87-f4c1bddb3580": "Marcus Webb",
+    "8f293aaa-ef59-41f1-ad36-7e0fb7ef4878": "Alex Rivera",
+    "14f1aa14-c684-4f3c-ab43-8c26f723a37d": "Dana Ortiz"
   },
   "openTasks": {
-    "cd35ba0d-8984-4871-9c1b-12dfd552de66": "Reach out to Jordan",
-    "9005ba4b-dc0f-482f-82e7-26c65f0956b1": "Follow up with Ben Kim"
+    "0f21f351-fb6d-410c-8e52-7e282504201f": "Reach out to Jordan",
+    "e8305960-f6f2-4b74-885b-63c7af2959e6": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -25,17 +25,27 @@
       {
         "kind": "new_intro",
         "from": {
-          "existingId": "a3100439-4924-490a-87a3-65f7a7a2fc7f",
+          "existingId": "14f1aa14-c684-4f3c-ab43-8c26f723a37d",
           "quote": "Dana"
         },
         "to": {
-          "existingId": "e408516f-739e-4098-a092-4ed427e1a666",
+          "existingId": "a5325c9a-aa3f-4e3b-a975-257fb5a10188",
           "quote": "Priya Shah"
         },
         "evidence": {
-          "value": "via Dana",
-          "quote": "via Dana"
+          "value": "Dana introduced student to Priya Shah",
+          "quote": "Priya Shah, via Dana"
         }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "a5325c9a-aa3f-4e3b-a975-257fb5a10188",
+          "quote": "Priya Shah"
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to Priya Shah",
+        "duePhrase": null
       }
     ]
   }

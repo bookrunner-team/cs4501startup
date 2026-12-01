@@ -1,0 +1,81 @@
+{
+  "key": "c2b0913382db1a56",
+  "kind": "analyze",
+  "note": "talked to Noah Patel, Lazard RX analyst, sits next to Ben Adler. follow up in 1 wk",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:24:51.734Z",
+  "people": {
+    "1cef6845-fac5-4e06-be46-76b6a465183b": "Chris Park",
+    "411bf60b-bc7f-4476-acc3-87090257284e": "Dana",
+    "983fd422-2b5d-40bd-89d0-0b3229f5a745": "Priya Shah",
+    "4e2a6f0a-50ae-4b83-9e12-00214b416d4a": "Jordan",
+    "66f6aef1-8ec0-4938-9a99-5770d349b67c": "Marcus Lee",
+    "742f5580-25ae-4589-8c3c-73745f244d11": "Lauren Wu",
+    "cbf6a1a8-419d-4031-8641-01599c1d62ef": "Ben Adler",
+    "65cc641f-9258-4993-9ce4-72cf94c5ceff": "Kathryn Velloran",
+    "987460ec-1d54-4d27-a6dc-3c72a207d3db": "Sam Torres"
+  },
+  "openTasks": {
+    "48a6e5fe-7319-43e2-a5d9-60f7cad53da6": "Check in with Lauren",
+    "e2fedb22-a731-4dae-aad6-2b6dfac7d28f": "Reach out to Jordan (from Priya)",
+    "e3e6c43a-c0e7-4bb4-bfa2-0e7b8f5a84cb": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Noah Patel",
+          "quote": "Noah Patel"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "laz",
+          "quote": "Lazard"
+        },
+        "group": {
+          "value": "Restructuring",
+          "quote": "RX"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "talked to"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Noah Patel",
+            "quote": "Noah Patel"
+          }
+        },
+        "text": {
+          "value": "sits next to Ben Adler",
+          "quote": "sits next to Ben Adler"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Noah Patel",
+            "quote": "Noah Patel"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Noah Patel",
+        "duePhrase": {
+          "value": "in 1 wk",
+          "quote": "in 1 wk"
+        }
+      }
+    ]
+  }
+}

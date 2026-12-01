@@ -3,21 +3,21 @@
   "kind": "analyze",
   "note": "Sarah introduced me to Jordan",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.437Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:23:44.827Z",
   "people": {
-    "21f10ebb-796a-4fa6-b0cd-314555a23d4e": "Sarah Chen",
-    "eb77a163-297b-450d-aaec-dde3059908d4": "Jordan Lee",
-    "60603307-e3fa-4a46-a176-b25553e5fe8d": "Priya Shah",
-    "a15824e9-6eb7-4453-8049-89cf02f4827c": "Ben Kim",
-    "bb8b824d-b64f-4b8b-af02-0ef79bb752a7": "Marcus Webb",
-    "19c2ffa7-f8e6-4a70-88e2-dd55bceabeda": "Alex Rivera",
-    "76988953-a34c-4f95-a76d-651b2fa0007e": "Dana Ortiz"
+    "7f4353aa-d15d-47a0-89de-4db2e9ccb367": "Sarah Chen",
+    "804d691f-c41b-45ee-bdb4-914ec30a2eb5": "Jordan Lee",
+    "eb6ff1d3-9a0c-4bbc-830d-a9c4afa8178a": "Priya Shah",
+    "e4a3d812-ccc1-4e29-8a10-4142200a1d97": "Ben Kim",
+    "d6ae9185-4c07-402c-a4fc-8c6872ab50ae": "Marcus Webb",
+    "c9121de8-fab0-45f5-affb-f884449e9cb8": "Alex Rivera",
+    "584a1543-0e5e-4254-a556-8d04ae0bc398": "Dana Ortiz"
   },
   "openTasks": {
-    "37c6cde4-eb6c-4ee6-873b-85b62446cfe5": "Reach out to Jordan",
-    "d1852db4-73e4-414a-8b63-4bc153a05f2c": "Follow up with Ben Kim"
+    "551fe020-5a8a-477f-a12f-1d541d1efb0a": "Reach out to Jordan",
+    "953c4a05-1a46-4088-9095-60d2e2aa64c1": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -25,17 +25,27 @@
       {
         "kind": "new_intro",
         "from": {
-          "existingId": "21f10ebb-796a-4fa6-b0cd-314555a23d4e",
+          "existingId": "7f4353aa-d15d-47a0-89de-4db2e9ccb367",
           "quote": "Sarah"
         },
         "to": {
-          "existingId": "eb77a163-297b-450d-aaec-dde3059908d4",
+          "existingId": "804d691f-c41b-45ee-bdb4-914ec30a2eb5",
           "quote": "Jordan"
         },
         "evidence": {
-          "value": "Sarah introduced me to Jordan",
+          "value": "Sarah introduced the student to Jordan",
           "quote": "Sarah introduced me to Jordan"
         }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "804d691f-c41b-45ee-bdb4-914ec30a2eb5",
+          "quote": "Jordan"
+        },
+        "taskKind": "follow_up",
+        "label": "Reach out to Jordan (intro via Sarah)",
+        "duePhrase": null
       }
     ]
   }

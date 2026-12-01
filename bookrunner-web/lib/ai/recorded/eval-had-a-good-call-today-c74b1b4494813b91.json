@@ -1,0 +1,29 @@
+{
+  "key": "c74b1b4494813b91",
+  "kind": "analyze",
+  "note": "had a good call today w/ someone from a bank. said to follow up eventually",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:25:01.730Z",
+  "people": {
+    "3952bd06-09d0-4643-a559-b0551ebcd8b0": "Chris Park",
+    "a1c4a9ea-60fb-416a-812d-98334528ac04": "Dana",
+    "11be5f8b-5953-4de3-8c13-65222ae16f3e": "Priya Shah",
+    "f78594c9-d721-4c73-a0f6-00235878f9c3": "Jordan",
+    "a05397df-70b5-4d01-99ef-86272d108c5b": "Marcus Lee",
+    "88b5e9f2-bc83-4b8f-a35f-369d49a16dae": "Lauren Wu",
+    "ecd4d8ba-77dd-4689-852f-16790cffbf74": "Ben Adler",
+    "7ac89a8a-4bef-404c-a07a-fe986b5cbe60": "Kathryn Velloran",
+    "050ecd6d-934e-4761-ad0d-84ae1731329b": "Sam Torres"
+  },
+  "openTasks": {
+    "d13ac0b2-e971-448b-b090-d66e90b4ee4d": "Check in with Lauren",
+    "9f9a403d-b6fe-47a4-9998-8a01bb660661": "Reach out to Jordan (from Priya)",
+    "3f1f24b1-84c0-4101-81ee-7c9d84f1e56f": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": []
+  }
+}

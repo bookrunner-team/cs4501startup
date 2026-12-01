@@ -3,22 +3,27 @@
   "kind": "draft",
   "note": "KIND: bump\nTO: Ben Kim (Analyst, M&A, Centerview)\nLAST_TOUCH: Oct 21\n<<<SAVED_NOTES\n[N1 2026-10-21] coffee w/ Ben Kim, Centerview M&A. talked about the healthcare deal he staffed and his move from Chicago. follow up in 2 wks\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.447Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:31:02.495Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "subject": "Following up",
+    "subject": "Following Up",
     "greetingName": "Ben",
-    "signoff": "Best,",
     "paragraphs": [
-      "I hope you've been well since we spoke on Oct 21. I wanted to follow up and see if you had time for a quick call."
+      "I hope you're doing well! I wanted to follow up on our coffee chat from a couple of weeks ago — I really enjoyed our conversation about your experience on the healthcare deal and your transition to New York from Chicago.",
+      "I've continued thinking a lot about M&A advisory and Centerview in particular, and speaking with you only reinforced my excitement. I'd love to stay in touch as I move through recruiting, and I'm happy to answer any questions you might have about where I am in the process."
     ],
+    "signoff": "Thanks so much again for your time, Ben — I really appreciate it.",
     "claims": [
       {
-        "text": "talked about the healthcare deal he staffed and his move from Chicago",
-        "evidence": "talked about the healthcare deal he staffed and his move from Chicago"
+        "text": "your experience on the healthcare deal",
+        "evidence": "talked about the healthcare deal he staffed"
+      },
+      {
+        "text": "your transition to New York from Chicago",
+        "evidence": "his move from Chicago"
       }
     ]
   }

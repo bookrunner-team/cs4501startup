@@ -1,0 +1,67 @@
+{
+  "key": "3dcc264e9e343e36",
+  "kind": "analyze",
+  "note": "call w/ Teddy Brandt, Evr analyst (gonzaga). call again 9/24, he might intro me to his MD",
+  "writtenOn": "2026-09-22",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:26:18.843Z",
+  "people": {
+    "ea89b090-6faa-4c61-b532-18474a418564": "Riley Kerr"
+  },
+  "openTasks": {
+    "596c8051-5559-47c4-aec8-090218869c9d": "Follow up with Riley Kerr before apps"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Teddy Brandt",
+          "quote": "Teddy Brandt"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "Evr",
+          "quote": "Evr"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "call w/ Teddy Brandt"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Teddy Brandt",
+            "quote": "Teddy Brandt"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Call again with Teddy Brandt",
+        "duePhrase": {
+          "value": "9/24",
+          "quote": "9/24"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Teddy Brandt",
+            "quote": "Teddy Brandt"
+          }
+        },
+        "text": {
+          "value": "Went to Gonzaga; may intro student to his MD",
+          "quote": "gonzaga. call again 9/24, he might intro me to his MD"
+        }
+      }
+    ]
+  }
+}

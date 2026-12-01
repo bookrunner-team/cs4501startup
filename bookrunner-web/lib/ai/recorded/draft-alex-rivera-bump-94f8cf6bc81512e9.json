@@ -3,18 +3,24 @@
   "kind": "draft",
   "note": "KIND: bump\nTO: Alex Rivera (Analyst, M&A, PJT Partners)\n<<<SAVED_NOTES\n[N1 2026-10-15] Sarah intro'd me to Alex Rivera at PJT M&A\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.448Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:31:15.885Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "subject": "Following up",
+    "subject": "Following Up",
     "greetingName": "Alex",
-    "signoff": "Best,",
     "paragraphs": [
-      "Thank you again for your time. I really appreciated it."
+      "I wanted to follow up on my previous message in case it got buried. I know things can get hectic on the desk, so I completely understand if you haven't had a chance to respond.",
+      "I'm still very interested in learning more about your experience in M&A at PJT Partners and would love to find even 20 minutes to connect at your convenience."
     ],
-    "claims": []
+    "signoff": "Thank you so much for your time, and I hope to hear from you soon.",
+    "claims": [
+      {
+        "text": "your experience in M&A at PJT Partners",
+        "evidence": "Alex Rivera (Analyst, M&A, PJT Partners)"
+      }
+    ]
   }
 }

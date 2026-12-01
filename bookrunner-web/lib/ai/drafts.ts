@@ -44,8 +44,8 @@ const briefShape = z.strictObject({
   points: z.array(z.strictObject({ text: z.string(), evidence: z.string(), note: z.string() })),
   askAbout: z.array(z.string()),
 });
-const draftJsonSchema = forAnthropic(z.toJSONSchema(draftShape)) as object;
-const briefJsonSchema = forAnthropic(z.toJSONSchema(briefShape)) as object;
+export const draftJsonSchema = forAnthropic(z.toJSONSchema(draftShape)) as object;
+export const briefJsonSchema = forAnthropic(z.toJSONSchema(briefShape)) as object;
 
 // ── what the model is allowed to see ─────────────────────────────────────────
 
