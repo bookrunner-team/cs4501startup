@@ -1,0 +1,24 @@
+{
+  "id": "N10",
+  "title": "Propose and confirm a follow-up after Thanksgiving",
+  "refDate": "2026-11-23",
+  "note": "Ben said ping him after Thanksgiving",
+  "expected": {
+    "contacts": [],
+    "tasks": [
+      {
+        "contact": "Ben Kim",
+        "kind": "follow_up",
+        "due": "2026-11-30"
+      }
+    ],
+    "questions": [
+      {
+        "field": "date",
+        "contact": "Ben Kim"
+      }
+    ],
+    "referrals": []
+  },
+  "why": "After Thanksgiving leaves the exact day open. Propose Monday, November 30, 2026, and ask the user to confirm Ben's follow-up date."
+}

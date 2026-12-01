@@ -1,0 +1,21 @@
+{
+  "id": "N01",
+  "title": "Same first name, different contact",
+  "refDate": "2026-10-21",
+  "note": "coffee w/ Sarah Kim, JPM DCM",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Sarah Kim",
+        "firm": "jpm",
+        "group": "DCM",
+        "referredBy": null
+      }
+    ],
+    "tasks": [],
+    "questions": [],
+    "referrals": []
+  },
+  "why": "The note names Sarah Kim at JPM DCM. Create her as a new contact and leave the existing Sarah Chen at Evercore M&A untouched."
+}
