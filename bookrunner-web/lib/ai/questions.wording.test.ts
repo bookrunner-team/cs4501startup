@@ -34,7 +34,8 @@ describe("question wording and options", () => {
     const { questions } = ask([{ kind: "new_person", name: { value: "Tyler Brooks", quote: "Tyler Brooks" }, firm: { value: "GS", quote: "GS" }, group: { value: "M&A", quote: "M&A" } }], "coffee w/ Tyler Brooks at GS M&A");
     expect(questions[0]).toMatchObject({
       prompt: `Did "GS" mean ${firmName("gs")} or ${firmName("gugg")}?`,
-      options: [{ label: firmName("gs"), value: "gs" }, { label: firmName("gugg"), value: "gugg" }],
+      options: [{ label: firmName("gs"), value: "gs" }, { label: firmName("gugg"), value: "gugg" }, { label: "Not sure yet", value: "unsure" }],
+      defaultValue: "unsure", // nothing is guessed until the student picks (B01)
     });
   });
 
@@ -44,10 +45,10 @@ describe("question wording and options", () => {
       kind: "which_firm",
       prompt: `Did "JPN" mean ${firmName("jpm")}?`,
       quote: "JPN",
-      options: expect.arrayContaining([{ label: firmName("jpm"), value: "jpm" }, { label: "Something else", value: "other" }]),
-      defaultValue: "jpm",
+      options: expect.arrayContaining([{ label: firmName("jpm"), value: "jpm" }, { label: "Something else", value: "other" }, { label: "Not sure yet", value: "unsure" }]),
+      defaultValue: "unsure", // a guess, not a correction (B13)
     }));
-    expect(questions[0].options.at(-1)).toEqual({ label: "Something else", value: "other" });
+    expect(questions[0].options.slice(-2)).toEqual([{ label: "Something else", value: "other" }, { label: "Not sure yet", value: "unsure" }]);
   });
 
   it("an unknown firm offers to add it or leave it blank", () => {

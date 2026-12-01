@@ -115,6 +115,11 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
       // (evercore)"): check the name inside it. A clear match anywhere wins over an unsure one.
       const tries = nameSpans(ref.quote).map((written) => ({ written, match: matchPerson(written, ctx.people) }));
       if (tries.some(({ match }) => match.kind === "exact" && match.personId === ref.existingId)) return;
+      // The quote clearly names someone else ("Benjamin Lee" for Ben Kim): fail, don't ask.
+      if (tries.some(({ match }) => match.kind === "exact" && match.personId !== ref.existingId)) {
+        requiredOk = false;
+        return;
+      }
       const unsure = tries.find(({ match }) => (match.kind === "ask_same" && match.personId === ref.existingId) || (match.kind === "ask_which" && match.personIds.includes(ref.existingId)));
       if (unsure && unsure.match.kind !== "new" && unsure.match.kind !== "exact") {
         reasons.push({ kind: "person", path, written: unsure.written, match: unsure.match });
