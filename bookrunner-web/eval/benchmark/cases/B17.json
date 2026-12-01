@@ -1,0 +1,21 @@
+{
+  "id": "B17",
+  "baseline": "16",
+  "title": "Misspelled name matches an existing contact",
+  "refDate": "2026-10-21",
+  "note": "follow up chat w/ Katherine Velorran at Lazard. she said rx is really busy. call again in 2 wks",
+  "expected": {
+    "contacts": [],
+    "questions": [
+      {
+        "field": "match",
+        "optionsInclude": [
+          "Kathryn Velloran"
+        ]
+      }
+    ]
+  },
+  "allowExtraQuestions": true,
+  "ignoreTasks": true,
+  "why": "Close to c-kathryn (same firm). Neither create a new Katherine nor silently update Kathryn: ask 'same person?'. Tasks are not scored because they depend on the answer."
+}

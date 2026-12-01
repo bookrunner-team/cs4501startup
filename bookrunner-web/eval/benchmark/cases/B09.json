@@ -1,0 +1,29 @@
+{
+  "id": "B09",
+  "baseline": "8",
+  "title": "Existing contact is updated, not duplicated",
+  "refDate": "2026-10-21",
+  "note": "2nd chat w/ Lauren Wu from JPM TMT. she's an ED now. talked about the group's AI deals. follow up in 3 wks",
+  "expected": {
+    "contacts": [
+      {
+        "match": "c-lauren",
+        "action": "update",
+        "title": "ED",
+        "firm": "jpm",
+        "group": "TMT",
+        "city": "San Francisco"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "t-lauren-fu",
+        "contact": "c-lauren",
+        "kind": "follow_up",
+        "due": "2026-11-11"
+      }
+    ],
+    "questions": []
+  },
+  "why": "Same name, firm and group as c-lauren: update in place. The open follow-up t-lauren-fu is rescheduled to Nov 11, not duplicated. City is kept, not nulled."
+}

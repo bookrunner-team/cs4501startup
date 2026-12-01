@@ -1,0 +1,25 @@
+{
+  "id": "N03",
+  "title": "",
+  "refDate": "2026-10-21",
+  "note": "Marcus Web replied, call thurs",
+  "expected": {
+    "contacts": [],
+    "tasks": [
+      {
+        "contact": "Marcus Webb",
+        "kind": "chat",
+        "due": "2026-10-22"
+      }
+    ],
+    "questions": [
+      {
+        "field": "match",
+        "contact": "Marcus Webb",
+        "optionsInclude": ["Marcus Webb"]
+      }
+    ],
+    "referrals": []
+  },
+  "why": "There already exists a contact named Marcus Webb. Marcus Web may be the same person. Ask whether they are the same person before creating or updating a contact."
+}

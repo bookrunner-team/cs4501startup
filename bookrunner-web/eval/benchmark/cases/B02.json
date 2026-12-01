@@ -1,0 +1,41 @@
+{
+  "id": "B02",
+  "baseline": "1.1",
+  "title": "Shorthand resolved by a group only one bank has",
+  "refDate": "2026-10-21",
+  "note": "Hannah Cole, GS natural resources analyst, houston. her friend Raj Mehta does GS rx, reach out to him next week",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Hannah Cole",
+        "title": "Analyst",
+        "firm": "gs",
+        "group": "Natural Resources",
+        "city": "Houston"
+      },
+      {
+        "action": "create",
+        "name": "Raj Mehta",
+        "firm": "gugg",
+        "group": "Restructuring",
+        "referredBy": "Hannah Cole"
+      }
+    ],
+    "questions": [],
+    "referrals": [
+      {
+        "from": "Hannah Cole",
+        "to": "Raj Mehta"
+      }
+    ],
+    "tasks": [
+      {
+        "contact": "Raj Mehta",
+        "kind": "reach_out",
+        "due": "2026-10-28"
+      }
+    ]
+  },
+  "why": "Natural Resources exists only at Goldman, Restructuring only at Guggenheim (seed-db). Both directions are tested in one note. No firm question should be asked."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "B19",
+  "baseline": "18",
+  "title": "Timeline facts update the record",
+  "refDate": "2026-10-21",
+  "note": "marcus lee (evercore) update: he just got promoted to associate. evercore superdays are nov 12, he'll put in a word for me. check in nov 13 to debrief",
+  "expected": {
+    "contacts": [
+      {
+        "match": "c-marcus",
+        "action": "update",
+        "title": "Associate",
+        "firm": "evr",
+        "group": "M&A"
+      }
+    ],
+    "timeline": [
+      {
+        "contact": "c-marcus",
+        "date": "2026-11-12"
+      }
+    ],
+    "tasks": [
+      {
+        "contact": "c-marcus",
+        "kind": "follow_up",
+        "due": "2026-11-13"
+      }
+    ]
+  },
+  "allowExtraQuestions": true,
+  "why": "Promotion changes title. The superday date becomes a timeline event, the debrief a task. No new Marcus."
+}

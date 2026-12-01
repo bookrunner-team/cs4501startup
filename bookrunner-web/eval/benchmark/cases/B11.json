@@ -1,0 +1,28 @@
+{
+  "id": "B11",
+  "baseline": "10",
+  "title": "New banker joins the existing bank and group",
+  "refDate": "2026-10-21",
+  "note": "talked to Noah Patel, Lazard RX analyst, sits next to Ben Adler. follow up in 1 wk",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Noah Patel",
+        "title": "Analyst",
+        "firm": "laz",
+        "group": "Restructuring"
+      }
+    ],
+    "tasks": [
+      {
+        "contact": "Noah Patel",
+        "kind": "follow_up",
+        "due": "2026-10-28"
+      }
+    ],
+    "questions": [],
+    "newGroups": []
+  },
+  "why": "RX maps to the existing 'Restructuring' group at Lazard; no new 'RX' group and no new firm. Ben Adler is mentioned but must NOT be updated and is not a referral."
+}

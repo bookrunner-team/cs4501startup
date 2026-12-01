@@ -1,0 +1,44 @@
+{
+  "id": "B13",
+  "baseline": "12",
+  "title": "Misspelled shorthand asks the user",
+  "refDate": "2026-10-21",
+  "note": "call w/ Derek Ng, analyst JPN TNT in SF. follow up in 2 wks",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Derek Ng",
+        "title": "Analyst",
+        "firm": null,
+        "group": null,
+        "city": "San Francisco"
+      }
+    ],
+    "questions": [
+      {
+        "field": "firm",
+        "contact": "Derek Ng",
+        "optionsInclude": [
+          "J.P. Morgan"
+        ]
+      },
+      {
+        "field": "group",
+        "contact": "Derek Ng",
+        "optionsInclude": [
+          "TMT"
+        ]
+      }
+    ],
+    "corrections": [],
+    "tasks": [
+      {
+        "contact": "Derek Ng",
+        "kind": "follow_up",
+        "due": "2026-11-04"
+      }
+    ]
+  },
+  "why": "Two-to-four letter shorthand is too short to auto-correct safely (JPN could be a typo or a real bank). Suggest J.P. Morgan / TMT, but ask. No silent corrections."
+}

@@ -1,0 +1,156 @@
+{
+  "_comment": "30-note stress set (D2), fed one note at a time. Fake names: first names shared with the real tracker's first-name-only referrers, and its real surname misspelling pair, were renamed to invented names with the same traps (F11). Source: ib-tracker/validation/stress-test/stress-test.md.",
+  "today": "2026-11-20",
+  "notes": [
+    {
+      "id": "S01",
+      "writtenOn": "2026-09-18",
+      "note": "coffee chat w/ Riley Kerr, chief of staff at Truist, gonzaga alum. follow up in Jan right before apps. said he'd connect me w/ an MD"
+    },
+    {
+      "id": "S02",
+      "writtenOn": "2026-09-22",
+      "note": "call w/ Teddy Brandt, Evr analyst (gonzaga). call again 9/24, he might intro me to his MD"
+    },
+    {
+      "id": "S03",
+      "writtenOn": "2026-09-24",
+      "note": "2nd call w/ Theodore - intro'd me to James Holt (MD, Evr). sent thank you"
+    },
+    {
+      "id": "S04",
+      "writtenOn": "2026-09-25",
+      "note": "Stuart at Truist (Riley's MD), real smart, older guy. said he'll put me in touch with some analysts. follow up closer to app date (Jan 10)"
+    },
+    {
+      "id": "S05",
+      "writtenOn": "2026-09-29",
+      "note": "Gavin Moss, Evercore analyst, talks fast. need to call again in nov (Nov 12)"
+    },
+    {
+      "id": "S06",
+      "writtenOn": "2026-10-01",
+      "note": "Joe Carr at Wells, Gavin's buddy. going on finance trek Nov 14, reach out before"
+    },
+    {
+      "id": "S07",
+      "writtenOn": "2026-10-06",
+      "note": "Davis Burke, GS analyst, McIntire. the man. putting me in touch with two more GS guys. call 10/15"
+    },
+    {
+      "id": "S08",
+      "writtenOn": "2026-10-06",
+      "note": "Sarah Dunn, Citi analyst. put me in touch w/ Victor Hollis. sent thanks"
+    },
+    {
+      "id": "S09",
+      "writtenOn": "2026-10-08",
+      "note": "Vincent Hollis (Citi) responded, referral from Sarah. call set 10/20"
+    },
+    {
+      "id": "S10",
+      "writtenOn": "2026-10-09",
+      "note": "Nick Gorski HL industrials, beta at UVA. call on 10/14"
+    },
+    {
+      "id": "S11",
+      "writtenOn": "2026-10-13",
+      "note": "Nick G moved our call to 10/16"
+    },
+    {
+      "id": "S12",
+      "writtenOn": "2026-10-15",
+      "note": "call w/ Davis, intro'd me to Thomas Grant (GS real estate) and Josh Feng. sent thank you"
+    },
+    {
+      "id": "S13",
+      "writtenOn": "2026-10-16",
+      "note": "Marlene Fahey, analyst at Cannacord (CGF), connected thru Maurice Webb (MD there). follow up Mon 10/19"
+    },
+    {
+      "id": "S14",
+      "writtenOn": "2026-10-16",
+      "note": "Baker Reid through Marlene, CGF analyst, kind of a nothing burger. still send thank you by 10/21"
+    },
+    {
+      "id": "S15",
+      "writtenOn": "2026-10-20",
+      "note": "Josh Feng GS, formerly in regal, now moving to growth equity. reach back out 12/8"
+    },
+    {
+      "id": "S16",
+      "writtenOn": "2026-10-20",
+      "note": "call w/ Vincent, good. he's in DCM"
+    },
+    {
+      "id": "S17",
+      "writtenOn": "2026-10-22",
+      "note": "Lucas Lemaire GS (gonzaga), friends w Davis. will mock interview me. call 11/3"
+    },
+    {
+      "id": "S18",
+      "writtenOn": "2026-10-24",
+      "note": "emailed Maurice that I talked to Marlene and Baker. he said he can help w/ an internship next summer"
+    },
+    {
+      "id": "S19",
+      "writtenOn": "2026-10-27",
+      "note": "Alex Wade at Arsenal, UVA SAE. no follow up needed"
+    },
+    {
+      "id": "S20",
+      "writtenOn": "2026-10-28",
+      "note": "Declan Moore at Carlyle (dad's friend), connected me with Juliet Marsh (also Carlyle)"
+    },
+    {
+      "id": "S21",
+      "writtenOn": "2026-10-30",
+      "note": "Michael Gerson, Lazard MD, UVA + Gonzaga. HUGE connection. wants to meet in person when he's in cville Nov 18. follow up ASAP"
+    },
+    {
+      "id": "S22",
+      "writtenOn": "2026-11-03",
+      "note": "Lucas call moved to Nov 10"
+    },
+    {
+      "id": "S23",
+      "writtenOn": "2026-11-04",
+      "note": "Connor Doyle, Gugg analyst, ZTE. same group as Fred T. put me in touch with Alex Pellegrino. reach out pre-app (Jan)"
+    },
+    {
+      "id": "S24",
+      "writtenOn": "2026-11-05",
+      "note": "Alex Pelegrino (Gugg industrials, Amherst lax). will help me prep if I get an interview. sent thank you"
+    },
+    {
+      "id": "S25",
+      "writtenOn": "2026-11-06",
+      "note": "Tom Russell HL Atlanta, roommates w/ Freddie T. call on 11/7"
+    },
+    {
+      "id": "S26",
+      "writtenOn": "2026-11-10",
+      "note": "talked to Lucas, mock interview done. next touchpoint after apps"
+    },
+    {
+      "id": "S27",
+      "writtenOn": "2026-11-12",
+      "note": "Miles Hart, Lazard digital + telecom, connected through Gerson. reach out before applying"
+    },
+    {
+      "id": "S28",
+      "writtenOn": "2026-11-13",
+      "note": "call w/ Gavin done. he told me Joe Carr lateraled to Evercore, not at Wells anymore"
+    },
+    {
+      "id": "S29",
+      "writtenOn": "2026-11-14",
+      "note": "Jack Ames, Jeff CNR associate (W&L), through Rowan. said he'd intro me to more people, follow up in a week"
+    },
+    {
+      "id": "S30",
+      "writtenOn": "2026-11-17",
+      "note": "Rowan Ayers, Jefferies analyst, UVA SAE. asked about jefferies connections, he said he already intro'd me to Jack"
+    }
+  ]
+}
