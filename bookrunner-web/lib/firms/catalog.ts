@@ -101,6 +101,7 @@ const PRIVATE_EQUITY: { id: string; name: string; aliases: string[] }[] = [
   { id: "cdr", name: "Clayton, Dubilier & Rice", aliases: ["CD&R", "CDR"] },
   { id: "eqt", name: "EQT", aliases: ["EQT Partners"] },
   { id: "permira", name: "Permira", aliases: [] },
+  { id: "arsenal", name: "Arsenal Capital Partners", aliases: ["Arsenal", "Arsenal Capital"] },
 ];
 
 export const BUILT_IN_FIRMS: Firm[] = [

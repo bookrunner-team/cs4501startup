@@ -10,7 +10,7 @@
 //      already saved is dropped, one that would make a loop asks
 //   5. questions, capped at 3 (questions.ts)
 
-import type { AnalyzeInput, AnalyzeNote, AnalyzeResult, LlmClient } from "../contracts";
+import type { AnalyzeInput, AnalyzeNote, AnalyzeResult, LlmClient, PersonRef } from "../contracts";
 import { MAX_NOTE_CHARS } from "../limits";
 import { askJson } from "./ask";
 import { checkDetailed, type CheckContext, type Checked } from "./check";
@@ -152,6 +152,8 @@ async function askModel(input: AnalyzeInput, deps: AnalyzeDeps): Promise<ModelAn
 // ── 4. task and intro rules ──────────────────────────────────────────────────
 
 const KEEP_IN_TOUCH = /\b(keep|stay) in touch\b|\bstay connected\b/i;
+// "sent ty", "sent a thank you", "already thanked him": no thank-you task (B21).
+const THANKED = /\b(sent|already sent|emailed|wrote)\s+(a |my |the )?(ty|thank[- ]?you( note| email)?|thanks)\b|\balready thanked\b/i;
 
 function notAdded(c: Checked): Checked {
   return { suggestion: { ...c.suggestion, state: "suggested_not_added" }, reasons: [] };
@@ -192,6 +194,10 @@ function applyTaskAndIntroRules(checked: Checked[], input: AnalyzeInput): Checke
     }
 
     if (s.kind === "new_task") {
+      if (s.taskKind === "thank_you" && THANKED.test(input.noteText)) {
+        out.push(notAdded(c));
+        continue;
+      }
       if (s.duePhrase && KEEP_IN_TOUCH.test(s.duePhrase.value)) {
         out.push(notAdded(c)); // "keep in touch" is not a follow-up (B06)
         continue;
@@ -227,6 +233,21 @@ function applyTaskAndIntroRules(checked: Checked[], input: AnalyzeInput): Checke
 
     out.push(c);
   }
+  // The loop question names both people in full, so it also settles "same person?" for
+  // the note's other suggestions about them, written the same way (N11).
+  const namedByLoop = new Set(out.flatMap((c) => {
+    const s = c.suggestion;
+    if (s.kind !== "new_intro" || !c.reasons.some((r) => r.kind === "loop" && r.direct)) return [];
+    return [s.from, s.to].flatMap((ref) => ("existingId" in ref ? [`${ref.existingId}|${ref.quote.toLowerCase()}`] : []));
+  }));
+  for (const c of out) {
+    if (c.suggestion.kind === "new_intro" || namedByLoop.size === 0) continue;
+    const ref = (c.suggestion as { person?: PersonRef }).person;
+    if (!ref || !("existingId" in ref) || !namedByLoop.has(`${ref.existingId}|${ref.quote.toLowerCase()}`)) continue;
+    c.reasons = c.reasons.filter((r) => !(r.kind === "person" && r.path === "person" && r.match.kind === "ask_same"));
+    if (c.reasons.length === 0 && c.suggestion.state === "needs_answer") c.suggestion = { ...c.suggestion, state: "ready" };
+  }
+
   // A task the note both moves and closes is moved, not closed (B09, N10).
   const moved = new Set(out.flatMap((c) => (c.suggestion.kind === "update_task" && c.suggestion.state !== "suggested_not_added" ? [c.suggestion.taskId] : [])));
   return out.map((c) => (c.suggestion.kind === "close_task" && moved.has(c.suggestion.taskId) ? notAdded(c) : c));
