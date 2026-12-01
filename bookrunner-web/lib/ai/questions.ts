@@ -18,7 +18,7 @@ import type { ApplyAnswers, Id, PersonField, PersonRef, QuestionKind, QuickQuest
 import { MAX_QUESTIONS_PER_NOTE } from "../contracts";
 import { addDays, formatLong } from "../dates";
 import { BUILT_IN_FIRMS } from "../firms/catalog";
-import type { CheckContext, Checked, Reason } from "./check";
+import { nameSpans, type CheckContext, type Checked, type Reason } from "./check";
 
 const BLOCKING: QuestionKind[] = ["which_firm", "same_person", "which_person", "name"];
 const SEP = "|";
@@ -29,6 +29,9 @@ const parseQid = (id: string) => {
   const [suggestionId, kind, detail] = id.split(SEP);
   return { suggestionId, kind, detail };
 };
+
+// Pre-selected when code can't tell: the student's tap decides, and tapping nothing saves no guess.
+export const NOT_SURE = "Not sure yet";
 
 function question(id: string, kind: QuestionKind, suggestionId: Id, prompt: string, quote: string | null, options: [string, string][], defaultValue: string | null): QuickQuestion {
   return { id, kind, suggestionId, prompt, quote, options: options.map(([label, value]) => ({ label, value })), defaultValue, blocksSaving: BLOCKING.includes(kind) };
@@ -52,12 +55,19 @@ function questionsFor(s: Suggestion, reasons: Reason[], ctx: CheckContext): Quic
         const res = r.resolution;
         if (res.kind === "ambiguous") {
           const names = res.options.map((f) => f.name);
-          return question(qid(s.id, "firm"), "which_firm", s.id, `Did "${r.written}" mean ${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}?`, r.written, res.options.map((f) => [f.name, f.id]), res.options[0].id);
+          // No default: shared shorthand stays blank until the student picks (B01).
+          return question(qid(s.id, "firm"), "which_firm", s.id, `Did "${r.written}" mean ${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}?`, r.written, [...res.options.map((f): [string, string] => [f.name, f.id]), [NOT_SURE, "unsure"]], "unsure");
         }
         if (res.kind === "typo") {
-          return question(qid(s.id, "firm"), "which_firm", s.id, `Did "${r.written}" mean ${res.guesses[0].name}?`, r.written, [...res.guesses.map((f): [string, string] => [f.name, f.id]), ["Something else", "other"]], res.guesses[0].id);
+          // A guess, not a correction: no default (B13).
+          return question(qid(s.id, "firm"), "which_firm", s.id, `Did "${r.written}" mean ${res.guesses[0].name}?`, r.written, [...res.guesses.map((f): [string, string] => [f.name, f.id]), ["Something else", "other"], [NOT_SURE, "unsure"]], "unsure");
         }
         return question(qid(s.id, "firm"), "which_firm", s.id, `Add ${r.written} as a new firm?`, r.written, [["Yes, add it", "add"], ["No, leave the firm blank", "blank"]], "add");
+      }
+      case "group": {
+        const list = r.options.length === 1 ? r.options[0] : `${r.options.slice(0, -1).join(", ")} or ${r.options[r.options.length - 1]}`;
+        const prompt = r.firmName ? `${r.firmName} doesn't have a ${r.written} group. Which group?` : `Did "${r.written}" mean ${list}?`;
+        return question(qid(s.id, "group"), "group", s.id, prompt, r.written, [...r.options.map((g): [string, string] => [g, g]), ["Leave blank", "blank"]], "blank");
       }
       case "date": {
         const { date, rule } = r.resolved;
@@ -66,7 +76,8 @@ function questionsFor(s: Suggestion, reasons: Reason[], ctx: CheckContext): Quic
         }
         const what = s.kind === "new_task" && s.taskKind !== "follow_up" ? "should this happen" : "should you follow up";
         const prompt = rule === "impossible_date" ? "That date doesn't exist. When did you mean?" : rule === "past_date" ? "That date has passed. When should it be?" : `When ${what}?`;
-        return question(qid(s.id, "date"), "date", s.id, prompt, r.phrase, [["In 1 week", addDays(ctx.writtenOn, 7)], ["In 2 weeks", addDays(ctx.writtenOn, 14)], ["No date", "none"]], null);
+        // Tapping nothing means no date, never an invented one (B06, B12, B24).
+        return question(qid(s.id, "date"), "date", s.id, prompt, r.phrase, [["In 1 week", addDays(ctx.writtenOn, 7)], ["In 2 weeks", addDays(ctx.writtenOn, 14)], ["No date", "none"]], "none");
       }
       case "overwrite": {
         const current = ctx.people.find((p) => p.id === r.personId);
@@ -74,12 +85,26 @@ function questionsFor(s: Suggestion, reasons: Reason[], ctx: CheckContext): Quic
         const prompt = now ? `Your record says ${now} (set by you). Change to ${r.proposed}?` : `You set this person's ${r.field} yourself. Change it to ${r.proposed}?`;
         return question(qid(s.id, "overwrite", r.field), "overwrite_yours", s.id, prompt, r.proposed, [["Keep", "keep"], [`Change to ${r.proposed}`, "change"]], "keep");
       }
+      case "second_opinion": {
+        // The outside AI disagreed with code: ask, with code's answer as the best guess.
+        if (r.aspect === "firm") {
+          return question(qid(s.id, "firm"), "which_firm", s.id, `Double-check: did "${r.written}" mean ${r.firmName}?`, r.written, [[r.firmName, r.firmId], ["Something else", "other"]], r.firmId);
+        }
+        if (r.aspect === "person") {
+          return question(qid(s.id, "person", r.path), "same_person", s.id, `Double-check: is "${r.written}" ${r.personName}?`, r.written, [["Yes", r.personId], ["No, someone new", "new"]], r.personId);
+        }
+        return question(qid(s.id, "intro"), "other", s.id, `Double-check: did ${r.fromName} introduce you to ${r.toName}?`, null, [["Yes", "keep"], ["No, the other way round", "switch"], ["Don't save it", "drop"]], "keep");
+      }
       case "loop": {
         // Saving this would make an introduction loop. The default keeps what's saved.
         const from = name(r.fromId);
         const to = name(r.toId);
         if (r.direct) {
-          return question(qid(s.id, "loop"), "other", s.id, `${to} already introduced you to ${from}. Which is right?`, null, [[`${to} introduced ${from}`, "keep"], [`${from} introduced ${to}`, "switch"]], "keep");
+          // The prompt names both in full; the options use the note's own words ("Jordan introduced Sarah").
+          const written = (ref: PersonRef | undefined, fallback: string) => (!ref ? fallback : "existingId" in ref ? ref.quote || fallback : ref.newName.value);
+          const fromW = written(s.kind === "new_intro" ? s.from : undefined, from);
+          const toW = written(s.kind === "new_intro" ? s.to : undefined, to);
+          return question(qid(s.id, "loop"), "other", s.id, `${to} already introduced you to ${from}. Which is right?`, null, [[`${toW} introduced ${fromW}`, "keep"], [`${fromW} introduced ${toW}`, "switch"]], "keep");
         }
         return question(qid(s.id, "loop"), "other", s.id, `${from} is already in ${to}'s introduction chain. Save this anyway?`, null, [["Don't save it", "keep"], ["Save it", "switch"]], "keep");
       }
@@ -92,6 +117,21 @@ export function buildQuestions(checked: Checked[], ctx: CheckContext): { suggest
   const perSuggestion = new Map<Id, QuickQuestion[]>();
   for (const c of checked) {
     if (c.suggestion.state === "needs_answer") perSuggestion.set(c.suggestion.id, questionsFor(c.suggestion, c.reasons, ctx));
+  }
+
+  // One "same person as Ben Kim?" per note, not one per suggestion that mentions him:
+  // the answer applies to every suggestion with that name (see linkedTo in applyAnswers).
+  const asked = new Set<string>();
+  for (const s of suggestions) {
+    const qs = perSuggestion.get(s.id);
+    if (!qs) continue;
+    perSuggestion.set(s.id, qs.filter((q) => {
+      if (q.kind !== "same_person" && q.kind !== "which_person") return true;
+      const key = personQuestionKey(q);
+      if (asked.has(key)) return false;
+      asked.add(key);
+      return true;
+    }));
   }
 
   // Over the cap: the least confident item with questions becomes "Suggested, not added".
@@ -107,21 +147,51 @@ export function buildQuestions(checked: Checked[], ctx: CheckContext): { suggest
   return { suggestions, questions };
 }
 
+const personQuestionKey = (q: QuickQuestion) => `${q.kind}|${(q.quote ?? "").toLowerCase()}|${q.options.map((o) => o.value).sort().join(",")}`;
+
+const PERSON_PATHS = ["person", "from", "to"] as const;
+
+/** Other suggestions that name the same person the same way: one answer covers them. */
+function linkedTo(q: QuickQuestion, suggestions: Suggestion[]): { s: Suggestion; path: (typeof PERSON_PATHS)[number] }[] {
+  if (q.kind !== "same_person" && q.kind !== "which_person") return [];
+  const written = (q.quote ?? "").toLowerCase();
+  const ids = new Set(q.options.map((o) => o.value));
+  const out: { s: Suggestion; path: (typeof PERSON_PATHS)[number] }[] = [];
+  for (const s of suggestions) {
+    if (s.id === q.suggestionId || s.state !== "needs_answer") continue;
+    for (const path of PERSON_PATHS) {
+      const ref = (s as unknown as Record<string, unknown>)[path] as PersonRef | undefined;
+      if (!ref || !("existingId" in ref) || !ids.has(ref.existingId)) continue;
+      if (nameSpans(ref.quote).some((span) => span.toLowerCase() === written)) out.push({ s, path });
+    }
+  }
+  return out;
+}
+
 const PERSON_FIELD_KEY: Partial<Record<PersonField, string>> = { title: "title", firmId: "firm", group: "group", city: "city", stage: "stage" };
 
 export const applyAnswers: ApplyAnswers = (result, answers) => {
   const suggestions: Suggestion[] = JSON.parse(JSON.stringify(result.suggestions));
   const byId = new Map(suggestions.map((s) => [s.id, s]));
   const remaining: QuickQuestion[] = [];
+  const alsoWaiting = new Set<Id>(); // linked to an unanswered person question
   const nothingLeft = new Set<Id>();
 
   for (const q of result.questions) {
     const s = q.suggestionId ? byId.get(q.suggestionId) : undefined;
     const given = answers[q.id];
     const answer = given ?? (q.blocksSaving ? undefined : q.defaultValue ?? (q.kind === "date" ? "none" : undefined));
+    const linked = linkedTo(q, suggestions);
     if (!s || answer === undefined) {
       remaining.push(q);
+      for (const l of linked) alsoWaiting.add(l.s.id);
       continue;
+    }
+    for (const l of linked) {
+      const t = l.s as unknown as Record<string, unknown>;
+      const ref = t[l.path] as PersonRef & { existingId: string; quote: string };
+      const name = q.quote ?? ref.quote;
+      t[l.path] = answer === "new" ? { newName: { value: name, quote: name } } : { existingId: answer, quote: ref.quote };
     }
     const { kind, detail } = parseQid(q.id);
     const target = s as unknown as Record<string, unknown>;
@@ -143,15 +213,30 @@ export const applyAnswers: ApplyAnswers = (result, answers) => {
       }
     } else if (kind === "firm") {
       const fields = (s.kind === "update_person" ? s.set : target) as Record<string, unknown>;
-      if (answer === "blank" || answer === "other") {
+      if (answer === "unsure") {
+        target.firmId = null; // keep what they wrote; the firm stays unset until they pick one
+      } else if (answer === "blank" || answer === "other") {
         delete fields.firm;
         target.firmId = null;
         if (s.kind === "update_person" && Object.keys(s.set).length === 0) nothingLeft.add(s.id);
       } else if (answer !== "add") {
         target.firmId = answer;
       }
+    } else if (kind === "group") {
+      if (answer !== "blank" && q.quote) {
+        const fields = (s.kind === "update_person" ? s.set : target) as Record<string, unknown>;
+        fields.group = { value: answer, quote: q.quote };
+      }
     } else if (kind === "date") {
       target.due = answer === "none" ? null : answer;
+    } else if (kind === "intro" && s.kind === "new_intro") {
+      if (answer === "switch") {
+        const { from, to } = s;
+        target.from = to;
+        target.to = from;
+      } else if (answer === "drop") {
+        nothingLeft.add(s.id);
+      }
     } else if (kind === "loop" && answer === "keep") {
       nothingLeft.add(s.id);
     } else if (kind === "overwrite" && answer === "keep" && s.kind === "update_person") {
@@ -163,7 +248,7 @@ export const applyAnswers: ApplyAnswers = (result, answers) => {
   }
 
   // Re-check in code: answered items are ready; an item still waiting keeps its question.
-  const waiting = new Set(remaining.map((q) => q.suggestionId));
+  const waiting = new Set<Id | null>([...remaining.map((q) => q.suggestionId), ...alsoWaiting]);
   const out = suggestions.map((original) => {
     const s = byId.get(original.id)!;
     if (s.state !== "needs_answer") return s;

@@ -35,7 +35,7 @@ beforeAll(async () => {
 beforeEach(() => {
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "test-anon-key");
-  vi.stubEnv("DEMO_EMAIL", DEMO_EMAIL);
+  vi.stubEnv("DEMO_USER_EMAIL", DEMO_EMAIL);
   vi.stubEnv("DEMO_PASSWORD", "demo-password");
   vi.stubEnv("CRON_SECRET", "cron-secret");
   mocks.getServerSupabase.mockResolvedValue({ auth: { signInWithPassword: mocks.signInWithPassword } });
@@ -96,7 +96,7 @@ describe("demo", () => {
     expect(mocks.signInWithPassword).not.toHaveBeenCalled();
     vi.stubEnv("CRON_SECRET", "cron-secret");
 
-    // DEMO_EMAIL/DEMO_PASSWORD pointing at a real account: the signed-in user isn't the demo
+    // DEMO_USER_EMAIL/DEMO_PASSWORD pointing at a real account: the signed-in user isn't the demo
     // user, so the reset refuses and their data stays.
     signsInAs(realId, "student@example.com");
     expect((await cronReset(cron("Bearer cron-secret"))).status).toBe(500);
@@ -112,6 +112,7 @@ describe("demo", () => {
     expect(wipe.deleteMyData).not.toHaveBeenCalled();
 
     // No demo account set up: the button explains instead of signing anyone in.
+    vi.stubEnv("DEMO_USER_EMAIL", "");
     vi.stubEnv("DEMO_EMAIL", "");
     mocks.signInWithPassword.mockClear();
     const off = await startDemo(new Request("https://bookrunner.test/demo/start", { method: "POST" }));

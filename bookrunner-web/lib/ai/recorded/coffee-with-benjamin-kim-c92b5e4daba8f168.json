@@ -3,34 +3,48 @@
   "kind": "analyze",
   "note": "coffee with Benjamin Kim",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.420Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:22:46.606Z",
   "people": {
-    "f6a9b3b6-6f48-4f74-a687-e3252795361b": "Sarah Chen",
-    "6b941a50-4d8c-4166-b95e-efb0909c2efe": "Jordan Lee",
-    "c86dbf77-906c-4a49-9be9-b89311359cd4": "Priya Shah",
-    "062b39cf-cdd8-4883-b245-e699d3442e47": "Ben Kim",
-    "f40a0d73-c4a5-472e-929a-cb10f8aae561": "Marcus Webb",
-    "ce25fe0b-06f0-40d2-b8f6-ff3bfc7e3078": "Alex Rivera",
-    "3d331b4b-2849-457a-b123-5d94809ca11f": "Dana Ortiz"
+    "4e351da9-4086-45ba-a9ee-f87aa277ef5e": "Sarah Chen",
+    "c99044ce-e688-4247-95a6-a6859e6114ae": "Jordan Lee",
+    "1ef2ed38-b789-4a32-9018-9a25e7d695be": "Priya Shah",
+    "274e2ce1-79af-44a1-a3b8-184abe555b75": "Ben Kim",
+    "3f46aa45-954b-49fb-8918-8233cf75d3ee": "Marcus Webb",
+    "22d45ac1-8b3f-4a49-96ef-52c53c7fa2dc": "Alex Rivera",
+    "259e1602-203c-43c9-9b21-d2300a0f9d2c": "Dana Ortiz"
   },
   "openTasks": {
-    "f84fea14-2f5a-47f5-bc73-947b74bcd6da": "Reach out to Jordan",
-    "6e214921-f7e2-4fdb-ae4a-523d3c6df123": "Follow up with Ben Kim"
+    "27d96128-d325-4421-8cbb-08f319c20289": "Reach out to Jordan",
+    "51fd04c9-4b91-473d-8196-baf2805e12fe": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "timeline",
+        "kind": "close_task",
+        "taskId": "51fd04c9-4b91-473d-8196-baf2805e12fe",
         "person": {
-          "existingId": "062b39cf-cdd8-4883-b245-e699d3442e47",
+          "existingId": "274e2ce1-79af-44a1-a3b8-184abe555b75",
           "quote": "Benjamin Kim"
         },
-        "text": {
-          "value": "coffee",
-          "quote": "coffee"
+        "evidence": {
+          "value": "had coffee with Ben Kim",
+          "quote": "coffee with Benjamin Kim"
+        }
+      },
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "274e2ce1-79af-44a1-a3b8-184abe555b75",
+          "quote": "Benjamin Kim"
+        },
+        "set": {
+          "stage": {
+            "value": "chatted",
+            "quote": "coffee with Benjamin Kim"
+          }
         }
       }
     ]

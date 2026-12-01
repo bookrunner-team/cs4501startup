@@ -1,0 +1,78 @@
+{
+  "key": "ea11816d2c63837a",
+  "kind": "analyze",
+  "note": "talked to Nate Fisher, JPM healthcare analyst. good chat about the group, he was really nice. said to keep in touch",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:24:21.388Z",
+  "people": {
+    "5a1beac3-96b7-402b-a7cf-80d68b2ba26f": "Chris Park",
+    "a5310ea6-c081-4928-90bd-c9f722add83c": "Dana",
+    "0789ed66-6d60-4f0f-828f-61a27e856fda": "Priya Shah",
+    "722f9674-e24f-493f-a9c8-67ab275811f8": "Jordan",
+    "e59f9112-8bcb-4e6f-98e0-b411b7c98208": "Marcus Lee",
+    "46660dc8-7f2e-4111-adbc-8df596b44731": "Lauren Wu",
+    "03039c41-2cf5-4eed-be4f-7ec7b63b8dd2": "Ben Adler",
+    "a5c2d144-47c5-459b-a44b-92d34006df9c": "Kathryn Velloran",
+    "12fcc2d0-a598-4d45-a73e-8e9e2e28ff98": "Sam Torres"
+  },
+  "openTasks": {
+    "303c5b21-3c0b-4864-a20b-e9dbb989f835": "Check in with Lauren",
+    "011a14ef-3248-40ee-a0d9-263496836b38": "Reach out to Jordan (from Priya)",
+    "5788b1cd-afc1-4578-bd17-52bd091d0925": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Nate Fisher",
+          "quote": "Nate Fisher"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "JPM",
+          "quote": "JPM"
+        },
+        "group": {
+          "value": "healthcare",
+          "quote": "healthcare"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "talked to Nate Fisher"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Nate Fisher",
+            "quote": "Nate Fisher"
+          }
+        },
+        "text": {
+          "value": "Good chat about the group; he was really nice.",
+          "quote": "good chat about the group, he was really nice"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Nate Fisher",
+            "quote": "Nate Fisher"
+          }
+        },
+        "taskKind": "thank_you",
+        "label": "Send thank-you to Nate Fisher",
+        "duePhrase": null
+      }
+    ]
+  }
+}

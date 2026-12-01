@@ -389,4 +389,5 @@ export type PipelineResult =
   | { kind: "question"; prompt: string; options: string[]; attempts: number; trace: ValidationError[][] }
   | { kind: "failed"; errors: ValidationError[]; attempts: number; trace: ValidationError[][] };
 
-export const MAX_ATTEMPTS = 3;
+// One retry on a bad answer, then failed (Feature 9, B25).
+export const MAX_ATTEMPTS = 2;

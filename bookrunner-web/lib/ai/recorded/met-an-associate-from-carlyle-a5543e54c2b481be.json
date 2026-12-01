@@ -3,21 +3,21 @@
   "kind": "analyze",
   "note": "met an associate from Carlyle at the info session",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.423Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:22:57.725Z",
   "people": {
-    "b57a7e0a-3b3a-497e-b60d-48de258c4574": "Sarah Chen",
-    "b5fba54d-5c7c-45b2-9eec-1b908ee8cc52": "Jordan Lee",
-    "c9b02a12-1899-4a2b-a807-5e5c7727f839": "Priya Shah",
-    "2dab3664-6495-4302-bbf5-2e10a98391df": "Ben Kim",
-    "a3c08850-7f3f-4d9d-8e78-69b7ac5c54f8": "Marcus Webb",
-    "162ac5f8-6e03-4857-a8f9-ea8b744272b7": "Alex Rivera",
-    "8ebe0f91-d761-4ff3-aed3-a127d1ad39df": "Dana Ortiz"
+    "9cd3876e-6957-4f20-931e-10335efec82b": "Sarah Chen",
+    "e7cf05d2-041d-4947-882e-d30a278620ed": "Jordan Lee",
+    "1173d399-6c8b-4f50-9fe7-1b524dac1db4": "Priya Shah",
+    "30daf292-8310-4654-aef3-d5b1b6f6934b": "Ben Kim",
+    "c35814b8-26fb-4486-9560-5445b30df72f": "Marcus Webb",
+    "12ae733d-f3bc-48ad-aa26-a062c408b523": "Alex Rivera",
+    "7cd76090-1773-40be-8994-a8fa0225d981": "Dana Ortiz"
   },
   "openTasks": {
-    "fdf6605d-f72a-4611-9f71-2e9db658e32f": "Reach out to Jordan",
-    "63b09dcd-a006-4b77-a02f-db8e4d89fc00": "Follow up with Ben Kim"
+    "c2e998b8-2a87-4a2d-b97a-f2e93a279a68": "Reach out to Jordan",
+    "2264e8de-87a2-455d-94f6-08c3c2cc6d1a": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -25,16 +25,20 @@
       {
         "kind": "new_person",
         "name": {
-          "value": "Carlyle associate",
-          "quote": null
+          "value": "associate from Carlyle",
+          "quote": "associate from Carlyle"
         },
         "title": {
-          "value": "Associate",
+          "value": "associate",
           "quote": "associate"
         },
         "firm": {
           "value": "Carlyle",
           "quote": "Carlyle"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "met"
         }
       }
     ]

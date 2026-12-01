@@ -1,0 +1,84 @@
+{
+  "key": "5f3b1d32c6cd3aac",
+  "kind": "analyze",
+  "note": "NY. follow up 2 wks. Healthcare. Goldman. VP. Isabella Rossi. sent ty.",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:25:30.309Z",
+  "people": {
+    "e28e25b1-55b4-43c3-947d-e263dda6b715": "Chris Park",
+    "bf2b8bf7-e1fd-4a90-9253-1895afc1b049": "Dana",
+    "63409a1e-d434-4ab0-81bc-7fc890dacd2b": "Priya Shah",
+    "e41c9970-d0ce-46cf-adf8-282162625a9d": "Jordan",
+    "4e15d74a-2afd-4bf8-b0b7-0f82037af329": "Marcus Lee",
+    "a0f61bf6-8a71-4132-ae5b-de07a74984ad": "Lauren Wu",
+    "545000b5-6375-4e2e-a75b-d1a500fbc249": "Ben Adler",
+    "c1aeabfd-1902-4315-a085-8754d9791868": "Kathryn Velloran",
+    "eff4a3bc-2227-49ca-88f7-62b76421fc41": "Sam Torres"
+  },
+  "openTasks": {
+    "fe60fc85-613c-4704-a74f-02d34764773c": "Check in with Lauren",
+    "f14134db-79d3-4859-a36b-85723b7dce0c": "Reach out to Jordan (from Priya)",
+    "ed3185e2-b3a0-40c5-ba91-6e7815f615b7": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Isabella Rossi",
+          "quote": "Isabella Rossi"
+        },
+        "title": {
+          "value": "VP",
+          "quote": "VP"
+        },
+        "firm": {
+          "value": "Goldman",
+          "quote": "Goldman"
+        },
+        "group": {
+          "value": "Healthcare",
+          "quote": "Healthcare"
+        },
+        "city": {
+          "value": "NY",
+          "quote": "NY"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "sent ty"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Isabella Rossi",
+            "quote": "Isabella Rossi"
+          }
+        },
+        "taskKind": "thank_you",
+        "label": "Send thank you to Isabella Rossi",
+        "duePhrase": null
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Isabella Rossi",
+            "quote": "Isabella Rossi"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Isabella Rossi",
+        "duePhrase": {
+          "value": "2 wks",
+          "quote": "2 wks"
+        }
+      }
+    ]
+  }
+}

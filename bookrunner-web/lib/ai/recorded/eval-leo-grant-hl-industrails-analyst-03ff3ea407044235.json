@@ -1,0 +1,72 @@
+{
+  "key": "03ff3ea407044235",
+  "kind": "analyze",
+  "note": "Leo Grant, HL industrails analyst in chicago. follow up in 1 wk",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:25:12.801Z",
+  "people": {
+    "18b3382c-8bd6-4ae6-9418-9ab937a90d2f": "Chris Park",
+    "91f86bd6-543b-4668-a79b-643c17033c01": "Dana",
+    "c947451f-ce83-4078-9959-e3a459cafab7": "Priya Shah",
+    "98e36466-c07c-42fd-86dd-87b6a2c6ef1e": "Jordan",
+    "f76540f4-1367-42ff-8f48-7f17c4318de8": "Marcus Lee",
+    "1c069c19-135e-47e6-b00b-af06f0fbfadd": "Lauren Wu",
+    "9520a75e-4e59-44f6-b80c-776d40ed9b7e": "Ben Adler",
+    "f169fdee-dd58-4641-b931-609af7bb0e5b": "Kathryn Velloran",
+    "cfa503f9-7f56-41b4-b594-a09c38f028a0": "Sam Torres"
+  },
+  "openTasks": {
+    "25a7d545-ff2e-4e02-89d6-4699dc05d081": "Check in with Lauren",
+    "c103cd43-d490-41c6-ba62-5abcc63f4140": "Reach out to Jordan (from Priya)",
+    "f6e76357-e394-4c87-b43a-dda112ab542c": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Leo Grant",
+          "quote": "Leo Grant"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "HL",
+          "quote": "HL"
+        },
+        "group": {
+          "value": "industrials",
+          "quote": "industrails"
+        },
+        "city": {
+          "value": "Chicago",
+          "quote": "chicago"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": ""
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Leo Grant",
+            "quote": "Leo Grant"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Leo Grant",
+        "duePhrase": {
+          "value": "in 1 wk",
+          "quote": "in 1 wk"
+        }
+      }
+    ]
+  }
+}

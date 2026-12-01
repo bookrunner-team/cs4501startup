@@ -3,21 +3,21 @@
   "kind": "analyze",
   "note": "Sarah's at Lazard now",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.439Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:23:50.483Z",
   "people": {
-    "1289fe15-36e1-4d3c-8561-92d476570723": "Sarah Chen",
-    "2e681098-f07d-4974-b642-0a83ae370363": "Jordan Lee",
-    "1b66893d-1e01-4a9b-aca9-1c75e1494d82": "Priya Shah",
-    "861ff4af-64be-47ee-bf11-eac6f005df2b": "Ben Kim",
-    "9b7e7a62-658b-4c27-a83e-077df0d2e212": "Marcus Webb",
-    "dcd97439-0fed-4645-a06c-5192fdfd7e56": "Alex Rivera",
-    "7b15ec0b-7e44-4035-bf1a-8da1dc15f476": "Dana Ortiz"
+    "e928a977-b9fd-4c77-b056-2e6b6f673135": "Sarah Chen",
+    "b22023e7-b42f-4e13-b65c-a6cd87dacf4b": "Jordan Lee",
+    "2885cd2a-0848-4c4c-b4d1-9726279bf3fe": "Priya Shah",
+    "4d1d28c6-de8a-434a-874f-2ca312691c30": "Ben Kim",
+    "c1bb62af-45b5-49d0-964b-4cadd3564a10": "Marcus Webb",
+    "2dc565ab-e5be-48e4-af43-03b743ca1a1d": "Alex Rivera",
+    "c06ee529-f5d9-4471-bfbd-15d925f6b992": "Dana Ortiz"
   },
   "openTasks": {
-    "0f35946e-cfb4-4a0e-b79f-63fc576b284c": "Reach out to Jordan",
-    "25fc5404-7701-4220-b493-49b9859b2a46": "Follow up with Ben Kim"
+    "62669765-d18f-42fc-bf7d-7cdd1f647a71": "Reach out to Jordan",
+    "2d338566-d18d-4104-bbf0-be04cc7032c3": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -25,7 +25,7 @@
       {
         "kind": "update_person",
         "person": {
-          "existingId": "1289fe15-36e1-4d3c-8561-92d476570723",
+          "existingId": "e928a977-b9fd-4c77-b056-2e6b6f673135",
           "quote": "Sarah"
         },
         "set": {
@@ -33,6 +33,17 @@
             "value": "Lazard",
             "quote": "Lazard"
           }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "e928a977-b9fd-4c77-b056-2e6b6f673135",
+          "quote": "Sarah"
+        },
+        "text": {
+          "value": "Moved to Lazard",
+          "quote": "Sarah's at Lazard now"
         }
       }
     ]

@@ -1,8 +1,8 @@
 // The usage cap: 30 analyze calls an hour per user, 5 for a demo visitor. Over it, the
 // route answers 429 with no AI call.
 //
-// MemoryUsageLimiter counts per server instance. On Vercel each instance has its own
-// count, so the real cap moves to a Supabase table with the database work (Feature 11).
+// MemoryUsageLimiter counts per server instance; with Supabase set up, the routes use the
+// usage_events table instead (lib/db/server.ts), shared by every instance.
 
 export const HOURLY_LIMIT = 30;
 export const DEMO_HOURLY_LIMIT = 5;
@@ -29,6 +29,3 @@ export class MemoryUsageLimiter implements UsageLimiter {
     return true;
   }
 }
-
-// One count per user across analyze, drafts and briefs (E57, E77).
-export const sharedUsage = new MemoryUsageLimiter();

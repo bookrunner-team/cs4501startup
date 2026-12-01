@@ -37,7 +37,7 @@ describe("page db", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "test-anon-key");
 
     expect(getDbFor({ id: "u1", email: "student@example.com", accessToken: "user-token" })).toEqual({ kind: "supabase" });
-    expect(mocks.createSupabaseDb).toHaveBeenCalledWith({ url: "https://example.supabase.co", anonKey: "test-anon-key", accessToken: "user-token", userId: "u1", seed: false });
+    expect(mocks.createSupabaseDb).toHaveBeenCalledWith({ url: "https://example.supabase.co", anonKey: "test-anon-key", accessToken: "user-token", userId: "u1", seed: false, demo: false });
     // With the keys set there is no quiet fallback to the memory Db.
     expect(() => getDbFor({ id: "u1", email: null, accessToken: null })).toThrow();
     expect(() => getDbFor("u1")).toThrow();
@@ -46,9 +46,14 @@ describe("page db", () => {
   it("[ai] the shared demo account seeds itself with the sample people", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "test-anon-key");
-    vi.stubEnv("DEMO_EMAIL", "Demo@Bookrunner.test");
+    vi.stubEnv("DEMO_USER_EMAIL", "Demo@Bookrunner.test");
     getDbFor({ id: "d1", email: "demo@bookrunner.test", accessToken: "t" });
-    expect(mocks.createSupabaseDb).toHaveBeenCalledWith(expect.objectContaining({ userId: "d1", seed: true }));
+    expect(mocks.createSupabaseDb).toHaveBeenLastCalledWith(expect.objectContaining({ userId: "d1", seed: true, demo: true }));
+    // The older name still works.
+    vi.stubEnv("DEMO_USER_EMAIL", "");
+    vi.stubEnv("DEMO_EMAIL", "demo@bookrunner.test");
+    getDbFor({ id: "d1", email: "demo@bookrunner.test", accessToken: "t" });
+    expect(mocks.createSupabaseDb).toHaveBeenLastCalledWith(expect.objectContaining({ seed: true, demo: true }));
   });
 
   it("[ai] without the Supabase keys (tests, or a fresh checkout) the memory Db is used", async () => {

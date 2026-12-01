@@ -3,47 +3,48 @@
   "kind": "analyze",
   "note": "great chat with Ben Kim",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.432Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:23:27.933Z",
   "people": {
-    "644a298a-1c5f-4e7e-b415-527ce4275711": "Sarah Chen",
-    "34d1395f-4455-4ce2-90d9-e1e16d6eda54": "Jordan Lee",
-    "b9fe4b21-aa4d-483f-b5e7-a5b4eb30c0dc": "Priya Shah",
-    "07b0cff1-f2c6-4fe8-893a-dcbb6fd2f803": "Ben Kim",
-    "8391d1be-660f-4577-a421-ea2a5ffc7717": "Marcus Webb",
-    "25f80f23-4b5c-4879-a3c4-f6064348ad9d": "Alex Rivera",
-    "c063d888-a150-41b4-a1b3-a2183d1803d5": "Dana Ortiz"
+    "1daa7b67-ad32-452e-8f3b-272039daad3f": "Sarah Chen",
+    "40e6aa56-81f5-4346-bf47-6c370f94fb95": "Jordan Lee",
+    "32ae4d91-4721-4921-99f1-960d28fef10f": "Priya Shah",
+    "12e56f1f-4c1a-45df-a679-7cba786cdcc5": "Ben Kim",
+    "853de4a8-272d-4450-96fc-7ebf9c3470f8": "Marcus Webb",
+    "45aef3e2-cf12-4bcb-8be7-e5e698ce85bf": "Alex Rivera",
+    "20ba734e-2969-451e-91a5-f2c2e67c510b": "Dana Ortiz"
   },
   "openTasks": {
-    "a4c6f7c2-f541-4fa0-a648-e76df78b4991": "Reach out to Jordan",
-    "32fd7ec6-a25a-4e3d-968f-adb8e1054bfc": "Follow up with Ben Kim"
+    "a117cc3a-8208-4ed0-910a-b91d8258d50f": "Reach out to Jordan",
+    "61eaddd1-1e9d-467b-a05a-a06e3870e5c4": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "timeline",
+        "kind": "close_task",
+        "taskId": "61eaddd1-1e9d-467b-a05a-a06e3870e5c4",
         "person": {
-          "existingId": "07b0cff1-f2c6-4fe8-893a-dcbb6fd2f803",
+          "existingId": "12e56f1f-4c1a-45df-a679-7cba786cdcc5",
           "quote": "Ben Kim"
         },
-        "text": {
-          "value": "great chat",
-          "quote": "great chat"
+        "evidence": {
+          "value": "chatted",
+          "quote": "great chat with Ben Kim"
         }
       },
       {
-        "kind": "new_task",
+        "kind": "update_person",
         "person": {
-          "existingId": "07b0cff1-f2c6-4fe8-893a-dcbb6fd2f803",
+          "existingId": "12e56f1f-4c1a-45df-a679-7cba786cdcc5",
           "quote": "Ben Kim"
         },
-        "taskKind": "follow_up",
-        "label": "Follow up with Ben Kim",
-        "duePhrase": {
-          "value": "in 2 weeks",
-          "quote": "in 2 weeks"
+        "set": {
+          "stage": {
+            "value": "chatted",
+            "quote": "great chat with Ben Kim"
+          }
         }
       }
     ]

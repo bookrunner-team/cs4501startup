@@ -5,6 +5,7 @@ import type { ImportedPerson, ImportPreview } from "../../lib/contracts";
 import { finishImport, parseCsv, parseWorkbook } from "../../lib/excel/import";
 
 interface Props {
+  countNewContacts?: (rows: ImportedPerson[]) => number;
   onImport: (rows: ImportedPerson[]) => void;
 }
 
@@ -14,7 +15,7 @@ const columnLabels: Partial<Record<keyof ImportedPerson | "ignore", string>> = {
   group: "Group",
 };
 
-export function ExcelImport({ onImport }: Props) {
+export function ExcelImport({ countNewContacts, onImport }: Props) {
   const inputId = useId();
   const inFlight = useRef(false);
   const [preview, setPreview] = useState<ImportPreview | null>(null);
@@ -32,7 +33,6 @@ export function ExcelImport({ onImport }: Props) {
     setError("");
     setSummary("");
     try {
-      // The preview compares workbook rows. The store checks current contacts on confirmation.
       if (/\.csv$/i.test(file.name)) {
         setPreview(parseCsv(await file.text()));
       } else if (/\.xlsx$/i.test(file.name)) {
@@ -52,8 +52,10 @@ export function ExcelImport({ onImport }: Props) {
     (question) => question.blocksSaving && !answers[question.id],
   );
   const readyRows = preview && !needsAnswer ? finishImport(preview, answers) : null;
+  const readyCount = readyRows ? countNewContacts?.(readyRows) ?? readyRows.length : undefined;
+
   function confirm() {
-    if (!readyRows?.length || inFlight.current) return;
+    if (!readyRows || !readyCount || inFlight.current) return;
     setError("");
     try {
       onImport(readyRows);
@@ -65,7 +67,6 @@ export function ExcelImport({ onImport }: Props) {
   }
 
   const inferredColumns = preview?.columns.filter(({ sure }) => !sure) ?? [];
-  const readyCount = readyRows?.length;
 
   return (
     <section

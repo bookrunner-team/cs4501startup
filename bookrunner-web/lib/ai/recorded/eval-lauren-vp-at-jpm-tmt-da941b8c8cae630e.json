@@ -1,0 +1,88 @@
+{
+  "key": "da941b8c8cae630e",
+  "kind": "analyze",
+  "note": "Lauren, VP at JPM TMT in SF. follow up in a month. sent thank you",
+  "writtenOn": "2026-11-04",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:29:56.032Z",
+  "people": {
+    "25f61a5b-8246-493e-a8ba-688c82a37020": "Chris",
+    "32133476-7a71-47aa-a1af-35314cb3839c": "Dana",
+    "2d9ef407-1d16-422e-9e0b-1ca0f6db8378": "Priya",
+    "4f48a892-0e24-4e16-8a8c-f470152ecd08": "Jordan",
+    "c3ed83b9-b948-41d8-ad0e-eb4b1e7fa2a0": "Sam",
+    "2f01265d-34f9-40fb-9215-d298efcd91d9": "Alex",
+    "46409d3c-1314-4598-bd9d-5593f5a91061": "Marcus"
+  },
+  "openTasks": {
+    "801941c9-9c8a-4cf3-9a73-5634f170d5db": "Thank you sent",
+    "35ce506e-137e-4be6-941c-e33ded2e7be6": "Follow up with Chris",
+    "ae912b23-90a7-4a65-a6bc-d0ee8e89b782": "Thank you sent",
+    "684c5558-a1c8-48cc-a063-5479109b45d2": "Send thank you to Sam",
+    "f7e26387-6fd3-4ba3-94b7-d7c1427e1a33": "Ping Alex after Thanksgiving",
+    "6047069e-7cf6-4489-b354-9c7522083ae0": "Send resume to Dana",
+    "d558f792-e512-4dd5-a364-c808cce51289": "Thank you sent to Dana",
+    "4f5f4100-2245-4d08-ae33-7fcd9be144fb": "Follow up with Marcus",
+    "7c35a280-c6fd-4ed5-9b40-c0bff338523a": "Check back with Jordan about superday invites"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Lauren",
+          "quote": "Lauren"
+        },
+        "title": {
+          "value": "VP",
+          "quote": "VP"
+        },
+        "firm": {
+          "value": "JPM",
+          "quote": "JPM"
+        },
+        "group": {
+          "value": "TMT",
+          "quote": "TMT"
+        },
+        "city": {
+          "value": "SF",
+          "quote": "SF"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "sent thank you"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Lauren",
+            "quote": "Lauren"
+          }
+        },
+        "taskKind": "thank_you",
+        "label": "Thank you sent",
+        "duePhrase": null
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Lauren",
+            "quote": "Lauren"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Lauren",
+        "duePhrase": {
+          "value": "in a month",
+          "quote": "in a month"
+        }
+      }
+    ]
+  }
+}

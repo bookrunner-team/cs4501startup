@@ -9,7 +9,7 @@
 import { cookies } from "next/headers";
 import type { Db, Id, UserId } from "@/lib/contracts";
 import { createSupabaseDb } from "@/lib/db/supabase-tables";
-import { isDemoEmail } from "@/lib/demo/reset";
+import { demoEmailFrom, isDemoEmail } from "@/lib/demo/reset";
 import { createMemoryDb, createMemoryStore, type MemoryStore } from "@/lib/fakes/memory-db";
 import { readSupabaseConfig } from "@/app/(auth)/_lib/config";
 
@@ -30,7 +30,8 @@ export function getDbFor(user: UserId | DbUser): Db {
   if (!config) return createMemoryDb({ store, userId: id });
   // With the keys set, never fall back to the memory Db quietly: that would show data that isn't saved.
   if (!accessToken) throw new Error("Signed in without a session token.");
-  return createSupabaseDb({ url: config.url, anonKey: config.anonKey, accessToken, userId: id, seed: isDemoEmail(email, process.env.DEMO_EMAIL) });
+  const demo = isDemoEmail(email, demoEmailFrom());
+  return createSupabaseDb({ url: config.url, anonKey: config.anonKey, accessToken, userId: id, seed: demo, demo });
 }
 
 // Undo restores rows as they were before a change, so undoing an older change would wipe out

@@ -1,0 +1,83 @@
+{
+  "key": "59fb3837fb789db6",
+  "kind": "analyze",
+  "note": "2nd chat w/ Lauren Wu from JPM TMT. she's an ED now. talked about the group's AI deals. follow up in 3 wks",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:24:42.144Z",
+  "people": {
+    "0205e3f3-3d92-41a2-a79e-3766d0ecc69b": "Chris Park",
+    "d7964196-b6b0-4566-9e75-c4abbd75cc00": "Dana",
+    "6e692561-d28b-43d2-991c-0d7dacf72da3": "Priya Shah",
+    "9196684e-20ca-4e02-8af0-ade65fcd4d33": "Jordan",
+    "fb98fb53-586b-4b3e-bd9c-213fe6016025": "Marcus Lee",
+    "61d23341-a168-4b93-bee5-c595a6f119a4": "Lauren Wu",
+    "8a71db53-3507-4d91-b641-e702eac7383b": "Ben Adler",
+    "cf033416-5a19-48e9-b4ae-d4fd209cdb15": "Kathryn Velloran",
+    "31af7811-21f3-4c84-8f9a-fa54e5d40608": "Sam Torres"
+  },
+  "openTasks": {
+    "d6103126-fac0-44bc-9506-6223aa2e0521": "Check in with Lauren",
+    "bc6c0518-913a-4d1b-a479-97931c53e437": "Reach out to Jordan (from Priya)",
+    "b105c7ce-e5d4-495b-899f-5b62b1dba19a": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "close_task",
+        "taskId": "d6103126-fac0-44bc-9506-6223aa2e0521",
+        "person": {
+          "existingId": "61d23341-a168-4b93-bee5-c595a6f119a4",
+          "quote": "Lauren Wu"
+        },
+        "evidence": {
+          "value": "had second chat",
+          "quote": "2nd chat w/ Lauren Wu"
+        }
+      },
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "61d23341-a168-4b93-bee5-c595a6f119a4",
+          "quote": "Lauren Wu"
+        },
+        "set": {
+          "title": {
+            "value": "ED",
+            "quote": "ED"
+          },
+          "stage": {
+            "value": "chatted",
+            "quote": "2nd chat w/ Lauren Wu"
+          }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "61d23341-a168-4b93-bee5-c595a6f119a4",
+          "quote": "Lauren Wu"
+        },
+        "text": {
+          "value": "Talked about the group's AI deals",
+          "quote": "talked about the group's AI deals"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "61d23341-a168-4b93-bee5-c595a6f119a4",
+          "quote": "Lauren Wu"
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Lauren Wu",
+        "duePhrase": {
+          "value": "in 3 wks",
+          "quote": "in 3 wks"
+        }
+      }
+    ]
+  }
+}

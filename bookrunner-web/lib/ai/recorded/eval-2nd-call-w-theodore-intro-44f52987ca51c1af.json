@@ -1,0 +1,103 @@
+{
+  "key": "44f52987ca51c1af",
+  "kind": "analyze",
+  "note": "2nd call w/ Theodore - intro'd me to James Holt (MD, Evr). sent thank you",
+  "writtenOn": "2026-09-24",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:26:28.008Z",
+  "people": {
+    "ea89b090-6faa-4c61-b532-18474a418564": "Riley Kerr",
+    "ce5d3e70-0233-4a62-829f-ffed484d8ae8": "Teddy Brandt"
+  },
+  "openTasks": {
+    "596c8051-5559-47c4-aec8-090218869c9d": "Follow up with Riley Kerr before apps",
+    "19d97dd1-e70d-423e-b107-9bf10399e4cf": "Call again with Teddy Brandt"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "close_task",
+        "taskId": "19d97dd1-e70d-423e-b107-9bf10399e4cf",
+        "person": {
+          "existingId": "ce5d3e70-0233-4a62-829f-ffed484d8ae8",
+          "quote": "Theodore"
+        },
+        "evidence": {
+          "value": "2nd call completed",
+          "quote": "2nd call w/ Theodore"
+        }
+      },
+      {
+        "kind": "new_intro",
+        "from": {
+          "existingId": "ce5d3e70-0233-4a62-829f-ffed484d8ae8",
+          "quote": "Theodore"
+        },
+        "to": {
+          "newName": {
+            "value": "James Holt",
+            "quote": "James Holt"
+          }
+        },
+        "evidence": {
+          "value": "Theodore introduced student to James Holt",
+          "quote": "intro'd me to James Holt"
+        }
+      },
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "James Holt",
+          "quote": "James Holt"
+        },
+        "title": {
+          "value": "MD",
+          "quote": "MD"
+        },
+        "firm": {
+          "value": "Evr",
+          "quote": "Evr"
+        },
+        "stage": {
+          "value": "to_reach",
+          "quote": "intro'd me to James Holt"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "James Holt",
+            "quote": "James Holt"
+          }
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to James Holt following intro from Theodore",
+        "duePhrase": null
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "ce5d3e70-0233-4a62-829f-ffed484d8ae8",
+          "quote": "Theodore"
+        },
+        "taskKind": "thank_you",
+        "label": "Send thank you to Theodore after 2nd call",
+        "duePhrase": null
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "ce5d3e70-0233-4a62-829f-ffed484d8ae8",
+          "quote": "Theodore"
+        },
+        "text": {
+          "value": "2nd call; introduced student to James Holt (MD, Evr); student sent thank you",
+          "quote": "2nd call w/ Theodore - intro'd me to James Holt (MD, Evr). sent thank you"
+        }
+      }
+    ]
+  }
+}

@@ -80,33 +80,59 @@ function findContact(contacts: Contact[], name: string, firmId: string): Contact
   return contacts.find((c) => c.firmId === firmId && sameName(c.name, name));
 }
 
-function importContacts(state: State, rows: ImportedPerson[], batchId: string): State {
-  const contacts = [...state.contacts];
-  const firms = new Map(state.firms.map((firm) => [firm.id, firm]));
+function newImportRows(contacts: Contact[], rows: ImportedPerson[]) {
+  const key = (name: string, firmId: string) => JSON.stringify([name.trim().toLowerCase(), firmId]);
+  const seen = new Set(contacts.map(({ name, firmId }) => key(name, firmId)));
 
-  for (const [index, row] of rows.entries()) {
+  return rows.flatMap((row, index) => {
     const name = row.name.trim();
     const match = row.firmText ? resolveFirm(row.firmText) : null;
     const firm = match?.kind === "match" ? match.firm : undefined;
-    const firmId = firm?.id ?? "";
-    if (!name || findContact(contacts, name, firmId)) continue;
+    const identity = key(name, firm?.id ?? "");
+    if (!name || seen.has(identity)) return [];
 
+    seen.add(identity);
+    return [{ row, index, name, firm }];
+  });
+}
+
+export function countNewImportContacts(contacts: Contact[], rows: ImportedPerson[]): number {
+  return newImportRows(contacts, rows).length;
+}
+
+function importContacts(state: State, rows: ImportedPerson[], batchId: string): State {
+  const additions = newImportRows(state.contacts, rows);
+  if (additions.length === 0) return state;
+
+  const firms = new Map(state.firms.map((firm) => [firm.id, firm]));
+  const imported = additions.map(({ row, index, name, firm }) => {
     if (firm && !firms.has(firm.id)) firms.set(firm.id, firm);
-    contacts.push({
+    const contact: Contact = {
       id: `contact-${batchId}-${index}`,
       name,
-      firmId,
+      firmId: firm?.id ?? "",
       title: row.title ?? "",
       group: row.group ?? "",
       city: row.city ?? "",
       stage: "to_reach",
       notes: row.notes ?? "",
-      timeline: [],
-    });
-  }
+      timeline: row.lastTouch ? [{ date: row.lastTouch, text: "Last touch imported" }] : [],
+    };
+    return { contact, introducerName: row.introducedByName };
+  });
 
-  if (contacts.length === state.contacts.length) return state;
-  return { ...state, contacts, firms: [...firms.values()] };
+  const candidates = [...state.contacts, ...imported.map(({ contact }) => contact)];
+  const contacts = imported.map(({ contact, introducerName }) => {
+    if (!introducerName) return contact;
+
+    const matches = candidates.filter(({ name }) => sameName(name, introducerName));
+    const [introducer] = matches;
+    return matches.length === 1 && introducer.id !== contact.id
+      ? { ...contact, referredBy: introducer.id }
+      : contact;
+  });
+
+  return { ...state, contacts: [...state.contacts, ...contacts], firms: [...firms.values()] };
 }
 
 // Turns the accepted proposals from the sample note into records.

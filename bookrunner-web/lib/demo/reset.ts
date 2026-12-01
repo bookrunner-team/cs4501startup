@@ -1,7 +1,9 @@
 // The shared demo account behind "Try with sample data".
 //
-// It is an ordinary Supabase user (email + password, set in DEMO_EMAIL and DEMO_PASSWORD on the
-// server only), so the page reads and writes it like any other account, with row-level security.
+// It is an ordinary Supabase user (email + password, set in DEMO_USER_EMAIL and DEMO_PASSWORD on
+// the server only), so the page reads and writes it like any other account, with row-level
+// security. DEMO_USER_EMAIL is the name app/api/session.ts reads too (demo usage cap, sample tips);
+// the older DEMO_EMAIL still works here.
 // Resetting wipes it and seeds the 7 sample people again (lib/demo/seed.ts).
 
 import type { Db, UserId } from "@/lib/contracts";
@@ -11,8 +13,12 @@ export interface DemoConfig {
   password: string;
 }
 
+export function demoEmailFrom(env: Record<string, string | undefined> = process.env): string | null {
+  return env.DEMO_USER_EMAIL?.trim() || env.DEMO_EMAIL?.trim() || null;
+}
+
 export function readDemoConfig(env: Record<string, string | undefined> = process.env): DemoConfig | null {
-  const email = env.DEMO_EMAIL?.trim();
+  const email = demoEmailFrom(env);
   const password = env.DEMO_PASSWORD;
   return email && password ? { email, password } : null;
 }

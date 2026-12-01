@@ -1,0 +1,102 @@
+{
+  "key": "491faaedf01dd731",
+  "kind": "analyze",
+  "note": "chat w/ Grace Liu, PJT rx associate NY. send her my resume tomorrow, follow up in 2 wks about the superday timeline, and ping her again in jan before apps open",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:24:47.542Z",
+  "people": {
+    "38b54635-5514-4dda-8dd0-e16dc36c32c9": "Chris Park",
+    "e2c7c471-b1b8-44ca-8583-b722319b602f": "Dana",
+    "52f55d10-0711-4c86-8af1-3bf557a902c5": "Priya Shah",
+    "fec86ab2-c2d9-488a-b895-f6f4571994a1": "Jordan",
+    "1ad5c6d8-8bc8-4aa3-aa70-49341cb94649": "Marcus Lee",
+    "2ae2d07c-ff5c-40fc-a831-9e9338ad1419": "Lauren Wu",
+    "7a0cc528-ba60-4325-85f1-9cfe0fdb969c": "Ben Adler",
+    "0312353f-359d-4fd6-aca5-3dae10437370": "Kathryn Velloran",
+    "4c320149-2df7-4ccd-a455-261448bf5f85": "Sam Torres"
+  },
+  "openTasks": {
+    "3511e402-56b9-493c-98f1-371aa9d33692": "Check in with Lauren",
+    "dedeab26-9bfb-402c-bdd1-91d50b0e7d48": "Reach out to Jordan (from Priya)",
+    "3f9896ce-d54a-465f-8299-b76f0e82cba5": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Grace Liu",
+          "quote": "Grace Liu"
+        },
+        "title": {
+          "value": "associate",
+          "quote": "associate"
+        },
+        "firm": {
+          "value": "PJT",
+          "quote": "PJT"
+        },
+        "group": {
+          "value": "Restructuring",
+          "quote": "rx"
+        },
+        "city": {
+          "value": "New York",
+          "quote": "NY"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "chat w/ Grace Liu"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Grace Liu",
+            "quote": "Grace Liu"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Send Grace your resume",
+        "duePhrase": {
+          "value": "tomorrow",
+          "quote": "tomorrow"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Grace Liu",
+            "quote": "Grace Liu"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Grace about superday timeline",
+        "duePhrase": {
+          "value": "in 2 wks",
+          "quote": "in 2 wks"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Grace Liu",
+            "quote": "Grace Liu"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Ping Grace again before apps open",
+        "duePhrase": {
+          "value": "in jan before apps open",
+          "quote": "in jan before apps open"
+        }
+      }
+    ]
+  }
+}

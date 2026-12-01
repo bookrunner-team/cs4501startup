@@ -6,6 +6,7 @@
 import type { ChangeRow } from "./mapping";
 import { fromRow, SQL_TABLE, toRow } from "./mapping";
 import type { Diff, Snapshot, Tables } from "./persisted-db";
+import type { StatRow } from "../peer/tips";
 
 export type Query = (sql: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>;
 export interface SqlRunner {
@@ -62,6 +63,19 @@ export function sqlTables(sql: SqlRunner, userId: string): Tables {
         }
         if (diff.removeChanges.length) await q("delete from public.changes where id = any($1::uuid[])", [diff.removeChanges]);
       }),
+    peer: {
+      getSharing: () => asUser(sql, userId, async (q) => Boolean((await q("select sharing from public.peer_settings")).rows[0]?.sharing)),
+      setSharing: (on) => asUser(sql, userId, async (q) => {
+        await q("insert into public.peer_settings (sharing) values ($1) on conflict (owner_id) do update set sharing = excluded.sharing", [on]);
+      }),
+      replaceContributions: (rows) => asUser(sql, userId, async (q) => {
+        await q("delete from public.peer_contributions where true");
+        for (const r of rows) {
+          await q("insert into public.peer_contributions (firm_id, group_name, came_through_intro, days_to_reply) values ($1, $2, $3, $4)", [r.firm_id, r.group_name, r.came_through_intro, r.days_to_reply]);
+        }
+      }),
+      loadStats: () => asUser(sql, userId, async (q) => (await q("select to_jsonb(s) as r from public.peer_stats s")).rows.map((x) => x.r as StatRow)),
+    },
   };
 }
 

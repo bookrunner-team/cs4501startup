@@ -1,0 +1,40 @@
+{
+  "key": "9730ae0529a64c23",
+  "kind": "analyze",
+  "note": "Dana Ortiz said reach out soon",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:25:55.388Z",
+  "people": {
+    "6472508c-a1ae-4317-bba7-1a504fa909e2": "Sarah Chen",
+    "ba5af6de-5b46-48bd-9d37-7ea7bab586db": "Jordan Lee",
+    "d4d5c689-eb72-446e-b7b0-87b9e9bbd4cf": "Priya Shah",
+    "5b853c55-8b85-4a1a-8ee9-3737c0455c50": "Ben Kim",
+    "da64b572-8099-4737-b430-34ea53566f01": "Marcus Webb",
+    "dca2f270-5215-4eba-a54c-32ac10a75476": "Alex Rivera",
+    "c1c8240f-17a1-41e1-9b35-62e0bd86f489": "Dana Ortiz"
+  },
+  "openTasks": {
+    "11c59e18-cd8c-4658-8767-e39af66d0d45": "Reach out to Jordan",
+    "20e1d075-b8b9-49de-a962-95841b239570": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "c1c8240f-17a1-41e1-9b35-62e0bd86f489",
+          "quote": "Dana Ortiz"
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to Dana Ortiz",
+        "duePhrase": {
+          "value": "soon",
+          "quote": "soon"
+        }
+      }
+    ]
+  }
+}

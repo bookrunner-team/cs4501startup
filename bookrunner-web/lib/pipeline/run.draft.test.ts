@@ -85,13 +85,13 @@ describe("#46 runPipeline drafting", () => {
 
   it("[ai] shares one MAX_ATTEMPTS budget between extraction and draft failures", async () => {
     const deps = makeDeps();
-    const [a, b, c] = [[error("schema", "chatDate")], [error("placeholder", "paragraphs")], [error("recipient_mismatch", "greetingName")]];
+    const [a, b] = [[error("schema", "chatDate")], [error("placeholder", "paragraphs")]];
     deps.validateExtraction.mockReturnValueOnce(a);
-    deps.validateDraft.mockReturnValueOnce(b).mockReturnValueOnce(c);
+    deps.validateDraft.mockReturnValueOnce(b);
     const result = await runPipeline(NOTE, TODAY, deps);
-    expect(result).toEqual({ kind: "failed", errors: c, attempts: MAX_ATTEMPTS, trace: [a, b, c] });
+    expect(result).toEqual({ kind: "failed", errors: b, attempts: MAX_ATTEMPTS, trace: [a, b] });
     expect(deps.extract).toHaveBeenCalledTimes(2);
-    expect(deps.draft).toHaveBeenCalledTimes(2);
+    expect(deps.draft).toHaveBeenCalledTimes(1);
   });
 
   it("[ai] returns failed and never the rejected draft when every draft fails", async () => {
@@ -99,7 +99,7 @@ describe("#46 runPipeline drafting", () => {
     const problem = [error("placeholder", "paragraphs")];
     deps.validateDraft.mockReturnValue(problem);
     const result = await runPipeline(NOTE, TODAY, deps);
-    expect(result).toEqual({ kind: "failed", errors: problem, attempts: MAX_ATTEMPTS, trace: [problem, problem, problem] });
+    expect(result).toEqual({ kind: "failed", errors: problem, attempts: MAX_ATTEMPTS, trace: [problem, problem] });
     expect(deps.draft).toHaveBeenCalledTimes(MAX_ATTEMPTS);
   });
 

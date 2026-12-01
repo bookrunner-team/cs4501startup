@@ -7,7 +7,7 @@ import { getBrowserSupabase } from "../_lib/supabase-browser";
 
 interface Props {
   configured: boolean;
-  // A demo account is set up (DEMO_EMAIL and DEMO_PASSWORD on the server).
+  // A demo account is set up (DEMO_USER_EMAIL and DEMO_PASSWORD on the server).
   demoAvailable?: boolean;
   next: string;
   error: string | null;

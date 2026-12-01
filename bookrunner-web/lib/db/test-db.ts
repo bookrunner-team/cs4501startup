@@ -32,7 +32,8 @@ create function extensions.crypt(text, text) returns text language sql as $$ sel
 export async function startTestDatabase() {
   const pg = new PGlite();
   await pg.exec(SUPABASE_STUB);
-  for (const file of readdirSync(join(SUPABASE_DIR, "migrations")).sort()) {
+  // *_cron.sql needs Supabase's pg_cron, which the test database doesn't have.
+  for (const file of readdirSync(join(SUPABASE_DIR, "migrations")).sort().filter((f) => !f.endsWith("_cron.sql"))) {
     await pg.exec(readFileSync(join(SUPABASE_DIR, "migrations", file), "utf8"));
   }
   const runner: SqlRunner = {

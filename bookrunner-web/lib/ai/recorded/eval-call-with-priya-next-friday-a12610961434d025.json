@@ -1,0 +1,40 @@
+{
+  "key": "a12610961434d025",
+  "kind": "analyze",
+  "note": "call with Priya next Friday",
+  "writtenOn": "2026-11-27",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:26:00.097Z",
+  "people": {
+    "38cf33aa-62e0-41cf-a801-d0dc7c1c1fc8": "Sarah Chen",
+    "d854b70f-a77f-4785-84af-7ce7c732d74e": "Jordan Lee",
+    "2c61e2ad-8c49-4c7b-8023-43326a54c8ad": "Priya Shah",
+    "06222e42-36c4-45f0-b4a3-7ef0248840b8": "Ben Kim",
+    "2f5ab04f-5de2-4f56-a75c-d8b185ef29a0": "Marcus Webb",
+    "9062088b-ffe6-4b8a-8e44-2e75d3779e21": "Alex Rivera",
+    "094a07b3-50a3-400d-8666-ca9dffa12071": "Dana Ortiz"
+  },
+  "openTasks": {
+    "14e1efe3-1783-487d-80a0-4eae67f985bc": "Reach out to Jordan",
+    "d2bb59aa-7088-47bf-b8a1-305334074e41": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "2c61e2ad-8c49-4c7b-8023-43326a54c8ad",
+          "quote": "Priya"
+        },
+        "taskKind": "chat",
+        "label": "Call with Priya",
+        "duePhrase": {
+          "value": "next Friday",
+          "quote": "next Friday"
+        }
+      }
+    ]
+  }
+}

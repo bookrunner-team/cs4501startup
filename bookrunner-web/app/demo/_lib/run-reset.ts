@@ -21,6 +21,6 @@ export async function signInAndReset(client: Pick<SupabaseClient, "auth">, setup
   if (error || !data.user || !data.session) throw new Error("Couldn't sign in to the demo account.");
   const user = { id: data.user.id, email: data.user.email ?? null };
   const accessToken = data.session.access_token;
-  const dbFor = (seed: boolean) => createSupabaseDb({ ...setup.supabase, accessToken, userId: user.id, seed });
+  const dbFor = (seed: boolean) => createSupabaseDb({ ...setup.supabase, accessToken, userId: user.id, seed, demo: true });
   return resetDemoData({ user, demoEmail: setup.demo.email, wipe: dbFor(false), reseed: async () => dbFor(true) });
 }
