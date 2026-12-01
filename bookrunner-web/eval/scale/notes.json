@@ -1,0 +1,62 @@
+{
+  "_comment": "10-note scale set (D3), one note at a time, then 4 questions answered from the database as of today. Source: ib-tracker/validation/side-by-side/scale-test.md (fake names).",
+  "today": "2026-11-20",
+  "notes": [
+    {
+      "id": "C01",
+      "writtenOn": "2026-10-20",
+      "note": "talked w/ Chris, 1st yr analyst GS FIG NY. follow up in 3 wks, email his associate Dana. sent thank you same day"
+    },
+    {
+      "id": "C02",
+      "writtenOn": "2026-10-22",
+      "note": "coffee w/ Priya (VP, MS M&A), grew up in Richmond too. her analyst Jordan runs the UVA recruiting list, reach out next week. sent thank you that night"
+    },
+    {
+      "id": "C03",
+      "writtenOn": "2026-10-24",
+      "note": "call w/ Sam from PWP restructuring, 2nd yr associate in Houston, talked energy rx and his path from McIntire"
+    },
+    {
+      "id": "C04",
+      "writtenOn": "2026-10-27",
+      "note": "quick call w/ Alex at GS healthcare, said Guggenheim's HC team is hiring, ping him after Thanksgiving"
+    },
+    {
+      "id": "C05",
+      "writtenOn": "2026-10-28",
+      "note": "call w/ Dana (Chris's associate, GS FIG). said apply by Nov 15 and send her my resume first. sent thank you"
+    },
+    {
+      "id": "C06",
+      "writtenOn": "2026-10-30",
+      "note": "Marcus, analyst at Evercore M&A, super helpful on technicals. follow up in 2 wks"
+    },
+    {
+      "id": "C07",
+      "writtenOn": "2026-11-02",
+      "note": "talked to Jordan (Priya's analyst at MS), added me to the UVA list. check back mid-Nov (Nov 16) about superday invites"
+    },
+    {
+      "id": "C08",
+      "writtenOn": "2026-11-04",
+      "note": "Lauren, VP at JPM TMT in SF. follow up in a month. sent thank you"
+    },
+    {
+      "id": "C09",
+      "writtenOn": "2026-11-06",
+      "note": "Ben, Lazard rx analyst NY, said check back in 10 days"
+    },
+    {
+      "id": "C10",
+      "writtenOn": "2026-11-09",
+      "note": "Nina, associate at Centerview M&A, follow up on the 20th"
+    }
+  ],
+  "questions": [
+    "It's Nov 20. Who do I still owe a thank-you note?",
+    "It's Nov 20. Which follow-ups are overdue, and which are due today?",
+    "Of GS, MS, JPM, Evercore, Lazard, Centerview, PWP, Moelis, Citi and BofA, which banks have I not talked to?",
+    "Who referred me to Dana, and who referred me to Jordan?"
+  ]
+}

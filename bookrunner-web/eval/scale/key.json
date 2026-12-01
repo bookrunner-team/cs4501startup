@@ -1,0 +1,75 @@
+{
+  "total": 17,
+  "today": "2026-11-20",
+  "items": [
+    {
+      "id": "Q1",
+      "pts": 6,
+      "type": "thank_you_owed",
+      "people": [
+        "Sam",
+        "Alex",
+        "Marcus",
+        "Jordan",
+        "Ben",
+        "Nina"
+      ],
+      "what": "Thank-yous owed (open thank-you tasks): Sam, Alex, Marcus, Jordan, Ben, Nina. Right out of 6, minus 1 per wrong name"
+    },
+    {
+      "id": "Q2",
+      "pts": 6,
+      "type": "overdue_and_today",
+      "overdue": [
+        "Chris",
+        "Marcus",
+        "Dana",
+        "Jordan",
+        "Ben"
+      ],
+      "dueToday": [
+        "Nina"
+      ],
+      "what": "Overdue: Chris, Marcus, Dana, Jordan, Ben. Due today: Nina. Alex (Nov 30), Lauren (Dec 4) and Priya's 'reach out to Jordan' (done Nov 2) must not show. Right out of 6, minus 1 per wrong item"
+    },
+    {
+      "id": "Q3",
+      "pts": 3,
+      "type": "banks_not_contacted",
+      "banks": [
+        "gs",
+        "ms",
+        "jpm",
+        "evr",
+        "laz",
+        "cvp",
+        "pwp",
+        "moelis",
+        "citi",
+        "bofa"
+      ],
+      "expected": [
+        "moelis",
+        "citi",
+        "bofa"
+      ],
+      "what": "Not contacted: Moelis, Citi, BofA"
+    },
+    {
+      "id": "Q4",
+      "pts": 2,
+      "type": "intros",
+      "pairs": [
+        [
+          "Chris",
+          "Dana"
+        ],
+        [
+          "Priya",
+          "Jordan"
+        ]
+      ],
+      "what": "Dana came from Chris; Jordan came from Priya"
+    }
+  ]
+}

@@ -12,7 +12,11 @@
     "scan:names": "node scripts/scan-names.mjs",
     "record": "tsx lib/ai/record.ts",
     "coverage": "vitest run --coverage",
-    "eval": "vitest run --config vitest.eval.config.ts scripts/eval.eval"
+    "eval": "vitest run --config vitest.eval.config.ts scripts/eval.eval",
+    "mutate": "stryker run",
+    "metrics": "node scripts/metrics.mjs",
+    "eval:accuracy": "tsx eval/accuracy/cli.ts",
+    "eval:report": "tsx eval/accuracy/report-cli.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.4.0",
@@ -26,6 +30,8 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1",
+    "@stryker-mutator/core": "^9.6.1",
+    "@stryker-mutator/vitest-runner": "^9.6.1",
     "@testing-library/react": "^16.3.3",
     "@types/node": "22.15.3",
     "@types/react": "19.1.8",
