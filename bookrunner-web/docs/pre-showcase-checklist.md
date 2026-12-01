@@ -3,7 +3,7 @@
 Run on the **live app**, the morning of the showcase, after the last merge. Tick each box in a
 commit so the history shows when it was checked. Owner: Ausdin (QA), with Sean for anything on Vercel.
 
-Live URL: `https://<our-vercel-domain>` (fill in)
+Live URL: `https://cs4501startup.vercel.app`
 
 ## Keys and money
 - [ ] `ANTHROPIC_API_KEY` is set in Vercel (Production) and the Anthropic account has credits
@@ -35,7 +35,7 @@ Live URL: `https://<our-vercel-domain>` (fill in)
 ## Tests
 - [ ] CI is green on `main`: tests, lint, name scan, fake-mode eval, mutation (≥ 80%)
 - [ ] **Every end-to-end test passes against the live URL:**
-      `E2E_BASE_URL=https://<live-url> npx playwright test` (see `e2e/README.md` for signing in)
+      `E2E_BASE_URL=https://cs4501startup.vercel.app npx playwright test` (see `e2e/README.md` for signing in)
 - [ ] **Live accuracy run done** after the last prompt change:
       `npm run eval:accuracy -- --live --runs 3`, results in `eval/results/`, numbers copied into `docs/scorecard.md`
 - [ ] Name scan clean: `npm run scan:names`

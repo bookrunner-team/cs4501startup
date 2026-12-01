@@ -1,26 +1,26 @@
 # Test scorecard
 
-Numbers as of Dec 1, 2026, on `main` plus Katie's open PRs (#94–#98) and this change. Refresh before printing: `npx vitest run --reporter=json --outputFile=test-results.json && npm run coverage && npm run metrics`.
+Numbers as of Dec 1, 2026, on `main`. Refresh before printing: `npx vitest run --reporter=json --outputFile=test-results.json && npm run coverage && npm run metrics`.
 
 ## Tests
 
 | Type | Count |
 |---|---|
-| Unit (lib, scripts) | 464 |
-| Component (React Testing Library) | 32 |
+| Unit (lib, scripts, server actions and routes) | 759 |
+| Component (React Testing Library) | 131 |
 | Eval and answer-key tests | 47 |
-| **Total** | **543 passing**, 0 failing |
+| **Total** | **937 passing**, 0 failing (1 todo) |
 
-Plus the scorer's own tests (`node --test eval/benchmark/score.test.mjs eval/hard/*.test.mjs`) and the database tests, which run real Postgres with our row-level security.
+The database tests above run real Postgres (PGlite) with our row-level security. Plus the scorer's own tests (`node --test eval/benchmark/score.test.mjs eval/hard/*.test.mjs`).
 
 ## Who wrote them
 
 | | Hand-written `[manual]` | Target |
 |---|---|---|
 | Ausdin | 6 | ≥ 5 ✅ |
-| Katie | 2 | ≥ 5 |
-| Sean | 0 | ≥ 5 |
-| **Team** | **8** | **≥ 15** |
+| Sean | 5 | ≥ 5 ✅ |
+| Katie | 5 | ≥ 5 ✅ |
+| **Team** | **16** | **≥ 15** ✅ |
 
 Everything else was written by coding agents, test first, and reviewed by us. `npm run metrics` counts `[manual]` tests by git author.
 
@@ -28,10 +28,10 @@ Everything else was written by coding agents, test first, and reviewed by us. `n
 
 | Area | Coverage |
 |---|---|
-| Overall | 90.1% |
-| `lib/ai/` (the AI step and its checks) | 86.6% |
-| `lib/db/` | 90.6% |
-| `lib/excel/` | 97.0% |
+| Overall (`lib/` and `app/`, as set in `vitest.config.ts`) | 92.4% |
+| `lib/ai/` (the AI step and its checks) | 87.6% |
+| `lib/db/` | 96.1% |
+| `lib/excel/` | 97.7% |
 
 ## Mutation score (AI step)
 
@@ -39,7 +39,9 @@ Everything else was written by coding agents, test first, and reviewed by us. `n
 |---|---|
 | Alpha (Nov 5) | 73.4% (456 / 621 mutants killed) |
 | Beta target | ≥ 80%; `npm run mutate` fails the run below 80 |
-| Beta | _run `npm run mutate` and fill in_ |
+| Beta | 89.0% (1907 / 2152 mutants killed, Dec 1, PR #109) |
+
+Second opinion and peer tips merged after this run, so rerun `npm run mutate` before printing.
 
 ## Accuracy (see `eval/report.md`)
 
