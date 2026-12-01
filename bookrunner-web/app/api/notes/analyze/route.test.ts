@@ -97,11 +97,13 @@ describe("POST /api/notes/analyze", () => {
 describe("fake mode", () => {
   it("ai › fake mode answers every recorded note without a key", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "");
-    const notes = RECORDINGS.filter((r) => (r.kind ?? "analyze") === "analyze");
+    // The app's own sample notes. The accuracy eval's recordings are checked by
+    // npm run eval:accuracy, which builds their inputs ("AI step failed on 0 notes").
+    const caseFor = (r: Recording) => FAKE_CASES.find((c) => c.noteText === r.note && c.writtenOn === r.writtenOn)?.edgeCase;
+    const notes = RECORDINGS.filter((r) => (r.kind ?? "analyze") === "analyze" && caseFor(r));
     expect(notes.length).toBeGreaterThanOrEqual(20);
     for (const rec of notes) {
-      const edgeCase = FAKE_CASES.find((c) => c.noteText === rec.note && c.writtenOn === rec.writtenOn)?.edgeCase;
-      expect(edgeCase, `recording ${rec.key} has no matching case`).toBeDefined();
+      const edgeCase = caseFor(rec);
       const input = await caseInput(edgeCase!);
       const result = await makeAnalyzeNote({ llm: makeRecordedClient(input) })(input);
       // Replay works if the AI step doesn't fail. Whether the model's answer is right is
