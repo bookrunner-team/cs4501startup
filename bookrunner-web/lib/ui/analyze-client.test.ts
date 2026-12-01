@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createStandInDb } from "@/lib/demo/standin-db";
+import { createMemoryDb } from "@/lib/fakes/memory-db";
 import { analyzeNote, buildAnalyzeInput } from "./analyze-client";
 
 const input = { noteText: "coffee w/ Ben Kim", writtenOn: "2026-11-29", people: [], openTasks: [], introLinks: [], userFirms: [] };
@@ -54,7 +54,7 @@ describe("analyze client", () => {
   });
 
   it("[ai] sends only the person fields the AI step needs", async () => {
-    const db = createStandInDb("u1", "2026-11-29");
+    const db = createMemoryDb({ userId: "u1" });
     const built = buildAnalyzeInput("note", "2026-11-29", {
       people: await db.listPeople(),
       tasks: await db.listTasks(),

@@ -70,6 +70,7 @@ export default [
   },
   {
     files: ["components/**/*.{js,jsx,mjs,cjs,ts,tsx}", "lib/ai/**/*.{js,jsx,mjs,cjs,ts,tsx}"],
+    ignores: ["**/*.test.{ts,tsx}"],
     languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
     plugins: { bookrunner: { rules: { "import-boundaries": importBoundaries } } },
     rules: { "bookrunner/import-boundaries": "error" },

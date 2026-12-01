@@ -1,4 +1,4 @@
-import type { AnalyzeInput, AnalyzeResult, Firm, ISODate, IntroLink, Person, Task } from "./contract-preview";
+import type { AnalyzeInput, AnalyzeResult, Firm, ISODate, IntroLink, Person, Task } from "@/lib/contracts";
 
 export const ANALYZE_URL = "/api/notes/analyze";
 // The server gives the main model 20 s. The page waits a little longer, then gives up, so it never hangs.

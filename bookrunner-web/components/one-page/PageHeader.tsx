@@ -14,7 +14,6 @@ export function PageHeader({ name, email, avatarUrl }: Props) {
       <span className="op-brand">{APP_NAME}</span>
       <div className="op-user">
         {avatarUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img className="op-avatar" src={avatarUrl} alt="" width={28} height={28} referrerPolicy="no-referrer" />
         ) : (
           <span className="op-avatar op-avatar-initial" aria-hidden="true">{label.charAt(0).toUpperCase()}</span>

@@ -1,4 +1,4 @@
-import type { ISODate } from "@/lib/ui/contract-preview";
+import type { ISODate } from "@/lib/contracts";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -39,4 +39,14 @@ export function addDaysISO(date: ISODate, days: number): ISODate {
 export function formatDay(date: ISODate): string {
   const d = parse(date);
   return `${WEEKDAYS[d.getUTCDay()]}, ${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
+}
+
+// Fake-AI mode replays recorded answers keyed by the note and the day it was written, so a demo
+// note only works on its recorded day ("ping Ben Kim after Thanksgiving" was recorded on Mon, Nov 23).
+// Set BOOKRUNNER_TODAY=2026-11-23 in .env.local to pin "today" while developing. Production
+// builds always ignore it.
+export function pinnedToday(env: Record<string, string | undefined> = process.env): ISODate | null {
+  if (env.NODE_ENV === "production") return null;
+  const value = env.BOOKRUNNER_TODAY?.trim();
+  return value && isISODate(value) ? value : null;
 }

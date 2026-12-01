@@ -400,3 +400,55 @@ mark.claim { background: var(--accent-soft); color: inherit; padding: 0 2px; bor
   .op-user-name { display: none; }
 }
 .op-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ── One page: review step (feature 3) ─────────────────────────────────────── */
+.op-pinned { margin: -8px 0 12px; }
+.op-link-btn { background: none; border: 0; padding: 2px 4px; font: inherit; font-size: 13px; font-weight: 700; color: var(--op-teal); cursor: pointer; border-radius: 6px; }
+.op-link-btn:hover { text-decoration: underline; }
+.op-review { display: grid; gap: 14px; }
+.op-review-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--op-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.op-review-note { margin: 0; padding: 14px 16px; border: 1px solid var(--op-line); border-radius: 14px; background: var(--op-bg); font-size: 16px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.op-mark { background: var(--op-teal-soft); color: inherit; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 rgba(11, 114, 133, 0.35); transition: background 120ms, opacity 120ms; }
+.op-mark.is-faint { background: transparent; box-shadow: inset 0 -1px 0 rgba(107, 101, 92, 0.5); }
+.op-mark[data-lit="true"] { background: #99E9F2; box-shadow: inset 0 -2px 0 var(--op-teal); }
+.op-mark[data-dim="true"] { opacity: 0.45; }
+.op-review-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.op-review-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--op-line); border-radius: 12px; background: var(--op-card); }
+.op-review-item:hover, .op-review-item:focus-within, .op-review-item:focus { border-color: var(--op-teal); }
+.op-review-item[data-state="needs_answer"] { border-style: dashed; }
+.op-review-item.is-suggested { background: var(--op-bg); color: var(--op-muted); }
+.op-review-text { flex: 1 1 240px; min-width: 0; }
+.op-review-item .op-link-btn { margin-left: auto; color: var(--op-muted); }
+.op-flag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--op-amber-soft); color: var(--op-amber); white-space: nowrap; }
+.op-flag-wait { background: var(--op-teal-soft); color: var(--op-teal); }
+.op-chip-small { padding: 3px 12px; font-size: 13px; }
+.op-questions { display: grid; gap: 10px; }
+.op-question { padding: 12px 14px; border-radius: 14px; background: var(--op-purple-soft); }
+.op-question.is-waiting { box-shadow: inset 0 0 0 1px var(--op-purple); }
+.op-question-prompt { margin: 0 0 2px; font-weight: 800; }
+.op-question-quote { margin: 0 0 8px; font-size: 13px; color: var(--op-muted); }
+.op-question-quote strong { color: var(--op-ink); }
+.op-question-hint { margin: 6px 0 0; color: var(--op-purple); font-weight: 700; }
+.op-radio { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.op-radio input { accent-color: var(--op-teal); margin: 0; }
+.op-radio.is-on { background: var(--op-teal-soft); border-color: var(--op-teal); color: var(--op-teal); }
+.op-radio:focus-within { outline: 2px solid var(--op-teal); outline-offset: 2px; }
+.op-input { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--op-line); border-radius: 10px; background: #fff; color: var(--op-ink); }
+.op-date { margin-top: 8px; }
+.op-suggested { display: grid; gap: 6px; }
+.op-suggested-title { margin: 0; font-size: 13px; font-weight: 800; color: var(--op-muted); }
+.op-review-hint { margin: 0; }
+.op-review-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.op-toast { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: var(--op-ink); color: #fff; font-size: 14px; }
+.op-toast span { flex: 1; }
+.op-toast .op-link-btn { color: #99E9F2; }
+.op-toast .op-toast-close { color: #fff; font-size: 16px; line-height: 1; }
+@media (max-width: 767px) {
+  .op-review-actions { justify-content: stretch; }
+  .op-review-actions .op-btn { flex: 1; }
+}
+@media (max-width: 767px) {
+  /* Bigger tap targets, and 16px inputs so iOS Safari doesn't zoom in. */
+  .op-link-btn { min-height: 32px; min-width: 32px; padding: 6px 8px; }
+  .op-input { font-size: 16px; }
+}

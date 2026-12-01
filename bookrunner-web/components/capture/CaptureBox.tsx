@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { todayISO } from "@/lib/clock";
+import { formatDay, todayISO } from "@/lib/clock";
 import { MAX_NOTE_CHARS } from "@/lib/limits";
 import { analyzeNote, buildAnalyzeInput, MESSAGES, type ReviewResult } from "@/lib/ui/analyze-client";
-import type { Firm, ISODate, IntroLink, Person, QuickAction, QuickRating, Task } from "@/lib/ui/contract-preview";
+import type { Change, Firm, Id, ISODate, IntroLink, Person, QuickAction, QuickRating, Suggestion, Task } from "@/lib/contracts";
 import { loadDraft, saveDraft } from "@/lib/ui/draft-storage";
+import type { NewFirm, SaveReviewInput, SaveReviewResult, UndoResult } from "@/lib/ui/review";
 import { ACTIONS, RATINGS, type QuickLogInput, type QuickLogResult } from "@/lib/ui/quick-log";
 import { useHoldToTalk, type SpeechProblem } from "@/lib/ui/speech";
+import { ReviewStep } from "./ReviewStep";
 
 const PROMPTS = [
   { label: "Who did you meet?", phrase: "I met " },
@@ -30,18 +32,25 @@ export interface CaptureBoxProps {
   firms: Firm[];
   draftKey: string;
   saveQuickLog: (input: QuickLogInput) => Promise<QuickLogResult>;
-  onReview?: (result: ReviewResult, noteText: string) => void;
+  saveReview: (input: SaveReviewInput) => Promise<SaveReviewResult>;
+  undoChange: (changeId: Id) => Promise<UndoResult>;
   today?: () => ISODate;
+  // A pinned demo day from BOOKRUNNER_TODAY (development only), so fake-mode recordings line up.
+  fixedToday?: ISODate | null;
   analyzeTimeoutMs?: number;
 }
 
 type Alert = { kind: "failed" | "limit" | "signed_out" | "rejected"; text: string };
+type Review = { result: ReviewResult; noteText: string; source: "typed" | "voice"; writtenOn: ISODate };
+type Toast = { change: Change; noteText: string; source: "typed" | "voice" } | { message: string };
+
+const SAVE_FAILED = "Couldn't save that. Try again.";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 export function CaptureBox(props: CaptureBoxProps) {
-  const { people, tasks, introLinks, firms, draftKey, saveQuickLog, onReview, analyzeTimeoutMs } = props;
-  const today = props.today ?? (() => todayISO());
+  const { people, tasks, introLinks, firms, draftKey, saveQuickLog, saveReview, undoChange, analyzeTimeoutMs, fixedToday } = props;
+  const today = props.today ?? (() => fixedToday ?? todayISO());
 
   const [text, setText] = useState("");
   const [source, setSource] = useState<"typed" | "voice">("typed");
@@ -51,7 +60,10 @@ export function CaptureBox(props: CaptureBoxProps) {
   const [busy, setBusy] = useState(false);
   const [retry, setRetry] = useState(false);
   const [alert, setAlert] = useState<Alert | null>(null);
-  const [reviewNote, setReviewNote] = useState<string | null>(null);
+  const [review, setReview] = useState<Review | null>(null);
+  const [reviewSaving, setReviewSaving] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
+  const [toast, setToast] = useState<Toast | null>(null);
   const [speechHint, setSpeechHint] = useState<string | null>(null);
   // Tasks a quick log just saved. The page also re-renders with them, but this makes the very next
   // Save include them even before that refresh arrives.
@@ -86,7 +98,6 @@ export function CaptureBox(props: CaptureBoxProps) {
     setAlert(null);
     setRetry(false);
     setRestoredKept(false);
-    setReviewNote(null);
   };
 
   const append = (piece: string, how: "typed" | "voice", separator: string) => {
@@ -125,9 +136,9 @@ export function CaptureBox(props: CaptureBoxProps) {
     inFlight.current = true;
     setBusy(true);
     setAlert(null);
-    setReviewNote(null);
     const noteText = text;
-    const outcome = await analyzeNote(buildAnalyzeInput(noteText, today(), { people, tasks: allTasks, introLinks, firms }), {
+    const writtenOn = today();
+    const outcome = await analyzeNote(buildAnalyzeInput(noteText, writtenOn, { people, tasks: allTasks, introLinks, firms }), {
       timeoutMs: analyzeTimeoutMs,
     });
     inFlight.current = false;
@@ -136,12 +147,10 @@ export function CaptureBox(props: CaptureBoxProps) {
 
     switch (outcome.kind) {
       case "review":
+        // The note stays in the box (and in the saved draft) until the review is saved.
         setKept(false);
-        if (onReview) onReview(outcome.result, noteText);
-        else {
-          const n = outcome.result.suggestions.length;
-          setReviewNote(`We found ${n} ${n === 1 ? "thing" : "things"} in your note. Nothing is saved until you review it.`);
-        }
+        setReviewError(null);
+        setReview({ result: outcome.result, noteText, source, writtenOn });
         return;
       case "rejected":
         setKept(true);
@@ -164,6 +173,61 @@ export function CaptureBox(props: CaptureBoxProps) {
         return;
     }
   }
+
+  async function saveReviewed(accepted: Suggestion[], answers: Record<Id, string>, newFirms: NewFirm[]) {
+    if (!review || reviewSaving) return;
+    setReviewSaving(true);
+    setReviewError(null);
+    let outcome: SaveReviewResult;
+    try {
+      outcome = await saveReview({ noteText: review.noteText, source: review.source, writtenOn: review.writtenOn, accepted, answers, newFirms });
+    } catch {
+      outcome = { ok: false, message: SAVE_FAILED };
+    }
+    setReviewSaving(false);
+    if (!outcome.ok) {
+      setReviewError(outcome.message || SAVE_FAILED);
+      return;
+    }
+    setToast({ change: outcome.change, noteText: review.noteText, source: review.source });
+    setReview(null);
+    setText("");
+    setSource("typed");
+    setKept(false);
+    setRetry(false);
+    requestAnimationFrame(() => textarea.current?.focus());
+  }
+
+  async function undo() {
+    if (!toast || !("change" in toast)) return;
+    const saved = toast;
+    let outcome: UndoResult;
+    try {
+      outcome = await undoChange(saved.change.id);
+    } catch {
+      outcome = { ok: false, message: "Couldn't undo that. Try again." };
+    }
+    if (!outcome.ok) {
+      setToast({ message: outcome.message });
+      return;
+    }
+    // Put the note back so nothing is lost, unless a new note has been started since.
+    const current = textarea.current?.value ?? text;
+    if (!current.trim()) {
+      setText(saved.noteText);
+      setSource(saved.source);
+      setKept(true);
+      setToast({ message: "Undone. Your note is back in the box." });
+    } else {
+      setToast({ message: "Undone." });
+    }
+  }
+
+  const editNote = () => {
+    setReview(null);
+    setReviewError(null);
+    requestAnimationFrame(() => textarea.current?.focus());
+  };
 
   const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
@@ -200,6 +264,26 @@ export function CaptureBox(props: CaptureBoxProps) {
     <section className="op-card op-capture" aria-labelledby="capture-title">
       <h1 id="capture-title" className="op-capture-title">Hi there. How did your last chat go?</h1>
 
+      {fixedToday && (
+        <p className="op-small op-muted op-pinned">
+          Dates are pinned to {formatDay(fixedToday)} for fake-AI testing (BOOKRUNNER_TODAY).
+        </p>
+      )}
+
+      {review ? (
+        <ReviewStep
+          result={review.result}
+          noteText={review.noteText}
+          people={people}
+          tasks={allTasks}
+          firms={firms}
+          onSave={saveReviewed}
+          onEdit={editNote}
+          saving={reviewSaving}
+          error={reviewError}
+        />
+      ) : (
+      <>
       <div className={`op-capture-field${speech.listening ? " is-listening" : ""}`}>
         <textarea
           ref={textarea}
@@ -212,6 +296,9 @@ export function CaptureBox(props: CaptureBoxProps) {
           value={text}
           onChange={(e) => edit(e.target.value)}
           onKeyDown={onKeyDown}
+          // While the AI reads the note it can't change, so nothing typed in the meantime is lost.
+          readOnly={busy}
+          aria-busy={busy || undefined}
         />
         {speech.listening && <p className="op-interim" aria-live="polite">{speech.interim || "Listening…"}</p>}
       </div>
@@ -219,7 +306,7 @@ export function CaptureBox(props: CaptureBoxProps) {
       <div className="op-capture-bar">
         <div className="op-chips" role="group" aria-label="Need a start?">
           {PROMPTS.map((p) => (
-            <button key={p.label} type="button" className="op-chip" onClick={() => insertPrompt(p.phrase)}>
+            <button key={p.label} type="button" className="op-chip" onClick={() => insertPrompt(p.phrase)} disabled={busy}>
               {p.label}
             </button>
           ))}
@@ -235,6 +322,7 @@ export function CaptureBox(props: CaptureBoxProps) {
               className={`op-mic${speech.listening ? " is-on" : ""}`}
               aria-label={speech.listening ? "Listening… release to stop" : "Hold to talk"}
               aria-pressed={speech.listening}
+              disabled={busy}
               title="Hold to talk"
               onPointerDown={micDown}
               onPointerUp={speech.stop}
@@ -251,6 +339,8 @@ export function CaptureBox(props: CaptureBoxProps) {
           </button>
         </div>
       </div>
+      </>
+      )}
 
       {over && (
         <p id="capture-over" className="op-note op-note-warn" role="alert">
@@ -270,10 +360,29 @@ export function CaptureBox(props: CaptureBoxProps) {
           )}
         </p>
       )}
-      {restoredKept && !alert && <p className="op-note op-muted">This note hasn&apos;t been saved yet.</p>}
-      {reviewNote && <p className="op-note" role="status">{reviewNote}</p>}
+      {restoredKept && !alert && !review && <p className="op-note op-muted">This note hasn&apos;t been saved yet.</p>}
+      {/* Always in the page, so screen readers announce the toast when it appears. */}
+      <div aria-live="polite" aria-atomic="true">
+      {toast && (
+        <div className="op-toast" role="status">
+          <span>{"change" in toast ? toast.change.summary : toast.message}</span>
+          {"change" in toast && toast.change.undoable && (
+            <button type="button" className="op-link-btn" onClick={() => void undo()}>
+              Undo
+            </button>
+          )}
+          <button type="button" className="op-link-btn op-toast-close" aria-label="Dismiss" onClick={() => setToast(null)}>
+            ×
+          </button>
+        </div>
+      )}
+      </div>
 
-      <QuickLog people={people} today={today} saveQuickLog={saveQuickLog} onLogged={(added) => setLoggedTasks((cur) => [...cur, ...added])} />
+      <QuickLog people={people} today={today} saveQuickLog={saveQuickLog} onLogged={(added) => {
+          setLoggedTasks((cur) => [...cur, ...added]);
+          // A newer change exists now, so the old Undo would undo the wrong thing.
+          setToast(null);
+        }} />
     </section>
   );
 }

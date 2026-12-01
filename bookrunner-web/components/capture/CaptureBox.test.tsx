@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { createStandInDb } from "@/lib/demo/standin-db";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { createMemoryDb } from "@/lib/fakes/memory-db";
+import { fakeAnalyze } from "@/lib/fakes/fake-analyze";
+import { buildAnalyzeInput } from "@/lib/ui/analyze-client";
 import { saveQuickLog } from "@/lib/ui/quick-log";
-import type { DbPreview } from "@/lib/ui/contract-preview";
+import type { Db } from "@/lib/contracts";
 import { CaptureBox } from "./CaptureBox";
 
 const TODAY = "2026-11-29";
@@ -30,7 +32,10 @@ class FakeRecognition {
   }
 }
 
-let db: DbPreview;
+let db: Db;
+let saveReview: ReturnType<typeof vi.fn>;
+let undoChange: ReturnType<typeof vi.fn>;
+const benId = async () => (await db.listPeople()).find((p) => p.name === "Ben Kim")!.id;
 
 async function renderBox(overrides: Partial<Parameters<typeof CaptureBox>[0]> = {}) {
   const props = {
@@ -41,6 +46,8 @@ async function renderBox(overrides: Partial<Parameters<typeof CaptureBox>[0]> = 
     draftKey: DRAFT_KEY,
     today: () => TODAY,
     saveQuickLog: (input: Parameters<typeof saveQuickLog>[1]) => saveQuickLog(db, input),
+    saveReview,
+    undoChange,
     ...overrides,
   };
   const utils = render(<CaptureBox {...props} />);
@@ -61,7 +68,9 @@ function stubFetch(impl: (...args: unknown[]) => Promise<Response>) {
 const json = (status: number, body: unknown) => () => Promise.resolve(new Response(JSON.stringify(body), { status }));
 
 beforeEach(() => {
-  db = createStandInDb("u1", TODAY);
+  db = createMemoryDb({ userId: "u1" });
+  saveReview = vi.fn(async () => ({ ok: true, change: { id: "change-1", summary: "Saved note: 3 changes", undoable: true } }));
+  undoChange = vi.fn(async () => ({ ok: true }));
   window.localStorage.clear();
   FakeRecognition.last = null;
 });
@@ -182,7 +191,8 @@ describe("capture", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
 
     const tasks = await db.listTasks({ status: "open" });
-    const thankYou = tasks.find((t) => t.personId === "seed-ben-kim" && t.kind === "thank_you");
+    const ben = await benId();
+    const thankYou = tasks.find((t) => t.personId === ben && t.kind === "thank_you");
     expect(thankYou).toMatchObject({ due: "2026-11-30", status: "open" });
     expect(thankYou!.sourceNoteId).toBeTruthy();
   });
@@ -200,7 +210,8 @@ describe("capture", () => {
     fireEvent.click(saveButton());
     await waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
     const body = JSON.parse((fetchSpy.mock.calls[0] as [string, RequestInit])[1].body as string);
-    const bens = body.openTasks.filter((t: { personId: string; kind: string }) => t.personId === "seed-ben-kim" && t.kind === "thank_you");
+    const ben = await benId();
+    const bens = body.openTasks.filter((t: { personId: string; kind: string }) => t.personId === ben && t.kind === "thank_you");
     expect(bens).toHaveLength(1);
   });
 
@@ -266,16 +277,17 @@ describe("capture", () => {
     await act(async () => finish(new Response(JSON.stringify({ kind: "failed", message: "x" }), { status: 200 })));
   });
 
-  it("[ai] a review result is handed on and the note is kept until it's saved", async () => {
+  it("[ai] Save opens the review step, and the note is kept until the review is saved", async () => {
     const review = { kind: "review", suggestions: [], questions: [], secondOpinion: "unavailable" };
     stubFetch(json(200, review));
-    const onReview = vi.fn();
-    await renderBox({ onReview });
+    await renderBox();
     type("coffee w/ Ben Kim");
     fireEvent.click(saveButton());
 
-    await waitFor(() => expect(onReview).toHaveBeenCalledWith(review, "coffee w/ Ben Kim"));
-    expect(box().value).toBe("coffee w/ Ben Kim");
+    expect(await screen.findByRole("region", { name: "Check before saving" })).toBeTruthy();
+    expect(screen.queryByLabelText("Your note")).toBeNull();
+    expect(JSON.parse(window.localStorage.getItem(DRAFT_KEY)!).text).toBe("coffee w/ Ben Kim");
+    expect(saveReview).not.toHaveBeenCalled();
   });
 
   it("[ai] when analyze fails the note stays in the box as a draft with a friendly message", async () => {
@@ -388,5 +400,123 @@ describe("capture", () => {
     type("coffee w/ Ben Kim");
     fireEvent.keyDown(box(), { key: "Enter", metaKey: true });
     await waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+  });
+
+  describe("review step", () => {
+    const DEMO = "coffee w/ Sam Park, Evercore TMT, via Jordan. follow up in 2 wks";
+
+    async function reviewDemo() {
+      const data = { people: await db.listPeople(), tasks: await db.listTasks(), introLinks: await db.listIntroLinks(), firms: await db.listFirms() };
+      const result = await fakeAnalyze(buildAnalyzeInput(DEMO, "2026-10-21", data));
+      stubFetch(json(200, result));
+      await renderBox({ today: () => "2026-10-21" });
+      type(DEMO);
+      fireEvent.click(saveButton());
+      await screen.findByRole("region", { name: "Check before saving" });
+      return result;
+    }
+    it("[manual] Undo keeps a new note you've started typing", async () => {
+      await reviewDemo();
+
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+      const undo = await screen.findByRole("button", { name: "Undo" });
+      expect(box().value).toBe("");
+
+      type("coffee w/ Dana Ortiz");
+      fireEvent.click(undo);
+
+      await waitFor(() => expect(undoChange).toHaveBeenCalledWith("change-1"));
+      await screen.findByText("Undone.");
+
+      expect(box().value).toBe("coffee w/ Dana Ortiz");
+    });
+    it("[manual] Save can't be pressed twice while saving", async () => {
+      saveReview = vi.fn(() => new Promise(() => {}));
+
+      await reviewDemo();
+
+      const save = screen.getByRole("button", { name: "Save" }) as HTMLButtonElement;
+
+      fireEvent.click(save);
+      fireEvent.click(save);
+
+      expect(saveReview).toHaveBeenCalledOnce();
+      expect(save.textContent).toBe("Saving…");
+      expect(save.disabled).toBe(true);
+    });
+    it("[ai] shows the note with its source words highlighted", async () => {
+      const { container } = { container: document.body };
+      await reviewDemo();
+      const highlighted = [...container.querySelectorAll("mark[data-suggestions]")].map((m) => m.textContent);
+      expect(highlighted).toEqual(["Sam Park", "Evercore", "TMT", "via Jordan", "in 2 wks"]);
+    });
+
+    it("[ai] saving sends the accepted items with the note, then shows Undo and clears the box", async () => {
+      await reviewDemo();
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+      await waitFor(() => expect(saveReview).toHaveBeenCalledOnce());
+      expect(saveReview.mock.calls[0][0]).toMatchObject({ noteText: DEMO, source: "typed", writtenOn: "2026-10-21", answers: {}, newFirms: [] });
+      expect(saveReview.mock.calls[0][0].accepted.map((s: { kind: string }) => s.kind)).toEqual(["new_person", "new_intro", "new_task"]);
+
+      const toast = await screen.findByRole("status");
+      expect(toast.textContent).toMatch(/Saved note: 3 changes/);
+      expect(box().value).toBe("");
+      expect(window.localStorage.getItem(DRAFT_KEY) === null || JSON.parse(window.localStorage.getItem(DRAFT_KEY)!).text === "").toBe(true);
+
+      fireEvent.click(within(toast).getByRole("button", { name: "Undo" }));
+      await waitFor(() => expect(undoChange).toHaveBeenCalledWith("change-1"));
+      await waitFor(() => expect(document.activeElement).toBe(box()));
+      // Undo puts the note back in the box so nothing is lost.
+      await waitFor(() => expect(box().value).toBe(DEMO));
+      expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+    });
+
+    it("[ai] a failed save keeps the review open and says so", async () => {
+      saveReview.mockResolvedValue({ ok: false, message: "Couldn't save that. Try again." });
+      await reviewDemo();
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+      expect((await screen.findByRole("alert")).textContent).toBe("Couldn't save that. Try again.");
+      expect(screen.getByRole("region", { name: "Check before saving" })).toBeTruthy();
+    });
+
+    it("[ai] Edit note goes back to the box with the text kept", async () => {
+      await reviewDemo();
+      fireEvent.click(screen.getByRole("button", { name: "Edit note" }));
+      expect(box().value).toBe(DEMO);
+      expect(screen.queryByRole("region", { name: "Check before saving" })).toBeNull();
+    });
+
+    it("[ai] a pinned demo day is used as the note's date and shown", async () => {
+      const fetchSpy = stubFetch(json(200, { kind: "failed", message: "x" }));
+      await renderBox({ today: undefined, fixedToday: "2026-11-23" });
+      expect(screen.getByText(/Dates are pinned to Mon, Nov 23/)).toBeTruthy();
+      type("ping Ben Kim after Thanksgiving");
+      fireEvent.click(saveButton());
+      await waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+      expect(JSON.parse((fetchSpy.mock.calls[0] as [string, RequestInit])[1].body as string).writtenOn).toBe("2026-11-23");
+    });
+
+    it("[ai] the note can't change while the AI is reading it, so nothing typed then is lost", async () => {
+      stubFetch(() => new Promise<Response>(() => {}));
+      await renderBox();
+      type("coffee w/ Ben Kim");
+      fireEvent.click(saveButton());
+      await waitFor(() => expect(box().readOnly).toBe(true));
+      expect((screen.getByRole("button", { name: "What did you promise?" }) as HTMLButtonElement).disabled).toBe(true);
+    });
+
+    it("[ai] a quick log after a save takes away the old Undo, so it can't undo the wrong thing", async () => {
+      await reviewDemo();
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+      await screen.findByRole("button", { name: "Undo" });
+
+      fireEvent.click(screen.getByRole("button", { name: "Great chat" }));
+      fireEvent.click(screen.getByRole("button", { name: "Ben Kim" }));
+      fireEvent.click(screen.getByRole("button", { name: "Log it" }));
+      await screen.findByText(/Logged a great chat with Ben Kim/);
+      expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+    });
   });
 });

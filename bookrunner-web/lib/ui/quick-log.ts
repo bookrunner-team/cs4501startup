@@ -1,5 +1,5 @@
 import { addDaysISO, formatDay, isISODate } from "@/lib/clock";
-import type { DbPreview, ISODate, Id, Note, Person, QuickAction, QuickRating, Task } from "./contract-preview";
+import type { Change, Db, ISODate, Id, Note, Person, QuickAction, QuickRating, Suggestion, Task } from "@/lib/contracts";
 
 export const RATINGS: { value: QuickRating; label: string }[] = [
   { value: "great", label: "Great chat" },
@@ -45,7 +45,7 @@ export interface QuickLogInput {
 }
 
 export type QuickLogResult =
-  | { ok: true; note: Note; tasks: Task[]; message: string }
+  | { ok: true; note: Note; tasks: Task[]; message: string; change?: Change }
   | { ok: false; message: string };
 
 const isRating = (v: unknown): v is QuickRating => RATINGS.some((r) => r.value === v);
@@ -57,8 +57,34 @@ function summary(person: Pick<Person, "name">, rating: QuickRating, tasks: Task[
   return `Logged ${how} with ${person.name}.` + (added.length ? ` Added: ${added.join(", ")}.` : "");
 }
 
+// The shared Db has no "add task" call, and saveDraftNote only stores the note. So the taps go
+// in as already-accepted suggestions through saveReviewedNote: a timeline entry for the chat
+// (which moves the person's last touch) plus one new_task per tap. That also makes the whole
+// log one undoable change. Dates come from quickLogTasks, never from a model.
+function quickLogSuggestions(person: Pick<Person, "id" | "name">, text: string, implied: ImpliedTask[]): Suggestion[] {
+  const checked = (id: string) => ({
+    id,
+    confidence: 1,
+    check: { quotes: {}, dateFromCode: true, secondOpinion: "not_needed" as const },
+    state: "ready" as const,
+  });
+  const ref = { existingId: person.id, quote: person.name };
+  return [
+    { ...checked("quick-log-chat"), kind: "timeline", person: ref, text: { value: text, quote: text } },
+    ...implied.map((t, i): Suggestion => ({
+      ...checked(`quick-log-task-${i + 1}`),
+      kind: "new_task",
+      person: ref,
+      taskKind: t.kind,
+      label: t.label,
+      duePhrase: t.duePhrase ? { value: t.duePhrase, quote: null } : null,
+      due: t.due,
+    })),
+  ];
+}
+
 // The one-tap log: no AI call. Input comes from a server action, so every field is checked here.
-export async function saveQuickLog(db: DbPreview, input: QuickLogInput): Promise<QuickLogResult> {
+export async function saveQuickLog(db: Db, input: QuickLogInput): Promise<QuickLogResult> {
   const actions: unknown = input?.actions;
   if (
     !isRating(input?.rating) ||
@@ -74,15 +100,17 @@ export async function saveQuickLog(db: DbPreview, input: QuickLogInput): Promise
     const person = (await db.listPeople()).find((p) => p.id === input.personId && p.removedAt === null);
     if (!person) return { ok: false, message: "Pick who the chat was with." };
 
+    const text = quickLogText(input.rating, actions);
     const note = await db.saveDraftNote({
-      text: quickLogText(input.rating, actions),
+      text,
       source: "quick_log",
       quickLog: { rating: input.rating, actions },
       writtenOn: input.writtenOn,
       personId: person.id,
     });
+    const change = await db.saveReviewedNote(note.id, quickLogSuggestions(person, text, quickLogTasks(actions, person, input.writtenOn)), {});
     const tasks = (await db.listTasks()).filter((t) => t.sourceNoteId === note.id);
-    return { ok: true, note, tasks, message: summary(person, input.rating, tasks) };
+    return { ok: true, note: { ...note, status: "saved" }, tasks, message: summary(person, input.rating, tasks), change };
   } catch {
     return { ok: false, message: "Couldn't log that. Try again." };
   }
