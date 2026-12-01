@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { AnalyzeInput, AnalyzeNote, AnalyzeResult, IntroLink, Person, Suggestion, Task } from "../../lib/contracts";
@@ -24,13 +24,24 @@ const emptyInput = (noteText: string, people: AnalyzeInput["people"] = [], openT
 describe("eval", () => {
   it("eval › every case has a note, a reference date and an expected result", () => {
     const date = /^\d{4}-\d\d-\d\d$/;
-    const cases = [...loadCases(join(EVAL, "benchmark", "cases")), ...readdirSync(join(EVAL, "hard")).filter((f) => /^N\d+\.json$/.test(f)).map((f) => readJson<Parameters<typeof expand>[0]>("hard", f))].flatMap(expand);
-    expect(cases.length).toBeGreaterThanOrEqual(36);
-    for (const c of cases) {
+    const benchmark = loadCases(join(EVAL, "benchmark", "cases"));
+    const hard = readdirSync(join(EVAL, "hard"))
+      .filter((file) => /^N\d+\.json$/.test(file))
+      .sort()
+      .map((file) => readJson<Parameters<typeof expand>[0]>("hard", file));
+    const ids = (prefix: string, count: number) =>
+      Array.from({ length: count }, (_, index) => prefix + String(index + 1).padStart(2, "0"));
+    expect(benchmark.map(({ id }) => id)).toEqual(ids("B", 24));
+    expect(hard.map(({ id }) => id)).toEqual(ids("N", 12));
+    expect(expand(benchmark[15]).map(({ id }) => id)).toEqual(["B16a", "B16b", "B16c"]);
+
+    // B25 supplies its note and assertions in the Capture integration test.
+    expect(existsSync(join(EVAL, "benchmark", "B25.capture.tsx"))).toBe(true);
+    for (const c of [...benchmark, ...hard].flatMap(expand)) {
       expect(typeof c.note, c.id).toBe("string");
+      expect(c.expected, c.id).toEqual(expect.any(Object));
       if (!(c.expected as { rejected?: { code: string } }).rejected) expect(c.note.trim().length, c.id).toBeGreaterThan(0);
       expect(c.refDate, c.id).toMatch(date);
-      expect(typeof c.expected, c.id).toBe("object");
     }
     for (const set of ["stress", "scale"]) {
       const { notes } = readJson<{ notes: { id: string; note: string; writtenOn: string }[] }>(set, "notes.json");
