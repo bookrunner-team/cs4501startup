@@ -1,5 +1,8 @@
-// npm run record: run every note in FAKE_CASES through the real model and save each
-// answer to lib/ai/recorded/, so fake mode (LLM_FAKE=1) can replay them with no key.
+// npm run record: run every note in FAKE_CASES, and every note in the accuracy eval
+// (eval/benchmark, eval/hard, eval/stress, eval/scale; D1-D5), through the real model and
+// save each answer to lib/ai/recorded/, so fake mode (LLM_FAKE=1) and
+// `npm run eval:accuracy` can replay them with no key. The eval notes are recorded by
+// running the eval itself, so replay sees exactly the inputs the eval builds.
 //
 //   npm run record                  uses ANTHROPIC_API_KEY (Ausdin only; never commit the key)
 //   npm run record -- --from-fakes  writes starter answers from lib/fakes/fake-analyze
@@ -11,7 +14,7 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
-import type { AnalyzeInput, DraftKind, LlmClient, Suggestion } from "../contracts";
+import type { AnalyzeInput, AnalyzeNote, DraftKind, LlmClient, Suggestion } from "../contracts";
 import { createMemoryDb, createMemoryStore } from "../fakes/memory-db";
 import { createFakeDrafts, FAKE_CASES, fakeAnalyze, type FakeCase } from "../fakes/fake-analyze";
 import { ClaudeClient } from "../llm/client";
@@ -21,6 +24,7 @@ import { makeDraftMessage, makePrepBriefFor } from "./drafts";
 import { PROMPT_KEY_DATE, promptKey, recordingKey } from "./recorded-client";
 import type { Recording } from "./recorded/types";
 import { inputFrom } from "./testing";
+import { runAll } from "../../eval/accuracy/suite";
 
 const DIR = join(__dirname, "recorded");
 const fromFakes = process.argv.includes("--from-fakes");
@@ -95,6 +99,51 @@ async function main() {
     results.push({ file, recording });
     console.log(`got   ${c.edgeCase} → ${file}`);
   }
+
+  // The accuracy eval's notes, recorded by running the eval with a recording model.
+  // A note seen twice (same text and day) keeps its first answer.
+  const evalFailures: string[] = [];
+  const recordingAnalyze: AnalyzeNote = async (input) => {
+    let raw: unknown = undefined;
+    const result = await makeAnalyzeNote({
+      llm: {
+        async completeJson(system, user, schema) {
+          try {
+            raw = live ? await live.completeJson(system, user, schema) : await answerFromFakes(input);
+            return raw;
+          } catch (error) {
+            if (raw === undefined) evalFailures.push(`${input.noteText.slice(0, 40)}: ${error instanceof Error ? error.message : String(error)}`);
+            throw error;
+          }
+        },
+      },
+    })(input);
+    const key = recordingKey(input.noteText, input.writtenOn);
+    if (raw !== undefined && raw !== null && !results.some((r) => r.recording.key === key)) {
+      results.push({
+        file: `eval-${slug(input.noteText)}-${key}.json`,
+        recording: {
+          key,
+          kind: "analyze",
+          note: input.noteText,
+          writtenOn: input.writtenOn,
+          source: fromFakes ? "hand-written" : "recorded",
+          model: fromFakes ? null : CLAUDE_MODEL,
+          recordedAt: new Date().toISOString(),
+          people: Object.fromEntries(input.people.map((p) => [p.id, p.name])),
+          openTasks: Object.fromEntries(input.openTasks.map((t) => [t.id, t.label])),
+          response: raw,
+        },
+      });
+    }
+    return result;
+  };
+  const before = results.length;
+  await runAll(recordingAnalyze, "record", 1);
+  if (evalFailures.length > 0) {
+    throw new Error(`${evalFailures.length} eval note(s) failed:\n  ${evalFailures.join("\n  ")}\nNothing was changed in lib/ai/recorded/.`);
+  }
+  console.log(`got   ${results.length - before} accuracy-eval notes (D1-D5)`);
 
   // Drafts and briefs for every sample person, keyed by the prompt.
   const db = createMemoryDb({ store: createMemoryStore(), userId: "recorder-drafts" });
