@@ -79,8 +79,10 @@ jobs:
 
   mutation:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    # About 20 minutes, so on pull requests only when code Stryker mutates (or its config) changes.
+    # A full run mutates ~4,200 places and takes ~1.5 h on GitHub's 2-core runners. It must be the
+    # full run: mutating only changed files stops Stryker from skipping static mutants (fixed
+    # tables like the nickname list), which then count as survivors and fail good PRs.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
