@@ -5,43 +5,30 @@
   "writtenOn": "2026-11-20",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:42:44.491Z",
+  "recordedAt": "2026-12-01T08:23:14.218Z",
   "people": {
-    "070f3365-90ff-4f55-9d24-a941197fe5d7": "Sarah Chen",
-    "3bca311d-f291-497e-b631-e04d5532c066": "Jordan Lee",
-    "77a97b1c-ce62-421d-91b8-34539201ad4d": "Priya Shah",
-    "e35c601e-dd45-4b14-b44d-3fb3ae8b858f": "Ben Kim",
-    "46a63fb3-65b7-4665-a971-838d55664958": "Marcus Webb",
-    "bab44f84-9ee3-46e3-a1d7-6a005130a1d4": "Alex Rivera",
-    "1a9e5322-3135-424a-89c2-48afd720952d": "Dana Ortiz"
+    "c15a2668-5edf-47e0-b040-bcf306d6ee4b": "Sarah Chen",
+    "8cdd10c6-1409-4f5a-a841-10c34b09cfb4": "Jordan Lee",
+    "b0981002-96e7-4d8e-93c3-1e0a7d7867a0": "Priya Shah",
+    "399ab9c8-69c9-4fa1-bc54-c7ce4137405c": "Ben Kim",
+    "2482d60c-9c4e-47a4-8482-a2f3709c18ce": "Marcus Webb",
+    "fc22c161-57cf-4ba1-bad8-96c0c3baab28": "Alex Rivera",
+    "2c9bfa25-d049-4f22-aa5f-c1fc0e2ac36f": "Dana Ortiz"
   },
   "openTasks": {
-    "807803c6-9711-4efd-b01e-cbace1f1cbe8": "Reach out to Jordan",
-    "d6fb36cc-3b9d-40b6-bbd8-e64cb680d522": "Follow up with Ben Kim"
+    "d39e5c1c-a08a-4cdd-b037-16bc5fe86d07": "Reach out to Jordan",
+    "f37329e0-7cdf-46d9-aedf-655d38db605c": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "close_task",
-        "taskId": "d6fb36cc-3b9d-40b6-bbd8-e64cb680d522",
+        "kind": "update_task",
+        "taskId": "f37329e0-7cdf-46d9-aedf-655d38db605c",
         "person": {
-          "existingId": "e35c601e-dd45-4b14-b44d-3fb3ae8b858f",
+          "existingId": "399ab9c8-69c9-4fa1-bc54-c7ce4137405c",
           "quote": "Ben Kim"
         },
-        "evidence": {
-          "value": "superseded by new task",
-          "quote": "reach out to Ben Kim in jan"
-        }
-      },
-      {
-        "kind": "new_task",
-        "person": {
-          "existingId": "e35c601e-dd45-4b14-b44d-3fb3ae8b858f",
-          "quote": "Ben Kim"
-        },
-        "taskKind": "reach_out",
-        "label": "Reach out to Ben Kim in January",
         "duePhrase": {
           "value": "in jan",
           "quote": "in jan"

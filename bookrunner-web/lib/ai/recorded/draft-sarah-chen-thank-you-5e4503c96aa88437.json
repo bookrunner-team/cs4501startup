@@ -5,7 +5,7 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:49:20.537Z",
+  "recordedAt": "2026-12-01T08:30:08.954Z",
   "people": {},
   "openTasks": {},
   "response": {
@@ -13,18 +13,18 @@
     "greetingName": "Sarah",
     "paragraphs": [
       "Thank you so much for taking the time to speak with me — I really appreciated your insights into the M&A group at Evercore.",
-      "I'll make sure to have my resume over to you by Friday. And thank you as well for introducing me to Alex Rivera at PJT — that was incredibly kind of you.",
-      "I hope to stay in touch, and please don't hesitate to reach out if there's anything I can do in the meantime."
+      "I'll make sure to send over my resume by Friday, as you suggested. I'm genuinely excited about the opportunity, especially given that the group is looking to bring on two analysts.",
+      "I also wanted to say thank you for introducing me to Alex Rivera at PJT — that was incredibly kind of you and I'll be sure to follow up with him."
     ],
-    "signoff": "Best,",
+    "signoff": "Thanks again, and I hope to stay in touch!",
     "claims": [
       {
-        "text": "the M&A group at Evercore",
-        "evidence": "call w/ Sarah Chen at Evercore M&A via Jordan"
+        "text": "send over my resume by Friday",
+        "evidence": "she said the group is hiring two analysts and to send my resume by Friday"
       },
       {
-        "text": "have my resume over to you by Friday",
-        "evidence": "to send my resume by Friday"
+        "text": "the group is looking to bring on two analysts",
+        "evidence": "she said the group is hiring two analysts and to send my resume by Friday"
       },
       {
         "text": "introducing me to Alex Rivera at PJT",

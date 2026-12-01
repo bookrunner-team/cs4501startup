@@ -5,19 +5,19 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:42:55.656Z",
+  "recordedAt": "2026-12-01T08:23:24.558Z",
   "people": {
-    "1bf4b639-29f1-4984-867b-4ba41d17f0f9": "Sarah Chen",
-    "d26e2412-e324-4a55-a3fd-de2c53737f99": "Jordan Lee",
-    "5eb52406-fd35-48ff-a8ba-74fdbaba511f": "Priya Shah",
-    "903b7a9e-637a-47eb-aa45-a5f37efa52fc": "Ben Kim",
-    "a90759f9-971e-430b-96a8-88d037133f2b": "Marcus Webb",
-    "e943d008-d11c-4931-99d9-e71e17a7f614": "Alex Rivera",
-    "7af4e64a-3150-4679-8db7-e306f2a6842b": "Dana Ortiz"
+    "5d081ba2-fb2e-43e5-84b7-2b7d03d37945": "Sarah Chen",
+    "529c465f-ebd5-4e7e-8ad1-a04fd9d7c052": "Jordan Lee",
+    "bb6793a1-bc00-43e3-992a-68328b8a1436": "Priya Shah",
+    "96c32015-e436-4951-9238-e258db767403": "Ben Kim",
+    "45b9e363-feaa-4e0a-8cd7-b0da7e5479fb": "Marcus Webb",
+    "4edc3f33-2c32-4022-8e91-c83217349ee4": "Alex Rivera",
+    "a37a943c-3b9d-4d6a-972c-87f5b84b39b7": "Dana Ortiz"
   },
   "openTasks": {
-    "1893c44c-f026-46c6-8976-341e5a74694b": "Reach out to Jordan",
-    "7b34f391-ed65-4779-bf62-461355572a2e": "Follow up with Ben Kim"
+    "4dbdbdd1-06eb-47a9-8aa6-d8cbd0e9361d": "Reach out to Jordan",
+    "972226fd-a0d3-4606-9911-9c780f4d05f2": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -25,7 +25,7 @@
       {
         "kind": "update_person",
         "person": {
-          "existingId": "a90759f9-971e-430b-96a8-88d037133f2b",
+          "existingId": "45b9e363-feaa-4e0a-8cd7-b0da7e5479fb",
           "quote": "Marcus Webb"
         },
         "set": {
@@ -36,15 +36,14 @@
         }
       },
       {
-        "kind": "timeline",
+        "kind": "new_task",
         "person": {
-          "existingId": "a90759f9-971e-430b-96a8-88d037133f2b",
+          "existingId": "45b9e363-feaa-4e0a-8cd7-b0da7e5479fb",
           "quote": "Marcus Webb"
         },
-        "text": {
-          "value": "Had a chat",
-          "quote": "great chat with Marcus Webb"
-        }
+        "taskKind": "thank_you",
+        "label": "Send thank-you to Marcus Webb",
+        "duePhrase": null
       }
     ]
   }

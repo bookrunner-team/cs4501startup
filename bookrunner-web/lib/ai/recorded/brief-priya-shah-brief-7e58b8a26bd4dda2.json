@@ -5,7 +5,7 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:50:04.920Z",
+  "recordedAt": "2026-12-01T08:30:53.514Z",
   "people": {},
   "openTasks": {},
   "response": {
@@ -16,21 +16,21 @@
         "note": "N1"
       },
       {
-        "text": "She likes semis (semiconductors) coverage.",
+        "text": "She likes semis coverage.",
         "evidence": "\"she likes semis coverage\"",
         "note": "N1"
       },
       {
-        "text": "The student was introduced to Priya via a mutual contact named Jordan.",
+        "text": "The student was introduced to Priya via Jordan.",
         "evidence": "\"emailed Priya Shah, GS TMT, via Jordan\"",
         "note": "N1"
       }
     ],
     "askAbout": [
-      "How did you get into covering semiconductors within the TMT group at Goldman Sachs?",
-      "What trends in the semis space are you most focused on heading into the next cycle?",
-      "What does the day-to-day look like for an Analyst on the TMT desk at Goldman Sachs?",
-      "What advice would you give someone looking to break into TMT investment banking or equity research?"
+      "How did you develop your focus on semiconductors within the TMT coverage universe?",
+      "What does a typical deal process look like from an analyst's perspective in the GS TMT group?",
+      "What trends in the semis space are you and your team most focused on heading into the next year?",
+      "What advice would you give someone looking to break into TMT investment banking at a firm like Goldman?"
     ]
   }
 }

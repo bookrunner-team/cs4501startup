@@ -5,7 +5,7 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:50:00.612Z",
+  "recordedAt": "2026-12-01T08:30:49.138Z",
   "people": {},
   "openTasks": {},
   "response": {
@@ -13,8 +13,8 @@
     "greetingName": "Priya",
     "paragraphs": [
       "I hope this message finds you well! Jordan Lee suggested I reach out to you, and I wanted to introduce myself — I'm a student with a strong interest in investment banking, particularly in the technology space.",
-      "I'd love to hear about your experience covering semiconductors on the TMT desk at Goldman Sachs. Even 20 minutes of your time would mean a great deal to me as I explore opportunities in the industry.",
-      "Thank you so much for considering this — I truly appreciate it!"
+      "I'd love to hear about your experience on the TMT desk at Goldman Sachs, especially your work in semiconductors coverage. Even 20–30 minutes of your time would mean a great deal to me.",
+      "Thank you so much for considering this — I really appreciate it!"
     ],
     "signoff": "Best regards",
     "claims": [
@@ -23,8 +23,12 @@
         "evidence": "emailed Priya Shah, GS TMT, via Jordan"
       },
       {
-        "text": "your experience covering semiconductors on the TMT desk at Goldman Sachs",
-        "evidence": "she likes semis coverage / GS TMT"
+        "text": "your experience on the TMT desk at Goldman Sachs",
+        "evidence": "Analyst, TMT, Goldman Sachs"
+      },
+      {
+        "text": "your work in semiconductors coverage",
+        "evidence": "she likes semis coverage"
       }
     ]
   }

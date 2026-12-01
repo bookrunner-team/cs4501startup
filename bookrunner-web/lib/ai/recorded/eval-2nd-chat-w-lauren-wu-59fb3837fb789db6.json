@@ -5,36 +5,48 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:44:12.042Z",
+  "recordedAt": "2026-12-01T08:24:42.144Z",
   "people": {
-    "8844e8d6-4d05-49d9-bbfa-3ff813749418": "Chris Park",
-    "2ec2d014-d1c2-4f04-8808-09470662e3d0": "Dana",
-    "abe74db2-d3c3-4f41-875c-8b339d29b1fd": "Priya Shah",
-    "de387b4b-2723-486a-adba-b81da3dc4cc0": "Jordan",
-    "8331b181-2974-4486-8727-44e6f889a3c8": "Marcus Lee",
-    "6a2f5baa-bb20-4fd5-94cd-14cf8c0cf523": "Lauren Wu",
-    "41a53d08-d6c1-41f5-97a3-ccc500b39742": "Ben Adler",
-    "a3db82f6-20b3-477e-b8d8-a280a67b781f": "Kathryn Velloran",
-    "ba369a58-b5a6-4100-824e-b2517346bdfc": "Sam Torres"
+    "0205e3f3-3d92-41a2-a79e-3766d0ecc69b": "Chris Park",
+    "d7964196-b6b0-4566-9e75-c4abbd75cc00": "Dana",
+    "6e692561-d28b-43d2-991c-0d7dacf72da3": "Priya Shah",
+    "9196684e-20ca-4e02-8af0-ade65fcd4d33": "Jordan",
+    "fb98fb53-586b-4b3e-bd9c-213fe6016025": "Marcus Lee",
+    "61d23341-a168-4b93-bee5-c595a6f119a4": "Lauren Wu",
+    "8a71db53-3507-4d91-b641-e702eac7383b": "Ben Adler",
+    "cf033416-5a19-48e9-b4ae-d4fd209cdb15": "Kathryn Velloran",
+    "31af7811-21f3-4c84-8f9a-fa54e5d40608": "Sam Torres"
   },
   "openTasks": {
-    "c5788766-69df-4a32-99a8-589e25beac59": "Check in with Lauren",
-    "66804e89-4dc2-4435-908a-8d152e98d5c6": "Reach out to Jordan (from Priya)",
-    "fecec1eb-dd6d-428e-8174-81d0abad6358": "Email Dana (from Chris)"
+    "d6103126-fac0-44bc-9506-6223aa2e0521": "Check in with Lauren",
+    "bc6c0518-913a-4d1b-a479-97931c53e437": "Reach out to Jordan (from Priya)",
+    "b105c7ce-e5d4-495b-899f-5b62b1dba19a": "Email Dana (from Chris)"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
+        "kind": "close_task",
+        "taskId": "d6103126-fac0-44bc-9506-6223aa2e0521",
+        "person": {
+          "existingId": "61d23341-a168-4b93-bee5-c595a6f119a4",
+          "quote": "Lauren Wu"
+        },
+        "evidence": {
+          "value": "had second chat",
+          "quote": "2nd chat w/ Lauren Wu"
+        }
+      },
+      {
         "kind": "update_person",
         "person": {
-          "existingId": "6a2f5baa-bb20-4fd5-94cd-14cf8c0cf523",
-          "quote": "Lauren Wu from JPM TMT"
+          "existingId": "61d23341-a168-4b93-bee5-c595a6f119a4",
+          "quote": "Lauren Wu"
         },
         "set": {
           "title": {
             "value": "ED",
-            "quote": "she's an ED now"
+            "quote": "ED"
           },
           "stage": {
             "value": "chatted",
@@ -45,37 +57,25 @@
       {
         "kind": "timeline",
         "person": {
-          "existingId": "6a2f5baa-bb20-4fd5-94cd-14cf8c0cf523",
-          "quote": "Lauren Wu from JPM TMT"
+          "existingId": "61d23341-a168-4b93-bee5-c595a6f119a4",
+          "quote": "Lauren Wu"
         },
         "text": {
-          "value": "2nd chat; talked about the group's AI deals",
-          "quote": "2nd chat w/ Lauren Wu from JPM TMT. talked about the group's AI deals"
-        }
-      },
-      {
-        "kind": "close_task",
-        "taskId": "c5788766-69df-4a32-99a8-589e25beac59",
-        "person": {
-          "existingId": "6a2f5baa-bb20-4fd5-94cd-14cf8c0cf523",
-          "quote": "Lauren Wu from JPM TMT"
-        },
-        "evidence": {
-          "value": "Had 2nd chat",
-          "quote": "2nd chat w/ Lauren Wu from JPM TMT"
+          "value": "Talked about the group's AI deals",
+          "quote": "talked about the group's AI deals"
         }
       },
       {
         "kind": "new_task",
         "person": {
-          "existingId": "6a2f5baa-bb20-4fd5-94cd-14cf8c0cf523",
-          "quote": "Lauren Wu from JPM TMT"
+          "existingId": "61d23341-a168-4b93-bee5-c595a6f119a4",
+          "quote": "Lauren Wu"
         },
         "taskKind": "follow_up",
         "label": "Follow up with Lauren Wu",
         "duePhrase": {
           "value": "in 3 wks",
-          "quote": "follow up in 3 wks"
+          "quote": "in 3 wks"
         }
       }
     ]

@@ -5,22 +5,22 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:45:03.650Z",
+  "recordedAt": "2026-12-01T08:25:33.575Z",
   "people": {
-    "821774d4-84f9-4c9a-b32b-b4eb48c4adcc": "Chris Park",
-    "fd5edd01-f8fd-4007-a757-bae6edb10137": "Dana",
-    "ca35ed35-ffda-4bd9-b807-3f6a2500b569": "Priya Shah",
-    "f6a6f5ec-049a-49d5-9735-4c1c62d089d6": "Jordan",
-    "1ea2caeb-a7dc-45f0-a4a9-d6d13a66b9d8": "Marcus Lee",
-    "fdb52c7c-a29a-4fc8-be87-743e9a44acee": "Lauren Wu",
-    "f1b1e004-f358-4d9d-b345-98682c88ebf0": "Ben Adler",
-    "b3a65f74-a0a5-4954-adae-e72f6b2f4c0a": "Kathryn Velloran",
-    "dc568342-96c6-4e2b-9ac9-95db599bf23e": "Sam Torres"
+    "c2e1384b-8001-477b-82c3-2dff7f94cb9b": "Chris Park",
+    "6d5b456e-37d0-489c-acfe-b0df7bebf9fb": "Dana",
+    "2400c06b-fcac-4f7b-b4e1-49f574e1b395": "Priya Shah",
+    "b7aae3b3-2874-4b84-9ed3-e2e96fd360b1": "Jordan",
+    "eff354ef-b291-475d-8ef7-7fa4b7c398dc": "Marcus Lee",
+    "a98c9789-7fc1-4fa6-ae4d-5da9015e4e3c": "Lauren Wu",
+    "f19319f1-1193-4ef0-a112-0ddea9b34c67": "Ben Adler",
+    "fc26789e-6f42-4d8e-9b1c-0d234829a5ae": "Kathryn Velloran",
+    "68f4d641-8a7e-4712-bcd6-a0e005ae5469": "Sam Torres"
   },
   "openTasks": {
-    "f561c221-8d37-44aa-8ffa-41987133f510": "Check in with Lauren",
-    "e693d00d-917d-4e37-b26b-ee2b9838b04b": "Reach out to Jordan (from Priya)",
-    "ffa8ce7f-fa71-4542-bed7-7e3c0cfe5df8": "Email Dana (from Chris)"
+    "99c18932-557a-41a6-8992-2f80f56199e6": "Check in with Lauren",
+    "76be12a0-bca1-4fb0-aac7-e3c380d48f78": "Reach out to Jordan (from Priya)",
+    "e9b28e8f-5a3f-43d9-820d-df83a173137a": "Email Dana (from Chris)"
   },
   "response": {
     "verdict": "networking_note",
@@ -30,6 +30,10 @@
         "name": {
           "value": "Chris Nguyen",
           "quote": "Chris Nguyen"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
         },
         "firm": {
           "value": "MS",
@@ -42,10 +46,6 @@
         "city": {
           "value": "SF",
           "quote": "SF"
-        },
-        "title": {
-          "value": "analyst",
-          "quote": "analyst"
         },
         "stage": {
           "value": "chatted",

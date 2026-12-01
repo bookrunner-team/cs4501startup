@@ -5,22 +5,22 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:44:23.410Z",
+  "recordedAt": "2026-12-01T08:24:51.734Z",
   "people": {
-    "7b47b6b6-67ac-4917-9c36-afeec7ced01d": "Chris Park",
-    "5674dc53-987b-4826-a084-cb4bc5884ad9": "Dana",
-    "1e2f34d1-6032-479e-ab10-6845d3eaf4b0": "Priya Shah",
-    "93327682-c5e8-4b5e-9f81-af8fcaead5ee": "Jordan",
-    "b2771b25-394d-4e6f-949e-25153fde089f": "Marcus Lee",
-    "58e2775a-fc4a-4bc8-89a6-cf307261a349": "Lauren Wu",
-    "37f8bbf1-5348-49c3-b4bc-38983d1bff6e": "Ben Adler",
-    "20b1a8af-6e89-4fcf-bae6-bec7b1b04849": "Kathryn Velloran",
-    "25f0a262-706f-434e-b015-e8226de08e9e": "Sam Torres"
+    "1cef6845-fac5-4e06-be46-76b6a465183b": "Chris Park",
+    "411bf60b-bc7f-4476-acc3-87090257284e": "Dana",
+    "983fd422-2b5d-40bd-89d0-0b3229f5a745": "Priya Shah",
+    "4e2a6f0a-50ae-4b83-9e12-00214b416d4a": "Jordan",
+    "66f6aef1-8ec0-4938-9a99-5770d349b67c": "Marcus Lee",
+    "742f5580-25ae-4589-8c3c-73745f244d11": "Lauren Wu",
+    "cbf6a1a8-419d-4031-8641-01599c1d62ef": "Ben Adler",
+    "65cc641f-9258-4993-9ce4-72cf94c5ceff": "Kathryn Velloran",
+    "987460ec-1d54-4d27-a6dc-3c72a207d3db": "Sam Torres"
   },
   "openTasks": {
-    "e4c344dd-cfa8-4bd2-8f07-fd24a9bf2b58": "Check in with Lauren",
-    "46c8c611-b4d7-47b4-b09f-a728e59da2f8": "Reach out to Jordan (from Priya)",
-    "073e35f3-7997-4276-a59b-549ec3b53747": "Email Dana (from Chris)"
+    "48a6e5fe-7319-43e2-a5d9-60f7cad53da6": "Check in with Lauren",
+    "e2fedb22-a731-4dae-aad6-2b6dfac7d28f": "Reach out to Jordan (from Priya)",
+    "e3e6c43a-c0e7-4bb4-bfa2-0e7b8f5a84cb": "Email Dana (from Chris)"
   },
   "response": {
     "verdict": "networking_note",
@@ -31,17 +31,17 @@
           "value": "Noah Patel",
           "quote": "Noah Patel"
         },
-        "firm": {
-          "value": "Lazard",
-          "quote": "Lazard"
-        },
-        "group": {
-          "value": "RX",
-          "quote": "RX"
-        },
         "title": {
           "value": "analyst",
           "quote": "analyst"
+        },
+        "firm": {
+          "value": "laz",
+          "quote": "Lazard"
+        },
+        "group": {
+          "value": "Restructuring",
+          "quote": "RX"
         },
         "stage": {
           "value": "chatted",
@@ -57,7 +57,7 @@
           }
         },
         "text": {
-          "value": "Sits next to Ben Adler",
+          "value": "sits next to Ben Adler",
           "quote": "sits next to Ben Adler"
         }
       },

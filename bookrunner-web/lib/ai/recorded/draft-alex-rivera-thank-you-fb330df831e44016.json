@@ -5,20 +5,20 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:50:20.995Z",
+  "recordedAt": "2026-12-01T08:31:11.913Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "subject": "Thank You – Our Conversation",
+    "subject": "Thank You – Our Recent Chat",
     "greetingName": "Alex",
     "paragraphs": [
-      "Thank you so much for taking the time to speak with me. I really appreciated the chance to learn more about your experience in M&A at PJT Partners.",
-      "Our conversation gave me a lot to think about, and I'm grateful for your insights and generosity with your time."
+      "Thank you so much for taking the time to speak with me recently. I really appreciated you sharing your experience and insights about M&A at PJT Partners.",
+      "I came away from our conversation with a much clearer picture of the work and culture at the firm. It was genuinely helpful as I think through my path in investment banking."
     ],
-    "signoff": "Best regards,",
+    "signoff": "Thanks again, and I hope to stay in touch!",
     "claims": [
       {
-        "text": "your experience in M&A at PJT Partners",
+        "text": "M&A at PJT Partners",
         "evidence": "Alex Rivera at PJT M&A"
       }
     ]

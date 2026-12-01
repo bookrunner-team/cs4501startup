@@ -5,25 +5,24 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:50:13.009Z",
+  "recordedAt": "2026-12-01T08:31:02.495Z",
   "people": {},
   "openTasks": {},
   "response": {
     "subject": "Following Up",
     "greetingName": "Ben",
     "paragraphs": [
-      "I hope you're doing well! I wanted to follow up on our conversation from a couple of weeks ago — I really enjoyed hearing about your experience on the healthcare deal and your move from Chicago to join Centerview.",
-      "I've been thinking a lot about what we discussed, and my interest in M&A has only grown since. I'd love to stay in touch and keep learning from your perspective as I continue exploring opportunities in the space.",
-      "Please don't hesitate to reach out if there's anything I can do on my end. Thanks again for your time!"
+      "I hope you're doing well! I wanted to follow up on our coffee chat from a couple of weeks ago — I really enjoyed our conversation about your experience on the healthcare deal and your transition to New York from Chicago.",
+      "I've continued thinking a lot about M&A advisory and Centerview in particular, and speaking with you only reinforced my excitement. I'd love to stay in touch as I move through recruiting, and I'm happy to answer any questions you might have about where I am in the process."
     ],
-    "signoff": "Best",
+    "signoff": "Thanks so much again for your time, Ben — I really appreciate it.",
     "claims": [
       {
         "text": "your experience on the healthcare deal",
         "evidence": "talked about the healthcare deal he staffed"
       },
       {
-        "text": "your move from Chicago to join Centerview",
+        "text": "your transition to New York from Chicago",
         "evidence": "his move from Chicago"
       }
     ]

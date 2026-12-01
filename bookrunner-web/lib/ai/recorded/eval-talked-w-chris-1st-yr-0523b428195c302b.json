@@ -5,7 +5,7 @@
   "writtenOn": "2026-10-20",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:48:28.618Z",
+  "recordedAt": "2026-12-01T08:29:14.463Z",
   "people": {},
   "openTasks": {},
   "response": {
@@ -48,22 +48,22 @@
           "value": "associate",
           "quote": "associate"
         },
-        "firm": {
-          "value": "GS",
-          "quote": "GS"
-        },
-        "group": {
-          "value": "FIG",
-          "quote": "FIG"
-        },
-        "city": {
-          "value": "NY",
-          "quote": "NY"
-        },
         "stage": {
           "value": "to_reach",
           "quote": "email his associate Dana"
         }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Chris",
+            "quote": "Chris"
+          }
+        },
+        "taskKind": "thank_you",
+        "label": "Thank you sent",
+        "duePhrase": null
       },
       {
         "kind": "new_task",
@@ -89,21 +89,8 @@
           }
         },
         "taskKind": "reach_out",
-        "label": "Email Dana (associate at GS FIG NY)",
+        "label": "Email Dana",
         "duePhrase": null
-      },
-      {
-        "kind": "timeline",
-        "person": {
-          "newName": {
-            "value": "Chris",
-            "quote": "Chris"
-          }
-        },
-        "text": {
-          "value": "Sent thank you same day as chat",
-          "quote": "sent thank you same day"
-        }
       }
     ]
   }

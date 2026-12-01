@@ -5,19 +5,19 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:43:16.435Z",
+  "recordedAt": "2026-12-01T08:23:50.483Z",
   "people": {
-    "fdb5c3dc-ebdc-4e34-9e55-a5a1ea780676": "Sarah Chen",
-    "a82fe395-6484-4c59-b06b-db35ba4bf3fe": "Jordan Lee",
-    "010813da-dbd4-418b-aaf7-2988fcfa7ade": "Priya Shah",
-    "110220b2-5606-45f0-a54d-bbb7b536fe7e": "Ben Kim",
-    "c4db13c0-479b-4c19-a1cf-2c93b87af25d": "Marcus Webb",
-    "46748504-e5ed-4977-a9a3-c189bca28a77": "Alex Rivera",
-    "c44d22f4-f490-4c58-b43c-b4e39df03088": "Dana Ortiz"
+    "e928a977-b9fd-4c77-b056-2e6b6f673135": "Sarah Chen",
+    "b22023e7-b42f-4e13-b65c-a6cd87dacf4b": "Jordan Lee",
+    "2885cd2a-0848-4c4c-b4d1-9726279bf3fe": "Priya Shah",
+    "4d1d28c6-de8a-434a-874f-2ca312691c30": "Ben Kim",
+    "c1bb62af-45b5-49d0-964b-4cadd3564a10": "Marcus Webb",
+    "2dc565ab-e5be-48e4-af43-03b743ca1a1d": "Alex Rivera",
+    "c06ee529-f5d9-4471-bfbd-15d925f6b992": "Dana Ortiz"
   },
   "openTasks": {
-    "e459c788-4219-4262-9e72-7d462b827a44": "Reach out to Jordan",
-    "efc7771f-8e3b-4c6e-8f32-389cf7ad7ee7": "Follow up with Ben Kim"
+    "62669765-d18f-42fc-bf7d-7cdd1f647a71": "Reach out to Jordan",
+    "2d338566-d18d-4104-bbf0-be04cc7032c3": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -25,14 +25,25 @@
       {
         "kind": "update_person",
         "person": {
-          "existingId": "fdb5c3dc-ebdc-4e34-9e55-a5a1ea780676",
-          "quote": "Sarah's"
+          "existingId": "e928a977-b9fd-4c77-b056-2e6b6f673135",
+          "quote": "Sarah"
         },
         "set": {
           "firm": {
             "value": "Lazard",
             "quote": "Lazard"
           }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "e928a977-b9fd-4c77-b056-2e6b6f673135",
+          "quote": "Sarah"
+        },
+        "text": {
+          "value": "Moved to Lazard",
+          "quote": "Sarah's at Lazard now"
         }
       }
     ]

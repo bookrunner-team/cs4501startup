@@ -5,25 +5,24 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:49:40.332Z",
+  "recordedAt": "2026-12-01T08:30:27.671Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "subject": "Thank You – Great Connecting at the Info Session",
+    "subject": "Thank You – RX Info Session",
     "greetingName": "Jordan",
     "paragraphs": [
-      "Thank you so much for taking the time to chat with me at the info session – I really enjoyed our conversation and learning more about your work in restructuring at Lazard.",
-      "I also truly appreciate your offer to introduce me to Sarah and Priya. That means a lot, and I look forward to connecting with them.",
-      "I hope to stay in touch, and please don't hesitate to reach out if there's ever anything I can do on my end. Thanks again for your generosity with your time!"
+      "Thank you so much for taking the time to chat with me at the info session — I really appreciated the chance to learn more about your experience in restructuring at Lazard.",
+      "I'm also very grateful for your offer to introduce me to Sarah and Priya. That means a lot, and I'd love to take you up on it whenever it's convenient for you."
     ],
-    "signoff": "Best regards,",
+    "signoff": "Thanks again, Jordan — I hope to stay in touch!",
     "claims": [
       {
-        "text": "your work in restructuring at Lazard",
+        "text": "your experience in restructuring at Lazard",
         "evidence": "Jordan Lee, Lazard RX"
       },
       {
-        "text": "at the info session",
+        "text": "the info session",
         "evidence": "met at the info session"
       },
       {

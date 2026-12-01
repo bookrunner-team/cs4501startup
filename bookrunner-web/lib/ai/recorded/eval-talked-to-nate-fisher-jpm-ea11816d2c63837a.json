@@ -5,22 +5,22 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:43:48.806Z",
+  "recordedAt": "2026-12-01T08:24:21.388Z",
   "people": {
-    "045fed2c-a69e-4d84-8489-fe1842109d4f": "Chris Park",
-    "16d74806-8258-4cbe-9c03-6e9f9bd9654f": "Dana",
-    "22849ee7-c678-4a88-9748-d4cebed05a2a": "Priya Shah",
-    "ac137148-e918-40c0-8cdc-5cd006374ac6": "Jordan",
-    "d0e1cf45-e5c3-4b5d-bbda-ac0f7473ce8d": "Marcus Lee",
-    "d7ced91e-7e0e-436a-bc91-a62a4743af71": "Lauren Wu",
-    "12362ba9-01c0-4c78-9fc0-e5a772fec1be": "Ben Adler",
-    "a6fa3670-a4d1-4e5c-be80-f5d9ff6f5058": "Kathryn Velloran",
-    "172f223f-a244-49dc-a3fd-3b4d29a2fb15": "Sam Torres"
+    "5a1beac3-96b7-402b-a7cf-80d68b2ba26f": "Chris Park",
+    "a5310ea6-c081-4928-90bd-c9f722add83c": "Dana",
+    "0789ed66-6d60-4f0f-828f-61a27e856fda": "Priya Shah",
+    "722f9674-e24f-493f-a9c8-67ab275811f8": "Jordan",
+    "e59f9112-8bcb-4e6f-98e0-b411b7c98208": "Marcus Lee",
+    "46660dc8-7f2e-4111-adbc-8df596b44731": "Lauren Wu",
+    "03039c41-2cf5-4eed-be4f-7ec7b63b8dd2": "Ben Adler",
+    "a5c2d144-47c5-459b-a44b-92d34006df9c": "Kathryn Velloran",
+    "12fcc2d0-a598-4d45-a73e-8e9e2e28ff98": "Sam Torres"
   },
   "openTasks": {
-    "052a657e-1cd9-4d8f-afcc-4c0aeea333b3": "Check in with Lauren",
-    "6b35929b-ece4-4948-80eb-b0cc3916fe84": "Reach out to Jordan (from Priya)",
-    "dc392955-1a95-42d8-a6ab-7fb07269238f": "Email Dana (from Chris)"
+    "303c5b21-3c0b-4864-a20b-e9dbb989f835": "Check in with Lauren",
+    "011a14ef-3248-40ee-a0d9-263496836b38": "Reach out to Jordan (from Priya)",
+    "5788b1cd-afc1-4578-bd17-52bd091d0925": "Email Dana (from Chris)"
   },
   "response": {
     "verdict": "networking_note",
@@ -45,7 +45,7 @@
         },
         "stage": {
           "value": "chatted",
-          "quote": "talked to"
+          "quote": "talked to Nate Fisher"
         }
       },
       {
@@ -57,9 +57,21 @@
           }
         },
         "text": {
-          "value": "Good chat about the group, he was really nice.",
+          "value": "Good chat about the group; he was really nice.",
           "quote": "good chat about the group, he was really nice"
         }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Nate Fisher",
+            "quote": "Nate Fisher"
+          }
+        },
+        "taskKind": "thank_you",
+        "label": "Send thank-you to Nate Fisher",
+        "duePhrase": null
       }
     ]
   }

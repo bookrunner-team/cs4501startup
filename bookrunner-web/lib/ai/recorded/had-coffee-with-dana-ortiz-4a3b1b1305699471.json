@@ -5,27 +5,39 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:43:01.586Z",
+  "recordedAt": "2026-12-01T08:23:31.235Z",
   "people": {
-    "02e89a41-5f87-4da9-a519-0966130bd783": "Sarah Chen",
-    "b26d5af0-c0d7-49f6-b0f4-8f23dd5bea0f": "Jordan Lee",
-    "6202d44c-149e-4662-b13a-bf435a1e17de": "Priya Shah",
-    "c57ecbd2-3cdd-4455-b133-4dac120835a3": "Ben Kim",
-    "5dae576b-6a90-42c6-97cd-1c535b7f1d82": "Marcus Webb",
-    "967c347c-c3d3-4e5b-a275-2b73ae6f93c9": "Alex Rivera",
-    "0c368a87-a208-4e26-8f53-a90ad54113fd": "Dana Ortiz"
+    "c87d9b51-8b26-411d-9155-666a4c34204f": "Sarah Chen",
+    "7dea87d7-a047-46a5-a7ef-e1f2357b70bd": "Jordan Lee",
+    "577b4e96-7d18-4786-9e02-acc5beef9905": "Priya Shah",
+    "eeef7b76-cbeb-43f5-b8ff-b882ce920150": "Ben Kim",
+    "88e9b5dc-66c4-42b1-b876-49b9e85d27c2": "Marcus Webb",
+    "5a811946-4a0a-44ec-8a00-6831a43bed3a": "Alex Rivera",
+    "2d69418a-b973-4b47-b6c4-061680e5f478": "Dana Ortiz"
   },
   "openTasks": {
-    "e8a65593-5b30-47c2-8aae-6eeaf488352b": "Reach out to Jordan",
-    "34ecdaf6-edfd-4ec8-91e1-c16b1b1d04b8": "Follow up with Ben Kim"
+    "8123df6d-e2e8-466e-8f43-48b11cefc312": "Reach out to Jordan",
+    "4753360b-7eaa-4164-9677-aa768b17d23a": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
+        "kind": "close_task",
+        "taskId": "4753360b-7eaa-4164-9677-aa768b17d23a",
+        "person": {
+          "existingId": "2d69418a-b973-4b47-b6c4-061680e5f478",
+          "quote": "Dana Ortiz"
+        },
+        "evidence": {
+          "value": "had coffee with Dana Ortiz",
+          "quote": "had coffee with Dana Ortiz"
+        }
+      },
+      {
         "kind": "update_person",
         "person": {
-          "existingId": "0c368a87-a208-4e26-8f53-a90ad54113fd",
+          "existingId": "2d69418a-b973-4b47-b6c4-061680e5f478",
           "quote": "Dana Ortiz"
         },
         "set": {

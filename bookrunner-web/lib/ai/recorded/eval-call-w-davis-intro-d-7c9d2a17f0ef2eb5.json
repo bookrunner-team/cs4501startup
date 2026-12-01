@@ -5,42 +5,61 @@
   "writtenOn": "2026-10-15",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:46:47.167Z",
+  "recordedAt": "2026-12-01T08:27:19.601Z",
   "people": {
-    "0503b111-26e5-4485-af29-7a742043f1b5": "Riley Kerr",
-    "b595b57c-1624-4118-9de8-57a8446730fe": "Teddy Brandt",
-    "4bfa4bbc-fc81-4527-b7b0-f4c5f6f57144": "James Holt",
-    "c13b3612-a6a3-4558-b4d1-c462af4c2ffe": "Stuart",
-    "b1b2502c-c604-4ad4-8a64-71651666fd62": "Gavin Moss",
-    "62a92097-f377-4c7c-b9cf-815c4d7ed350": "Joe Carr",
-    "b7530f2c-4e4c-4f8e-b830-fdfb4944c149": "Davis Burke",
-    "84a4b598-1b1b-45f9-a923-9ea7c226c192": "Sarah Dunn",
-    "a89be8aa-6f24-4721-a027-88291654d172": "Victor Hollis",
-    "6e3df626-85de-48ed-a8a0-21b4c29787c2": "Nick Gorski"
+    "ea89b090-6faa-4c61-b532-18474a418564": "Riley Kerr",
+    "ce5d3e70-0233-4a62-829f-ffed484d8ae8": "Teddy Brandt",
+    "a6f286dd-d97f-445d-92d4-7a540f898fbb": "James Holt",
+    "45e0d752-defe-42d5-a02d-6b2bc410c3a2": "Stuart",
+    "7a6b6f15-0881-43bd-9143-5c263a8412ce": "Gavin Moss",
+    "e7a6c02a-6d54-4626-b4f6-baa206223593": "Joe Carr",
+    "8dbd7c9b-5d16-411a-8ddf-977b252dfffd": "Davis Burke",
+    "36a4d562-f855-4e24-b50b-25826e9feb71": "Sarah Dunn",
+    "0d162b31-25ec-4bed-96ba-4656cd7758ab": "Victor Hollis",
+    "f6709f28-ae38-4d29-abae-ee172f20d00d": "Nick Gorski"
   },
   "openTasks": {
-    "f814bad8-4b5a-4de9-8c00-9e8b180e5bab": "Follow up with Riley Kerr",
-    "8f7c8c8c-c89a-4bb4-8031-9b8b135fa1f5": "Call again with Teddy Brandt",
-    "42ced0db-3a49-4d0f-adf2-87fb3e7099f2": "Send thank you to James Holt",
-    "ecbc889d-f218-43c4-8adc-90e14d5b1e9a": "Follow up with Stuart closer to app date",
-    "068510eb-f173-4957-bc8e-78bfdd1ce27f": "Call again with Gavin Moss",
-    "63a4e856-c5ea-43fc-8b37-a6f9327b7bfb": "Reach out to Joe Carr before finance trek",
-    "13f519af-791e-4d3f-b1f3-41dfc6c708bf": "Call with Davis Burke",
-    "4255557e-75bd-4c41-8847-8a08a9e0f627": "Call with Nick Gorski"
+    "596c8051-5559-47c4-aec8-090218869c9d": "Follow up with Riley Kerr before apps",
+    "19d97dd1-e70d-423e-b107-9bf10399e4cf": "Call again with Teddy Brandt",
+    "2df9becf-3802-4a78-b847-f798dc7ff5c5": "Reach out to James Holt following intro from Theodore",
+    "5eb4370e-5c39-4890-89b9-07ba99e54091": "Follow up with Stuart closer to app date",
+    "cc4d92cf-d1a5-47f8-907f-62b8bd718f3e": "Call again with Gavin Moss",
+    "f357120a-6be9-4cda-abfe-a84891a7bc68": "Reach out to Joe Carr before finance trek",
+    "34ed468b-9354-4ab9-b46b-afbedaa37db2": "Call with Davis Burke",
+    "d3e5b6cc-4152-46b0-831e-d883d2423f94": "Thank you to Sarah Dunn",
+    "e5b72d91-b8cf-4cbe-ac4e-888495e79ebc": "Reach out to Victor Hollis following intro from Sarah Dunn",
+    "695bfddf-fc57-4953-8aa2-b4a0dccebe91": "Call with Nick Gorski"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
         "kind": "close_task",
-        "taskId": "13f519af-791e-4d3f-b1f3-41dfc6c708bf",
+        "taskId": "34ed468b-9354-4ab9-b46b-afbedaa37db2",
         "person": {
-          "existingId": "b7530f2c-4e4c-4f8e-b830-fdfb4944c149",
+          "existingId": "8dbd7c9b-5d16-411a-8ddf-977b252dfffd",
           "quote": "Davis"
         },
         "evidence": {
           "value": "call completed",
           "quote": "call w/ Davis"
+        }
+      },
+      {
+        "kind": "new_intro",
+        "from": {
+          "existingId": "8dbd7c9b-5d16-411a-8ddf-977b252dfffd",
+          "quote": "Davis"
+        },
+        "to": {
+          "newName": {
+            "value": "Thomas Grant",
+            "quote": "Thomas Grant"
+          }
+        },
+        "evidence": {
+          "value": "Davis introduced student to Thomas Grant",
+          "quote": "intro'd me to Thomas Grant"
         }
       },
       {
@@ -58,42 +77,26 @@
           "quote": "real estate"
         },
         "stage": {
-          "value": "chatted",
+          "value": "introduced_you",
           "quote": "intro'd me to Thomas Grant"
         }
       },
       {
-        "kind": "new_intro",
-        "from": {
-          "existingId": "b7530f2c-4e4c-4f8e-b830-fdfb4944c149",
-          "quote": "Davis"
-        },
-        "to": {
+        "kind": "new_task",
+        "person": {
           "newName": {
             "value": "Thomas Grant",
             "quote": "Thomas Grant"
           }
         },
-        "evidence": {
-          "value": "Davis introduced me to Thomas Grant",
-          "quote": "intro'd me to Thomas Grant"
-        }
-      },
-      {
-        "kind": "new_person",
-        "name": {
-          "value": "Josh Feng",
-          "quote": "Josh Feng"
-        },
-        "stage": {
-          "value": "chatted",
-          "quote": "intro'd me to Thomas Grant (GS real estate) and Josh Feng"
-        }
+        "taskKind": "reach_out",
+        "label": "Reach out to Thomas Grant following intro from Davis",
+        "duePhrase": null
       },
       {
         "kind": "new_intro",
         "from": {
-          "existingId": "b7530f2c-4e4c-4f8e-b830-fdfb4944c149",
+          "existingId": "8dbd7c9b-5d16-411a-8ddf-977b252dfffd",
           "quote": "Davis"
         },
         "to": {
@@ -103,19 +106,53 @@
           }
         },
         "evidence": {
-          "value": "Davis introduced me to Josh Feng",
+          "value": "Davis introduced student to Josh Feng",
+          "quote": "intro'd me to Thomas Grant (GS real estate) and Josh Feng"
+        }
+      },
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Josh Feng",
+          "quote": "Josh Feng"
+        },
+        "stage": {
+          "value": "introduced_you",
           "quote": "intro'd me to Thomas Grant (GS real estate) and Josh Feng"
         }
       },
       {
         "kind": "new_task",
         "person": {
-          "existingId": "b7530f2c-4e4c-4f8e-b830-fdfb4944c149",
+          "newName": {
+            "value": "Josh Feng",
+            "quote": "Josh Feng"
+          }
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to Josh Feng following intro from Davis",
+        "duePhrase": null
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "8dbd7c9b-5d16-411a-8ddf-977b252dfffd",
           "quote": "Davis"
         },
         "taskKind": "thank_you",
-        "label": "Send thank you to Davis Burke",
+        "label": "Thank you sent to Davis Burke",
         "duePhrase": null
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "8dbd7c9b-5d16-411a-8ddf-977b252dfffd",
+          "quote": "Davis"
+        },
+        "text": {
+          "value": "Thank you sent after call",
+          "quote": "sent thank you"
+        }
       }
     ]
   }

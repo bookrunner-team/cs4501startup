@@ -5,27 +5,39 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:42:59.440Z",
+  "recordedAt": "2026-12-01T08:23:27.933Z",
   "people": {
-    "fa5d64d2-f930-4ca5-b1e2-e7f559ae8c02": "Sarah Chen",
-    "1d2a0795-58f6-4cd3-b5ef-4001568f0468": "Jordan Lee",
-    "d4ccfb55-e65c-4242-8c39-8192ed9f067b": "Priya Shah",
-    "b21440ca-c93e-49a2-9926-bc4a50522f3d": "Ben Kim",
-    "81af0336-e31d-4d7f-9070-47955f955a28": "Marcus Webb",
-    "5a883890-1ee8-440f-a8d6-74ac0f34ed5c": "Alex Rivera",
-    "2add31cd-8b95-49d3-96d0-653d714f1359": "Dana Ortiz"
+    "1daa7b67-ad32-452e-8f3b-272039daad3f": "Sarah Chen",
+    "40e6aa56-81f5-4346-bf47-6c370f94fb95": "Jordan Lee",
+    "32ae4d91-4721-4921-99f1-960d28fef10f": "Priya Shah",
+    "12e56f1f-4c1a-45df-a679-7cba786cdcc5": "Ben Kim",
+    "853de4a8-272d-4450-96fc-7ebf9c3470f8": "Marcus Webb",
+    "45aef3e2-cf12-4bcb-8be7-e5e698ce85bf": "Alex Rivera",
+    "20ba734e-2969-451e-91a5-f2c2e67c510b": "Dana Ortiz"
   },
   "openTasks": {
-    "cca8599d-6638-4f1a-9f4f-3280464fb6ec": "Reach out to Jordan",
-    "a2eda793-b2bf-454d-a599-ab3f386f8b5d": "Follow up with Ben Kim"
+    "a117cc3a-8208-4ed0-910a-b91d8258d50f": "Reach out to Jordan",
+    "61eaddd1-1e9d-467b-a05a-a06e3870e5c4": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
+        "kind": "close_task",
+        "taskId": "61eaddd1-1e9d-467b-a05a-a06e3870e5c4",
+        "person": {
+          "existingId": "12e56f1f-4c1a-45df-a679-7cba786cdcc5",
+          "quote": "Ben Kim"
+        },
+        "evidence": {
+          "value": "chatted",
+          "quote": "great chat with Ben Kim"
+        }
+      },
+      {
         "kind": "update_person",
         "person": {
-          "existingId": "b21440ca-c93e-49a2-9926-bc4a50522f3d",
+          "existingId": "12e56f1f-4c1a-45df-a679-7cba786cdcc5",
           "quote": "Ben Kim"
         },
         "set": {
@@ -34,16 +46,6 @@
             "quote": "great chat with Ben Kim"
           }
         }
-      },
-      {
-        "kind": "new_task",
-        "person": {
-          "existingId": "b21440ca-c93e-49a2-9926-bc4a50522f3d",
-          "quote": "Ben Kim"
-        },
-        "taskKind": "thank_you",
-        "label": "Send thank-you to Ben Kim",
-        "duePhrase": null
       }
     ]
   }

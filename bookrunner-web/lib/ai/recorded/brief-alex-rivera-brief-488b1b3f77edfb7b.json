@@ -5,7 +5,7 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:50:33.097Z",
+  "recordedAt": "2026-12-01T08:31:23.992Z",
   "people": {},
   "openTasks": {},
   "response": {
@@ -17,15 +17,15 @@
       },
       {
         "text": "The student was introduced to Alex Rivera by someone named Sarah.",
-        "evidence": "\"Sarah intro'd me to Alex Rivera\"",
+        "evidence": "\"Sarah intro'd me to Alex Rivera at PJT M&A\"",
         "note": "N1"
       }
     ],
     "askAbout": [
-      "What types of M&A transactions does Alex focus on at PJT Partners?",
-      "How did Alex break into M&A advisory, and what drew him to PJT Partners specifically?",
-      "What trends is Alex currently seeing in the M&A market?",
-      "What advice would Alex give to someone looking to pursue a career in M&A?"
+      "What types of M&A transactions does Alex Rivera focus on at PJT Partners?",
+      "How did Alex transition into the M&A analyst role at PJT Partners?",
+      "What has been the most interesting deal or sector Alex has worked on so far?",
+      "What advice would Alex give to someone looking to break into M&A advisory?"
     ]
   }
 }

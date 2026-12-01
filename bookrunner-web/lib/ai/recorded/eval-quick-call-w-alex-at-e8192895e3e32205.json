@@ -5,19 +5,21 @@
   "writtenOn": "2026-10-27",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:48:45.397Z",
+  "recordedAt": "2026-12-01T08:29:30.715Z",
   "people": {
-    "aaa4c22c-041b-4de3-882e-46e203978044": "Chris",
-    "30d14061-9ab0-47fb-9968-a23adb3aa130": "Dana",
-    "0c60e85f-06d6-4476-9383-e3602a682065": "Priya",
-    "2bf629ec-a98f-42a8-a4da-78e681e1530d": "Jordan",
-    "8e33d53a-bbc1-4abf-a513-bc2a01dcb50f": "Sam"
+    "25f61a5b-8246-493e-a8ba-688c82a37020": "Chris",
+    "32133476-7a71-47aa-a1af-35314cb3839c": "Dana",
+    "2d9ef407-1d16-422e-9e0b-1ca0f6db8378": "Priya",
+    "4f48a892-0e24-4e16-8a8c-f470152ecd08": "Jordan",
+    "c3ed83b9-b948-41d8-ad0e-eb4b1e7fa2a0": "Sam"
   },
   "openTasks": {
-    "d82cd5b2-200e-41df-aa08-c084c3db6f2b": "Follow up with Chris",
-    "9bec817d-fbfd-418a-a340-7d3b9337c733": "Email Dana (associate at GS FIG NY)",
-    "6130cbc6-b1fe-4340-891a-e7b129da6953": "Thank you sent to Priya after coffee chat",
-    "c52a497b-19c5-4918-9caf-3602dccfbaa2": "Reach out to Jordan about UVA recruiting list"
+    "801941c9-9c8a-4cf3-9a73-5634f170d5db": "Thank you sent",
+    "35ce506e-137e-4be6-941c-e33ded2e7be6": "Follow up with Chris",
+    "adf9aecb-bc09-45c3-94ab-231439a04d5f": "Email Dana",
+    "ae912b23-90a7-4a65-a6bc-d0ee8e89b782": "Thank you sent",
+    "c5c6f69b-cdb1-4a04-96be-3f1f9f424122": "Reach out to Jordan",
+    "684c5558-a1c8-48cc-a063-5479109b45d2": "Send thank you to Sam"
   },
   "response": {
     "verdict": "networking_note",

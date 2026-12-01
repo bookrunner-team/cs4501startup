@@ -5,22 +5,22 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:43:45.198Z",
+  "recordedAt": "2026-12-01T08:24:16.420Z",
   "people": {
-    "9365fc0d-d475-4ed2-80af-f54192eba1b8": "Chris Park",
-    "715b3ad1-a63d-46a1-a4a7-acf16eb7e70a": "Dana",
-    "a404808d-908b-4c74-af31-444d06617e15": "Priya Shah",
-    "ca55f5ce-7b67-44fd-8e96-d20e1e4ae70e": "Jordan",
-    "75acfca0-9990-4bff-93bd-335a50dc7dbf": "Marcus Lee",
-    "81c04152-a599-429e-a7ad-e07f0b1aff70": "Lauren Wu",
-    "baa4e7e2-544e-4795-97f9-fd8689d8e4be": "Ben Adler",
-    "5b5f4ff2-e744-4bcf-afb1-618565ad1fbf": "Kathryn Velloran",
-    "314ca5bc-7ed2-4a39-8d00-260ea60cbc21": "Sam Torres"
+    "b135f332-812c-4e60-80ae-ba01e8b94d21": "Chris Park",
+    "1a5a0318-7996-4a1e-bc0c-85198d65dd81": "Dana",
+    "7a0a53cf-0aa8-4f8d-a6ed-cbb3349c5771": "Priya Shah",
+    "1f96f6b0-906f-4f1a-8d52-a5b8aa08f84b": "Jordan",
+    "208ffd7e-b220-46cc-93f9-c0c612341dfa": "Marcus Lee",
+    "38596687-48d6-4459-8e7c-cd999bc9dca1": "Lauren Wu",
+    "efdaaec7-f073-4e2c-a169-42b72b2feabc": "Ben Adler",
+    "6978c68a-0db1-4bb2-8742-b7db687c9d0e": "Kathryn Velloran",
+    "74cfe688-0c43-479b-9020-baba68467647": "Sam Torres"
   },
   "openTasks": {
-    "aa7cbaf0-9c04-49cf-8e33-16fce5150147": "Check in with Lauren",
-    "f3b1917c-eb38-46c1-84b0-8f5245dd9a26": "Reach out to Jordan (from Priya)",
-    "147869b3-5de0-4f85-8d2a-71f3761db79c": "Email Dana (from Chris)"
+    "5dcd8b9b-4b77-46ca-845c-e152b44956a7": "Check in with Lauren",
+    "402fa561-5a21-4fda-b11b-d93272943269": "Reach out to Jordan (from Priya)",
+    "384f0c91-ed9b-4142-8ddb-65b320edc500": "Email Dana (from Chris)"
   },
   "response": {
     "verdict": "networking_note",
@@ -32,7 +32,7 @@
           "quote": "Emily Zhao"
         },
         "title": {
-          "value": "Analyst",
+          "value": "analyst",
           "quote": "anaylst"
         },
         "firm": {
@@ -49,7 +49,7 @@
         },
         "stage": {
           "value": "chatted",
-          "quote": "chat w/"
+          "quote": "chat w/ Emily Zhao"
         }
       },
       {

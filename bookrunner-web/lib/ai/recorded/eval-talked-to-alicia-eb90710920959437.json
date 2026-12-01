@@ -5,25 +5,37 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:44:35.189Z",
+  "recordedAt": "2026-12-01T08:25:03.883Z",
   "people": {
-    "d38e80b0-f3a1-49a8-9dbc-2e012cbdf0d7": "Chris Park",
-    "2d3a5371-8247-44ee-85dd-390ef29e7ffa": "Dana",
-    "55e57dc9-b8e3-4da3-99c9-2c553ddb618b": "Priya Shah",
-    "8f3d3e81-de96-4325-a607-42e8e2c743bb": "Jordan",
-    "4973aba9-a920-4895-853a-19dd2184fb8f": "Marcus Lee",
-    "5da5f535-87bf-453a-b46f-857e87186697": "Lauren Wu",
-    "d0a0982e-8989-4633-a26f-540ab35073c5": "Ben Adler",
-    "a9b2c3d7-c8f3-48dd-8d68-5689ba6e3c91": "Kathryn Velloran",
-    "88045549-5dff-42f6-b5b3-9ff1c22a3f8a": "Sam Torres"
+    "64c63422-8b1d-4158-8b59-d7b37b880edf": "Chris Park",
+    "282c36c2-c401-4a4d-895f-1a0c9f1a30b3": "Dana",
+    "205600c0-724e-43d5-b942-fdfcc7afa532": "Priya Shah",
+    "ed307d3a-c33d-4785-a0ea-9475e1a8116a": "Jordan",
+    "0438f4ed-3078-42cb-924c-5308cfa7974e": "Marcus Lee",
+    "19c4fae1-2e3a-4e1d-bf94-56dc816504fc": "Lauren Wu",
+    "e6e29420-f398-4c5d-b2b0-c0953ee831af": "Ben Adler",
+    "c38873f4-e3be-4a52-b8f2-7cedaf929f9a": "Kathryn Velloran",
+    "db4d1e11-65a4-420a-a80a-204f6ef939b1": "Sam Torres"
   },
   "openTasks": {
-    "99b1adc5-4a4d-4a28-ad86-0e0531554aa1": "Check in with Lauren",
-    "1c8d6819-e39d-46d3-90c6-bf5840fc5e67": "Reach out to Jordan (from Priya)",
-    "c273c113-a229-4c59-a896-a26354c6959f": "Email Dana (from Chris)"
+    "3aa2d4b9-e5bf-4e31-8882-5511b469c865": "Check in with Lauren",
+    "890c53ac-8df0-4b2f-a5b9-321910a034f4": "Reach out to Jordan (from Priya)",
+    "09981e7f-0da9-4229-99f3-2c7d9ad09fd9": "Email Dana (from Chris)"
   },
   "response": {
-    "verdict": "off_topic",
-    "suggestions": []
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Alicia",
+          "quote": "Alicia"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "Talked to Alicia."
+        }
+      }
+    ]
   }
 }

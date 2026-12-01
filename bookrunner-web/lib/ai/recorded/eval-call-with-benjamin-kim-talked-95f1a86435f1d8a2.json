@@ -5,56 +5,45 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:45:18.148Z",
+  "recordedAt": "2026-12-01T08:25:45.951Z",
   "people": {
-    "0a30669a-bcfb-442c-8454-12c965d33bf3": "Sarah Chen",
-    "b8bd4c22-6216-4c66-9f5f-fbd313a802e3": "Jordan Lee",
-    "99982a63-283b-4934-a4b7-6feee7024153": "Priya Shah",
-    "b57465e1-638e-4b85-85a2-d219be802f56": "Ben Kim",
-    "284e70e6-f816-4fa0-bc03-35c00714bba7": "Marcus Webb",
-    "2d993f54-26ac-4921-98c9-5b01b687e792": "Alex Rivera",
-    "2d1a19c3-7944-430c-a372-9a66e925f19c": "Dana Ortiz"
+    "c4e67994-e037-46a1-ab31-8e1db1ab0fe0": "Sarah Chen",
+    "5c827dca-d379-4c31-a100-6ed8a6fb077c": "Jordan Lee",
+    "d65c0482-34b5-4952-82b0-53a3abdaf445": "Priya Shah",
+    "145d44cd-8866-418e-be90-e51a16f9cdde": "Ben Kim",
+    "63b88a5e-12c0-46c6-b83b-edea6d01b3bd": "Marcus Webb",
+    "099a86a1-64b7-4e0d-89f6-d4ddee7ccfb2": "Alex Rivera",
+    "29531caf-9bd7-48ca-ba22-14f73f5afaad": "Dana Ortiz"
   },
   "openTasks": {
-    "89d76fc9-d722-49ee-abf4-75a85df9d093": "Reach out to Jordan",
-    "da87480e-e6fa-42c9-a09f-bfd9d8714b8f": "Follow up with Ben Kim"
+    "6390012b-1bb1-462d-bbcc-f35be224602c": "Reach out to Jordan",
+    "6738d23e-c526-4a59-9bb6-626f2f9b4c47": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "update_person",
+        "kind": "close_task",
+        "taskId": "6738d23e-c526-4a59-9bb6-626f2f9b4c47",
         "person": {
-          "existingId": "b57465e1-638e-4b85-85a2-d219be802f56",
+          "existingId": "145d44cd-8866-418e-be90-e51a16f9cdde",
           "quote": "Benjamin Kim"
         },
-        "set": {
-          "stage": {
-            "value": "chatted",
-            "quote": "call with Benjamin Kim"
-          }
+        "evidence": {
+          "value": "had a call with Ben Kim",
+          "quote": "call with Benjamin Kim"
         }
       },
       {
         "kind": "timeline",
         "person": {
-          "existingId": "b57465e1-638e-4b85-85a2-d219be802f56",
+          "existingId": "145d44cd-8866-418e-be90-e51a16f9cdde",
           "quote": "Benjamin Kim"
         },
         "text": {
-          "value": "Call; discussed Centerview culture",
+          "value": "Talked Centerview culture on call",
           "quote": "call with Benjamin Kim, talked Centerview culture"
         }
-      },
-      {
-        "kind": "new_task",
-        "person": {
-          "existingId": "b57465e1-638e-4b85-85a2-d219be802f56",
-          "quote": "Benjamin Kim"
-        },
-        "taskKind": "thank_you",
-        "label": "Send thank-you to Ben Kim after call",
-        "duePhrase": null
       }
     ]
   }

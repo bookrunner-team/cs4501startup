@@ -5,43 +5,30 @@
   "writtenOn": "2026-11-23",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:45:36.418Z",
+  "recordedAt": "2026-12-01T08:26:02.410Z",
   "people": {
-    "01464c6e-2c1c-4077-9fb1-f171c1000103": "Sarah Chen",
-    "5d136a5c-c672-4d6a-8324-1d26c68cc8bb": "Jordan Lee",
-    "12ad02ec-d82b-46eb-9589-a441710cdd9e": "Priya Shah",
-    "ec16a0bc-34f6-4abf-b88b-2e10c585c117": "Ben Kim",
-    "fd105101-cf9a-47e5-bd91-e5f1f4dcd34d": "Marcus Webb",
-    "1a0a4ff8-5bd9-4845-8e57-e4642a9686e7": "Alex Rivera",
-    "73419384-11c4-4ced-9406-be6c7dbc03d4": "Dana Ortiz"
+    "d5c1dbcf-0060-4ec1-b13a-06f3c59925fe": "Sarah Chen",
+    "033ed62d-e855-4eeb-9f56-5427e4c41d50": "Jordan Lee",
+    "a9f700b5-61d7-45d7-b974-6fa31c8d02cc": "Priya Shah",
+    "41a2b859-547f-4a90-a8ab-183f8a96f6a6": "Ben Kim",
+    "d8a3fa35-9905-4f11-b8c2-ab40de626d26": "Marcus Webb",
+    "82587239-6007-473d-a581-cb9ca2825f4d": "Alex Rivera",
+    "464ede24-c095-4187-b863-1885573df6a4": "Dana Ortiz"
   },
   "openTasks": {
-    "051ea920-778d-4ab4-ae87-b454fb18cd25": "Reach out to Jordan",
-    "0d4dd4a7-4456-4e15-92e8-228ac33cd664": "Follow up with Ben Kim"
+    "d0b7e8eb-05f3-424f-a010-68ece8fc8ba2": "Reach out to Jordan",
+    "cd08c4aa-6108-40cd-8d3d-bc9b26e0ac1e": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "close_task",
-        "taskId": "0d4dd4a7-4456-4e15-92e8-228ac33cd664",
+        "kind": "update_task",
+        "taskId": "cd08c4aa-6108-40cd-8d3d-bc9b26e0ac1e",
         "person": {
-          "existingId": "ec16a0bc-34f6-4abf-b88b-2e10c585c117",
+          "existingId": "41a2b859-547f-4a90-a8ab-183f8a96f6a6",
           "quote": "Ben"
         },
-        "evidence": {
-          "value": "existing follow-up replaced by new timing",
-          "quote": "Ben said ping him after Thanksgiving"
-        }
-      },
-      {
-        "kind": "new_task",
-        "person": {
-          "existingId": "ec16a0bc-34f6-4abf-b88b-2e10c585c117",
-          "quote": "Ben"
-        },
-        "taskKind": "follow_up",
-        "label": "Ping Ben Kim after Thanksgiving",
         "duePhrase": {
           "value": "after Thanksgiving",
           "quote": "after Thanksgiving"

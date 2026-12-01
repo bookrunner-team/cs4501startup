@@ -5,55 +5,55 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:44:40.200Z",
+  "recordedAt": "2026-12-01T08:25:08.538Z",
   "people": {
-    "6b30ddff-07fd-4f2d-bdb8-100adc91c5d3": "Chris Park",
-    "e4389f49-f52c-43a8-9ea1-b7356c72d03e": "Dana",
-    "2090612d-4ee6-42ca-9722-f0939d5fe41f": "Priya Shah",
-    "44dc8fdb-7c5b-48f1-b278-1c9a9abc5691": "Jordan",
-    "2fda8da4-ec98-4519-8311-283e766b06d8": "Marcus Lee",
-    "eb151a7f-9888-42e1-8178-5bfb390a0eaa": "Lauren Wu",
-    "0e8b20c3-9516-4b80-bcbf-4d4145b19ac0": "Ben Adler",
-    "667ef9c2-565f-4895-9db2-b6afc4e46d29": "Kathryn Velloran",
-    "d583b4e7-2225-4aa9-a1c3-b6973c9956d8": "Sam Torres"
+    "8439ba66-2c72-4459-b3dc-86c3e76b650c": "Chris Park",
+    "caa1353b-3829-46da-9355-7d8b9ecc9530": "Dana",
+    "103780c7-c7a8-4de7-b2a2-3b0fe462cac0": "Priya Shah",
+    "ac831224-54f9-4c32-ae21-0d90681397b4": "Jordan",
+    "fca30c20-6a9d-4371-8d4e-3ee17e4fbd51": "Marcus Lee",
+    "169f206f-364b-4858-b991-b31e8aa00238": "Lauren Wu",
+    "a6c025ab-ab69-44dc-a828-7dd3c4456384": "Ben Adler",
+    "56a8ae6e-2ca0-4355-8958-de3b8bc33dfe": "Kathryn Velloran",
+    "b5e38526-8c51-4600-92e2-7eee367465c4": "Sam Torres"
   },
   "openTasks": {
-    "ecca6059-1871-494e-b160-77ecd958950c": "Check in with Lauren",
-    "24cfc8fd-7ece-49dc-bc27-88e6b0e43c34": "Reach out to Jordan (from Priya)",
-    "39889da9-0c66-4573-95f8-c56f89ba6c45": "Email Dana (from Chris)"
+    "94166393-365a-4efe-b3f2-59e0428af04c": "Check in with Lauren",
+    "76a01e80-8a30-4b04-b271-e996a6745288": "Reach out to Jordan (from Priya)",
+    "1ad9f1f5-22b8-47f8-9fe1-4206cb1ab174": "Email Dana (from Chris)"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "timeline",
-        "person": {
-          "existingId": "667ef9c2-565f-4895-9db2-b6afc4e46d29",
-          "quote": "Katherine Velorran at Lazard"
-        },
-        "text": {
-          "value": "Said rx is really busy",
-          "quote": "she said rx is really busy"
-        }
-      },
-      {
         "kind": "update_person",
         "person": {
-          "existingId": "667ef9c2-565f-4895-9db2-b6afc4e46d29",
-          "quote": "Katherine Velorran at Lazard"
+          "existingId": "56a8ae6e-2ca0-4355-8958-de3b8bc33dfe",
+          "quote": "Katherine Velorran"
         },
         "set": {
           "stage": {
             "value": "chatted",
-            "quote": "follow up chat w/ Katherine Velorran at Lazard"
+            "quote": "follow up chat w/ Katherine Velorran"
           }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "56a8ae6e-2ca0-4355-8958-de3b8bc33dfe",
+          "quote": "Katherine Velorran"
+        },
+        "text": {
+          "value": "rx is really busy",
+          "quote": "rx is really busy"
         }
       },
       {
         "kind": "new_task",
         "person": {
-          "existingId": "667ef9c2-565f-4895-9db2-b6afc4e46d29",
-          "quote": "Katherine Velorran at Lazard"
+          "existingId": "56a8ae6e-2ca0-4355-8958-de3b8bc33dfe",
+          "quote": "Katherine Velorran"
         },
         "taskKind": "follow_up",
         "label": "Call again",

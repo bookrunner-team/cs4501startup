@@ -5,22 +5,22 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:44:44.248Z",
+  "recordedAt": "2026-12-01T08:25:12.801Z",
   "people": {
-    "ae9f405f-6c17-4696-ad74-af3b86f83998": "Chris Park",
-    "784e01ba-e813-4999-8334-4b9b705a392d": "Dana",
-    "9daa24f1-2af5-4669-ba1f-1e78830e0b7a": "Priya Shah",
-    "1b279377-6ee2-40fd-9118-3b729087a088": "Jordan",
-    "517f5c1c-de6d-469e-abd1-9856cc4a1803": "Marcus Lee",
-    "60cd33c1-7a45-4e57-ba43-ee04f210659f": "Lauren Wu",
-    "c22b365d-c4e4-445e-838f-51ef3f39252c": "Ben Adler",
-    "b134eb7b-128c-42c8-b632-1b7740781cb8": "Kathryn Velloran",
-    "36f014fb-de34-4e19-82ec-d56d8582fb65": "Sam Torres"
+    "18b3382c-8bd6-4ae6-9418-9ab937a90d2f": "Chris Park",
+    "91f86bd6-543b-4668-a79b-643c17033c01": "Dana",
+    "c947451f-ce83-4078-9959-e3a459cafab7": "Priya Shah",
+    "98e36466-c07c-42fd-86dd-87b6a2c6ef1e": "Jordan",
+    "f76540f4-1367-42ff-8f48-7f17c4318de8": "Marcus Lee",
+    "1c069c19-135e-47e6-b00b-af06f0fbfadd": "Lauren Wu",
+    "9520a75e-4e59-44f6-b80c-776d40ed9b7e": "Ben Adler",
+    "f169fdee-dd58-4641-b931-609af7bb0e5b": "Kathryn Velloran",
+    "cfa503f9-7f56-41b4-b594-a09c38f028a0": "Sam Torres"
   },
   "openTasks": {
-    "e365b968-bd61-4f05-89ee-2f3936a869fb": "Check in with Lauren",
-    "3a9c8890-4ab6-480b-911a-1f4170d8cdc4": "Reach out to Jordan (from Priya)",
-    "1cc3773e-d674-4ef9-a1ae-85f562e5b635": "Email Dana (from Chris)"
+    "25a7d545-ff2e-4e02-89d6-4699dc05d081": "Check in with Lauren",
+    "c103cd43-d490-41c6-ba62-5abcc63f4140": "Reach out to Jordan (from Priya)",
+    "f6e76357-e394-4c87-b43a-dda112ab542c": "Email Dana (from Chris)"
   },
   "response": {
     "verdict": "networking_note",
@@ -40,12 +40,16 @@
           "quote": "HL"
         },
         "group": {
-          "value": "industrails",
+          "value": "industrials",
           "quote": "industrails"
         },
         "city": {
-          "value": "chicago",
+          "value": "Chicago",
           "quote": "chicago"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": ""
         }
       },
       {

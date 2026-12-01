@@ -5,22 +5,22 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:45:07.131Z",
+  "recordedAt": "2026-12-01T08:25:36.137Z",
   "people": {
-    "822d68fe-202f-437b-aa69-9eb3f2a19ee7": "Chris Park",
-    "63d3da15-2145-4188-8b6e-e018acd6041e": "Dana",
-    "1fba0069-5ef8-4006-999f-6312b9da89e2": "Priya Shah",
-    "f303ee12-a2e6-4cdc-9b31-22f6e52de6d9": "Jordan",
-    "5150637d-3dd7-4a41-a208-5bac845a9f93": "Marcus Lee",
-    "b937c8d8-fbea-4d27-9f6c-acc8cfee895f": "Lauren Wu",
-    "7fc04ba9-0cfc-45c2-8129-5d3f1bc0d003": "Ben Adler",
-    "2c246630-455f-4261-af16-49322cf78386": "Kathryn Velloran",
-    "7a34d250-3f9f-406f-8f90-7538cf200a67": "Sam Torres"
+    "dab98036-6b12-43a8-af27-99fcec6fd687": "Chris Park",
+    "f956c94b-eed7-4965-a192-fbd49a3134e5": "Dana",
+    "32b1a1e3-c934-41f8-b36a-f4df2861d2af": "Priya Shah",
+    "ae8d6997-9ea1-46e0-b14b-4eff4c09f839": "Jordan",
+    "57d89d91-74de-497d-9b54-1911fbbf81dd": "Marcus Lee",
+    "7cf72d25-d4b7-4a28-aba9-f85ad9ad2982": "Lauren Wu",
+    "06e76dd9-c7de-4dc1-b65e-e122b2c0ce94": "Ben Adler",
+    "1a33e5d4-9942-4d22-8460-07e6a5a1b95a": "Kathryn Velloran",
+    "8427ddb8-834a-45e0-941a-03a87d5b81d7": "Sam Torres"
   },
   "openTasks": {
-    "617ec01b-2c3e-439d-a92d-4540b2daa0b1": "Check in with Lauren",
-    "7f37ff8b-ae21-4a0a-86a5-d2fe1220684d": "Reach out to Jordan (from Priya)",
-    "d6c38a09-f0d1-4f6a-a1f9-da0b9d61bd81": "Email Dana (from Chris)"
+    "3612f573-7728-4b26-8681-d97e7763d38d": "Check in with Lauren",
+    "2b5118cf-c897-4421-a6c4-2b0d3ae6e513": "Reach out to Jordan (from Priya)",
+    "81740708-4a43-47f3-a114-b55735f8a616": "Email Dana (from Chris)"
   },
   "response": {
     "verdict": "networking_note",
@@ -28,7 +28,7 @@
       {
         "kind": "update_person",
         "person": {
-          "existingId": "5150637d-3dd7-4a41-a208-5bac845a9f93",
+          "existingId": "57d89d91-74de-497d-9b54-1911fbbf81dd",
           "quote": "Marcus Lee"
         },
         "set": {
@@ -40,17 +40,6 @@
             "value": "M&A",
             "quote": "M&A"
           }
-        }
-      },
-      {
-        "kind": "timeline",
-        "person": {
-          "existingId": "5150637d-3dd7-4a41-a208-5bac845a9f93",
-          "quote": "Marcus Lee"
-        },
-        "text": {
-          "value": "Left Evercore, now at Centerview M&A",
-          "quote": "left Evercore, now at Centerview M&A"
         }
       }
     ]

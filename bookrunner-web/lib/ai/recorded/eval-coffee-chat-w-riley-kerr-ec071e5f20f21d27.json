@@ -5,7 +5,7 @@
   "writtenOn": "2026-09-18",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:45:46.853Z",
+  "recordedAt": "2026-12-01T08:26:14.142Z",
   "people": {},
   "openTasks": {},
   "response": {
@@ -18,7 +18,7 @@
           "quote": "Riley Kerr"
         },
         "title": {
-          "value": "Chief of Staff",
+          "value": "chief of staff",
           "quote": "chief of staff"
         },
         "firm": {
@@ -65,7 +65,7 @@
           }
         },
         "taskKind": "follow_up",
-        "label": "Follow up with Riley Kerr",
+        "label": "Follow up with Riley Kerr before apps",
         "duePhrase": {
           "value": "in Jan right before apps",
           "quote": "in Jan right before apps"

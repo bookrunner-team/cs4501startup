@@ -5,26 +5,26 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:50:29.805Z",
+  "recordedAt": "2026-12-01T08:31:20.376Z",
   "people": {},
   "openTasks": {},
   "response": {
     "subject": "Introduction from Sarah Chen",
     "greetingName": "Alex",
     "paragraphs": [
-      "I hope this message finds you well! My name is Jamie, and Sarah Chen kindly suggested I reach out to you — she thought you'd be a great person for me to connect with as I explore opportunities in investment banking.",
-      "I'd love to learn more about your experience in M&A at PJT Partners and hear any advice you might have for someone eager to break into the field. Even 20 minutes of your time would mean a great deal to me.",
-      "Thank you so much for considering it — I look forward to hopefully connecting soon!"
+      "I hope this message finds you well! My name is Jamie, and I'm reaching out because Sarah Chen was kind enough to introduce us — she thought it would be great for us to connect.",
+      "I'm currently exploring opportunities in investment banking, and I'd love to learn more about your experience on the M&A team at PJT Partners. Even 20 minutes of your time would mean a lot to me.",
+      "Would you be open to a brief call at your convenience? I'm happy to work around your schedule."
     ],
-    "signoff": "Best regards,\nJamie",
+    "signoff": "Thank you so much for considering, and I look forward to hopefully connecting soon!",
     "claims": [
       {
-        "text": "Sarah Chen kindly suggested I reach out to you",
+        "text": "Sarah Chen was kind enough to introduce us",
         "evidence": "Sarah intro'd me to Alex Rivera at PJT M&A"
       },
       {
-        "text": "your experience in M&A at PJT Partners",
-        "evidence": "Alex Rivera at PJT M&A"
+        "text": "your experience on the M&A team at PJT Partners",
+        "evidence": "Sarah intro'd me to Alex Rivera at PJT M&A"
       }
     ]
   }

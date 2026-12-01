@@ -5,23 +5,37 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:42:10.384Z",
+  "recordedAt": "2026-12-01T08:22:43.198Z",
   "people": {
-    "284d9e21-d6db-4593-b19d-7054070a5eb6": "Sarah Chen",
-    "49fc2be2-89fa-4600-b006-12db1074af29": "Jordan Lee",
-    "0324cb17-db41-4a0e-b646-0699a345ace4": "Priya Shah",
-    "7b81c7b0-71cb-450f-a2ea-5ef0b6e845eb": "Ben Kim",
-    "f557b369-2d7c-4131-879c-059d6bf2fef4": "Marcus Webb",
-    "69aa4e47-bac6-438a-85d2-c391876da431": "Alex Rivera",
-    "d6e28f05-eb24-43cf-b32f-caab8ddf09ae": "Dana Ortiz",
-    "e2063b17-4c3d-4eb6-831d-e5d9fbfee691": "Alex Shah"
+    "b2ada309-8991-418e-86f4-32b10a2bf5e4": "Sarah Chen",
+    "edfd66e8-0c69-4788-90be-e130a146d5fe": "Jordan Lee",
+    "4e2dabd9-7268-44c4-9dd5-72d32492aa7c": "Priya Shah",
+    "2e3abdc6-0633-4eaf-b0da-9ad61385cb3d": "Ben Kim",
+    "03fb643b-7750-4840-a3a2-d9f7a036513e": "Marcus Webb",
+    "e504aec7-24b9-42ac-bad2-801a843b5fce": "Alex Rivera",
+    "a771cf15-1d73-4692-8106-a729b94c1783": "Dana Ortiz",
+    "bc2932bb-336b-4336-a79d-bb8d15be4c23": "Alex Shah"
   },
   "openTasks": {
-    "44454e67-abe2-4edf-a83d-aa8f3434b457": "Reach out to Jordan",
-    "cc4c8363-b6b9-4c29-bfcd-ab0f230bd015": "Follow up with Ben Kim"
+    "6cc658c7-0e2f-4c1c-abac-3af6257aaf01": "Reach out to Jordan",
+    "fe3443ae-63fe-4b85-bdfc-a731688021cc": "Follow up with Ben Kim"
   },
   "response": {
-    "verdict": "off_topic",
-    "suggestions": []
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Alex",
+            "quote": "Alex"
+          }
+        },
+        "text": {
+          "value": "Said to apply early.",
+          "quote": "Alex said apply early"
+        }
+      }
+    ]
   }
 }

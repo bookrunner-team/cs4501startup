@@ -5,38 +5,27 @@
   "writtenOn": "2026-11-02",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:45:25.157Z",
+  "recordedAt": "2026-12-01T08:25:53.138Z",
   "people": {
-    "881cb3c3-5cec-486c-949f-fab9d37dba6f": "Sarah Chen",
-    "bbffa8ec-529e-4562-8f8a-219220482776": "Jordan Lee",
-    "d9669f9e-15c2-4c83-85b3-50cee6cb964e": "Priya Shah",
-    "3f010705-ee35-422a-b592-d771812cc7a2": "Ben Kim",
-    "950f4beb-8854-4b46-8f80-a69a5e7f11d3": "Marcus Webb",
-    "b70e62d9-ee26-470f-8760-74d6220cd3b4": "Alex Rivera",
-    "bb4286e4-adb2-4680-b6bd-0cd63514dcf1": "Dana Ortiz"
+    "76bcde8b-e193-4e1b-8c07-7896a7457d4e": "Sarah Chen",
+    "7a9f24bf-3444-4f53-a523-deb4532a2975": "Jordan Lee",
+    "13deb3d4-0a38-4a09-9db5-bb1e4e5e9d41": "Priya Shah",
+    "0d9bf791-0003-40c7-8451-8086ae764093": "Ben Kim",
+    "3b397097-44ac-4d42-aeec-196ddb67a628": "Marcus Webb",
+    "1c5b4f4b-0e14-4654-853d-882a6a5149d3": "Alex Rivera",
+    "50ac16eb-0225-4bdd-af63-52e5c64af516": "Dana Ortiz"
   },
   "openTasks": {
-    "c2c797d8-e25b-4c75-ba87-9b64f2926c45": "Reach out to Jordan",
-    "d99ab16f-b1f3-4ad3-aa77-32737edee423": "Follow up with Ben Kim"
+    "4a731e5e-3fbb-489a-86de-5974061e1bf4": "Reach out to Jordan",
+    "0c272d8b-06a0-43c4-9469-bcd1058f356b": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "timeline",
-        "person": {
-          "existingId": "bbffa8ec-529e-4562-8f8a-219220482776",
-          "quote": "Jordan Lee"
-        },
-        "text": {
-          "value": "Added student to the UVA list",
-          "quote": "added me to the UVA list"
-        }
-      },
-      {
         "kind": "update_person",
         "person": {
-          "existingId": "bbffa8ec-529e-4562-8f8a-219220482776",
+          "existingId": "7a9f24bf-3444-4f53-a523-deb4532a2975",
           "quote": "Jordan Lee"
         },
         "set": {
@@ -44,6 +33,17 @@
             "value": "chatted",
             "quote": "talked to Jordan Lee"
           }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "7a9f24bf-3444-4f53-a523-deb4532a2975",
+          "quote": "Jordan Lee"
+        },
+        "text": {
+          "value": "Added student to the UVA list",
+          "quote": "added me to the UVA list"
         }
       }
     ]

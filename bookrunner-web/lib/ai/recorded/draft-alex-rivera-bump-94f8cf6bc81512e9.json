@@ -5,20 +5,20 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:50:25.210Z",
+  "recordedAt": "2026-12-01T08:31:15.885Z",
   "people": {},
   "openTasks": {},
   "response": {
     "subject": "Following Up",
     "greetingName": "Alex",
     "paragraphs": [
-      "I wanted to follow up on my previous message in case it got buried. I know analyst life in M&A can get hectic, so I completely understand if timing has been tough.",
-      "I'm still very eager to learn about your experience at PJT Partners and hear any advice you might have for someone looking to break into investment banking. Even a brief call would mean a lot."
+      "I wanted to follow up on my previous message in case it got buried. I know things can get hectic on the desk, so I completely understand if you haven't had a chance to respond.",
+      "I'm still very interested in learning more about your experience in M&A at PJT Partners and would love to find even 20 minutes to connect at your convenience."
     ],
-    "signoff": "Thank you so much for your time, and I hope to connect soon.",
+    "signoff": "Thank you so much for your time, and I hope to hear from you soon.",
     "claims": [
       {
-        "text": "your experience at PJT Partners",
+        "text": "your experience in M&A at PJT Partners",
         "evidence": "Alex Rivera (Analyst, M&A, PJT Partners)"
       }
     ]

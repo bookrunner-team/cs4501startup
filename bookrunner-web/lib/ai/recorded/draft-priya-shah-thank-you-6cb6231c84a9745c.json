@@ -5,21 +5,21 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:49:52.532Z",
+  "recordedAt": "2026-12-01T08:30:40.272Z",
   "people": {},
   "openTasks": {},
   "response": {
     "subject": "Thank you, Priya!",
     "greetingName": "Priya",
     "paragraphs": [
-      "Thank you so much for taking the time to speak with me — I really appreciated it.",
-      "Learning about your work in TMT, and semiconductors coverage in particular, was genuinely fascinating. It's given me a lot to think about as I explore investment banking.",
-      "Thanks again for your generosity with your time. I hope to stay in touch!"
+      "Thank you so much for taking the time to speak with me — I really appreciated it!",
+      "I especially enjoyed hearing about your work in TMT and your focus on semiconductors coverage. It gave me a lot to think about as I continue exploring investment banking.",
+      "Thanks again for being so generous with your time. I hope to stay in touch!"
     ],
     "signoff": "Best,",
     "claims": [
       {
-        "text": "your work in TMT, and semiconductors coverage in particular",
+        "text": "your work in TMT and your focus on semiconductors coverage",
         "evidence": "she likes semis coverage"
       }
     ]

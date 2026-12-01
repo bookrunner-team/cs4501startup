@@ -5,19 +5,19 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:42:09.162Z",
+  "recordedAt": "2026-12-01T08:22:36.024Z",
   "people": {
-    "5c4c5e44-f0b0-4d20-99ee-e7f31dbe6641": "Sarah Chen",
-    "3f90ff55-be60-4c3d-aa7d-5be4580bbeaf": "Jordan Lee",
-    "b1edc79a-5713-43f0-b177-ee70395be4c8": "Priya Shah",
-    "eb425511-7446-49fc-ace4-ba72a1ea63e5": "Ben Kim",
-    "31964f08-bc36-48bf-8437-b8f635def64f": "Marcus Webb",
-    "5c02a84d-2087-4457-b831-5f791721a10b": "Alex Rivera",
-    "b69fb07e-56d9-4dd2-b185-b981533aa0e3": "Dana Ortiz"
+    "4861c329-c5b9-4f95-9f12-9f3e11c08b4d": "Sarah Chen",
+    "50e83621-7ee5-4c2b-a8a0-d46bd67dfd58": "Jordan Lee",
+    "5326a920-32f4-44c0-860e-891a87c2ef86": "Priya Shah",
+    "7fa39c52-4fce-49d1-a80b-ae4b45e78ce7": "Ben Kim",
+    "9ba5460b-14c8-4fb3-a30c-fc5b69052a7c": "Marcus Webb",
+    "5e7822f1-89d9-44a1-acb7-91faac81ed0c": "Alex Rivera",
+    "df641684-f130-4ba1-8f85-3dd72710fd74": "Dana Ortiz"
   },
   "openTasks": {
-    "4ae55e7a-91e6-455d-9435-9a290aeaec4b": "Reach out to Jordan",
-    "71f2c5dc-02bd-423f-9e11-f4ed49076d41": "Follow up with Ben Kim"
+    "f7b4eb07-30c1-49a6-8995-69c2c63251d4": "Reach out to Jordan",
+    "cf140c16-cd8f-4bff-804e-9f08bbe129cb": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -25,7 +25,7 @@
       {
         "kind": "update_person",
         "person": {
-          "existingId": "5c4c5e44-f0b0-4d20-99ee-e7f31dbe6641",
+          "existingId": "4861c329-c5b9-4f95-9f12-9f3e11c08b4d",
           "quote": "Sarah"
         },
         "set": {
@@ -38,13 +38,23 @@
       {
         "kind": "timeline",
         "person": {
-          "existingId": "5c4c5e44-f0b0-4d20-99ee-e7f31dbe6641",
+          "existingId": "4861c329-c5b9-4f95-9f12-9f3e11c08b4d",
           "quote": "Sarah"
         },
         "text": {
-          "value": "Call; mentioned interest in RX",
-          "quote": "call w/ Sarah, thinking about RX"
+          "value": "Thinking about RX",
+          "quote": "thinking about RX"
         }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "4861c329-c5b9-4f95-9f12-9f3e11c08b4d",
+          "quote": "Sarah"
+        },
+        "taskKind": "thank_you",
+        "label": "Send thank you to Sarah Chen",
+        "duePhrase": null
       }
     ]
   }

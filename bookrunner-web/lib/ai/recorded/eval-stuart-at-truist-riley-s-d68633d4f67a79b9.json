@@ -5,16 +5,16 @@
   "writtenOn": "2026-09-25",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:46:04.868Z",
+  "recordedAt": "2026-12-01T08:26:32.674Z",
   "people": {
-    "0503b111-26e5-4485-af29-7a742043f1b5": "Riley Kerr",
-    "b595b57c-1624-4118-9de8-57a8446730fe": "Teddy Brandt",
-    "4bfa4bbc-fc81-4527-b7b0-f4c5f6f57144": "James Holt"
+    "ea89b090-6faa-4c61-b532-18474a418564": "Riley Kerr",
+    "ce5d3e70-0233-4a62-829f-ffed484d8ae8": "Teddy Brandt",
+    "a6f286dd-d97f-445d-92d4-7a540f898fbb": "James Holt"
   },
   "openTasks": {
-    "f814bad8-4b5a-4de9-8c00-9e8b180e5bab": "Follow up with Riley Kerr",
-    "8f7c8c8c-c89a-4bb4-8031-9b8b135fa1f5": "Call again with Teddy Brandt",
-    "42ced0db-3a49-4d0f-adf2-87fb3e7099f2": "Send thank you to James Holt"
+    "596c8051-5559-47c4-aec8-090218869c9d": "Follow up with Riley Kerr before apps",
+    "19d97dd1-e70d-423e-b107-9bf10399e4cf": "Call again with Teddy Brandt",
+    "2df9becf-3802-4a78-b847-f798dc7ff5c5": "Reach out to James Holt following intro from Theodore"
   },
   "response": {
     "verdict": "networking_note",

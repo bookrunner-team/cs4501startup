@@ -5,22 +5,22 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:45:10.934Z",
+  "recordedAt": "2026-12-01T08:25:39.747Z",
   "people": {
-    "33eeacab-82b2-473a-b5df-6dd0c995c5e6": "Chris Park",
-    "a6e9cba3-3f2e-4a1a-972c-645bbcdf852d": "Dana",
-    "38bcd06c-3089-452c-87ad-f063e7c43256": "Priya Shah",
-    "3b033c39-4466-407a-94ab-f11c49e5abeb": "Jordan",
-    "8dae6de1-0d0b-4136-b443-b53b5f0c84ee": "Marcus Lee",
-    "89cd27f0-2150-4b39-a107-7804a5d9b309": "Lauren Wu",
-    "1c053f84-7f89-41e7-84fa-05a67a57a520": "Ben Adler",
-    "e976b26a-0109-47fc-b638-a09206c6956a": "Kathryn Velloran",
-    "16714c68-6f6d-4d54-9fe4-45fc8786d545": "Sam Torres"
+    "f49eb423-6a51-46dc-a003-b1fcb8d17272": "Chris Park",
+    "5d333434-01fd-465b-a986-93a87caa8eee": "Dana",
+    "785a9e43-904d-4e45-ae50-48b5185377ae": "Priya Shah",
+    "3176d54f-e918-41fb-9132-2f3355be09b5": "Jordan",
+    "eb055daa-057e-48cd-b6ea-3cb097f27938": "Marcus Lee",
+    "356b29e4-6d70-48dd-b607-f7cc2937a4e0": "Lauren Wu",
+    "eec15e45-5ba0-46b4-9c61-294d251897ae": "Ben Adler",
+    "1e8221af-ee03-4202-a2d1-f301b67372d2": "Kathryn Velloran",
+    "93b2ac68-a3e1-403b-814b-4d17e01fc402": "Sam Torres"
   },
   "openTasks": {
-    "91bec1df-6b56-4a31-8e06-8b2b014d6521": "Check in with Lauren",
-    "b8ef2e84-555b-4c46-aca8-63989ae853cc": "Reach out to Jordan (from Priya)",
-    "b6135d04-ca1f-400e-a772-b22e8a0baf37": "Email Dana (from Chris)"
+    "1c0e662a-8a50-44c9-840c-4a36213513c4": "Check in with Lauren",
+    "38f39665-fc55-4b0f-8d8f-ae40413e44d8": "Reach out to Jordan (from Priya)",
+    "220d71d6-108a-4c4f-ad93-f728be719db1": "Email Dana (from Chris)"
   },
   "response": {
     "verdict": "networking_note",
@@ -32,7 +32,7 @@
           "quote": "Grace Kim"
         },
         "title": {
-          "value": "Associate",
+          "value": "associate",
           "quote": "associate"
         },
         "firm": {

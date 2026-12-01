@@ -5,34 +5,29 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:49:25.806Z",
+  "recordedAt": "2026-12-01T08:30:14.054Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "subject": "Following Up – Resume Submission",
+    "subject": "Following Up – Resume & Analyst Role",
     "greetingName": "Sarah",
     "paragraphs": [
-      "I wanted to follow up on our conversation from October 14th and make sure my resume reached you ahead of Friday's deadline.",
-      "I remain very excited about the opportunity to join Evercore's M&A group, and I appreciate you taking the time to speak with me and share that the team is looking to bring on two analysts. I also wanted to thank you for the introduction to Alex Rivera at PJT — that was incredibly kind of you.",
-      "Please let me know if there's anything else you need from me. I'd love to stay in touch and hope to have the chance to contribute to the team."
+      "I wanted to follow up on our conversation from October 14th and make sure my resume didn't slip through the cracks. I sent it over as you suggested, and I'm still very excited about the two analyst openings in the M&A group at Evercore.",
+      "I also really appreciated you introducing me to Alex Rivera at PJT — that was incredibly kind of you. Please let me know if there's anything else you need from me or if there's a good time to reconnect."
     ],
-    "signoff": "Best regards",
+    "signoff": "Thank you again for your time and generosity, Sarah. I hope to hear from you soon.",
     "claims": [
       {
         "text": "our conversation from October 14th",
-        "evidence": "call w/ Sarah Chen at Evercore M&A via Jordan [N1 2026-10-14]"
+        "evidence": "[N1 2026-10-14] call w/ Sarah Chen at Evercore M&A"
       },
       {
-        "text": "Friday's deadline",
-        "evidence": "send my resume by Friday [N1 2026-10-14]"
+        "text": "two analyst openings in the M&A group at Evercore",
+        "evidence": "she said the group is hiring two analysts"
       },
       {
-        "text": "the team is looking to bring on two analysts",
-        "evidence": "she said the group is hiring two analysts [N1 2026-10-14]"
-      },
-      {
-        "text": "introduction to Alex Rivera at PJT",
-        "evidence": "Sarah intro'd me to Alex Rivera at PJT M&A [N2 2026-10-15]"
+        "text": "introducing me to Alex Rivera at PJT",
+        "evidence": "[N2 2026-10-15] Sarah intro'd me to Alex Rivera at PJT M&A"
       }
     ]
   }

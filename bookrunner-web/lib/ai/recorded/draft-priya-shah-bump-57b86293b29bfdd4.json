@@ -5,24 +5,25 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:49:56.419Z",
+  "recordedAt": "2026-12-01T08:30:44.361Z",
   "people": {},
   "openTasks": {},
   "response": {
     "subject": "Following Up",
     "greetingName": "Priya",
     "paragraphs": [
-      "I wanted to follow up on my email from last week in case it got buried. I'd love to connect and hear about your experience on the TMT desk at Goldman, particularly around semiconductors coverage.",
-      "Even a quick 20-minute call would mean a lot to me as I explore investment banking. Please let me know if you have any availability in the coming weeks."
+      "I wanted to follow up on my email from last week — I know things get busy, so I completely understand if it slipped through the cracks.",
+      "I'm still very eager to learn more about your experience in TMT at Goldman, particularly on the semiconductors side. Even a brief chat would mean a lot to me.",
+      "Please let me know if there's a time that works for you — I'm happy to work around your schedule. Thanks so much for considering it!"
     ],
-    "signoff": "Thanks so much,",
+    "signoff": "Best,",
     "claims": [
       {
-        "text": "TMT desk at Goldman",
+        "text": "your experience in TMT at Goldman",
         "evidence": "Analyst, TMT, Goldman Sachs"
       },
       {
-        "text": "particularly around semiconductors coverage",
+        "text": "particularly on the semiconductors side",
         "evidence": "she likes semis coverage"
       }
     ]

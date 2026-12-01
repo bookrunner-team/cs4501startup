@@ -5,22 +5,22 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:44:28.363Z",
+  "recordedAt": "2026-12-01T08:24:56.777Z",
   "people": {
-    "11c37d3b-02b2-4aa4-a451-f4b3a9b38553": "Chris Park",
-    "72e62009-fea8-4653-b79c-debff50da629": "Dana",
-    "bed8b3ba-85fb-4d5c-a4e2-df1ceb25fb46": "Priya Shah",
-    "839a3741-b7bb-4504-914c-ccbfac03cc89": "Jordan",
-    "7cc009f1-ded8-4536-90db-665cf5ccca61": "Marcus Lee",
-    "de7b4e48-84c5-4478-911d-3730913bf1e9": "Lauren Wu",
-    "9867891c-3df2-444b-beb9-2bc8ad1007ce": "Ben Adler",
-    "6eeae388-4d8f-41be-adb2-659d0cf0b594": "Kathryn Velloran",
-    "47c5a109-e99b-4dba-8119-e44da8f38b4f": "Sam Torres"
+    "0d59325c-624e-4523-92bd-de9dc883b3a6": "Chris Park",
+    "2909a885-ac24-4685-9cb9-a7f0455506bd": "Dana",
+    "63e55043-91d0-48b3-a894-202b533363e1": "Priya Shah",
+    "97003f96-e68f-4233-8b23-765b4e27ec85": "Jordan",
+    "72932b88-0cbe-427c-b001-ef91d9fc2859": "Marcus Lee",
+    "b58d1562-837d-4294-932b-b105bb2f9ff4": "Lauren Wu",
+    "4454d23f-4450-4dc4-aa24-7bd9b6d7c402": "Ben Adler",
+    "d36f8cf5-3234-4c66-8bb7-cb4a21ecbba9": "Kathryn Velloran",
+    "d88481f2-102d-4e59-b8d1-739387f8af71": "Sam Torres"
   },
   "openTasks": {
-    "3d990071-4757-4309-a51a-4884b9acd2e9": "Check in with Lauren",
-    "54ad1c2d-3d9b-487a-8482-c2d01fffb5ae": "Reach out to Jordan (from Priya)",
-    "a052a86d-2a7d-4602-9711-51f306071002": "Email Dana (from Chris)"
+    "2df83284-f944-4883-bca2-4246d0ceb9dd": "Check in with Lauren",
+    "33f4fb24-df9d-4b26-b2a0-c586cc8916df": "Reach out to Jordan (from Priya)",
+    "839eb373-b588-495e-a7ec-00ac21fa4fe2": "Email Dana (from Chris)"
   },
   "response": {
     "verdict": "networking_note",
@@ -30,6 +30,10 @@
         "name": {
           "value": "Sophia Martin",
           "quote": "Sophia Martin"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
         },
         "firm": {
           "value": "Moelis",
@@ -68,7 +72,7 @@
           }
         },
         "taskKind": "chat",
-        "label": "Next coffee chat",
+        "label": "Coffee with Sophia",
         "duePhrase": {
           "value": "nov 31",
           "quote": "nov 31"

@@ -5,22 +5,22 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:43:32.367Z",
+  "recordedAt": "2026-12-01T08:24:04.698Z",
   "people": {
-    "0e786a42-3498-4325-81c7-b0126ec4fa7d": "Chris Park",
-    "93de7f66-9948-4a4b-9aa5-96a5df6aa27d": "Dana",
-    "38436d00-4256-4a94-b4ae-62abeb5a0ab5": "Priya Shah",
-    "beb214ee-22f8-4b24-b5cc-a6faa69e7b7c": "Jordan",
-    "9d52ae7b-41ac-4ccf-971c-5b62671eb8b0": "Marcus Lee",
-    "ba44c418-15ca-4554-87fb-134af3f9ec70": "Lauren Wu",
-    "ddf0fcfd-e0ab-49e4-80e5-0f9f45ed8b6b": "Ben Adler",
-    "b614dc04-f6ec-4de7-a651-536cd4c21506": "Kathryn Velloran",
-    "5b88b1c1-157d-4c56-b8e3-e82cecf6a101": "Sam Torres"
+    "841b838c-04ea-41e7-b2d5-8191995c91b7": "Chris Park",
+    "05c8c9c8-4cc5-4987-94ea-7a98626d5a2c": "Dana",
+    "9d3d61a6-398a-455d-a455-ba9a8b7ead80": "Priya Shah",
+    "9bc54027-5fca-4fc8-b551-0b41e23cb021": "Jordan",
+    "7a43db16-1843-4572-85fe-cb7e7d41a7da": "Marcus Lee",
+    "7b44939c-fef1-4f98-bf9f-759fac57f644": "Lauren Wu",
+    "45fe55d0-fca7-48d5-9d79-e60c0f915db9": "Ben Adler",
+    "cd790168-b949-44f7-9469-91b1f6db02b3": "Kathryn Velloran",
+    "dd52f9f5-1403-4f36-989c-82fb1dd93f6a": "Sam Torres"
   },
   "openTasks": {
-    "8b569bcc-9ba9-4da3-8506-2aa5d0a2aec3": "Check in with Lauren",
-    "79f36c61-835c-4add-ac64-5a9231d5145b": "Reach out to Jordan (from Priya)",
-    "ebfe98a0-d471-4b7d-a126-51e20abd3c3a": "Email Dana (from Chris)"
+    "57ccb87b-278a-407e-90b0-672edba0d281": "Check in with Lauren",
+    "a4482e62-7941-4aa9-9b9c-06d4330344a1": "Reach out to Jordan (from Priya)",
+    "873754e5-16af-4f6d-8cea-ea27b717773d": "Email Dana (from Chris)"
   },
   "response": {
     "verdict": "networking_note",
@@ -44,7 +44,7 @@
           "quote": "natural resources"
         },
         "city": {
-          "value": "houston",
+          "value": "Houston",
           "quote": "houston"
         }
       },
@@ -60,7 +60,11 @@
         },
         "group": {
           "value": "rx",
-          "quote": "GS rx"
+          "quote": "rx"
+        },
+        "stage": {
+          "value": "to_reach",
+          "quote": "reach out to him next week"
         }
       },
       {
@@ -78,7 +82,7 @@
           }
         },
         "evidence": {
-          "value": "Hannah introduced Raj Mehta",
+          "value": "Hannah Cole introduced student to Raj Mehta",
           "quote": "her friend Raj Mehta"
         }
       },

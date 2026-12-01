@@ -5,19 +5,19 @@
   "writtenOn": "2026-10-21",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:43:08.778Z",
+  "recordedAt": "2026-12-01T08:23:40.722Z",
   "people": {
-    "74858547-cdd6-4ac7-84da-6e0a06ad1109": "Sarah Chen",
-    "dd6abf49-7ac5-455a-a374-da950cda530c": "Jordan Lee",
-    "dc1b91a6-fcbd-4b6d-b7c3-b72b02b1664f": "Priya Shah",
-    "0652bca9-8343-49ec-96e1-4bc133c53c9b": "Ben Kim",
-    "e19bcdc8-9e86-44ba-a251-9fa3c7787618": "Marcus Webb",
-    "e09fb0f7-f345-4506-a4c8-376f133bb4a1": "Alex Rivera",
-    "7fd496f7-9597-4bd9-b955-c77a88ae0929": "Dana Ortiz"
+    "cfbcc2ea-1bc4-4e2d-bab6-97fff106da7c": "Sarah Chen",
+    "6fe9cb54-2647-4249-b4af-1171b45cd9fc": "Jordan Lee",
+    "a5325c9a-aa3f-4e3b-a975-257fb5a10188": "Priya Shah",
+    "d7ac6672-780e-492e-a72e-d6e307bbd8b8": "Ben Kim",
+    "3e981986-f0b3-4aad-ab87-f4c1bddb3580": "Marcus Webb",
+    "8f293aaa-ef59-41f1-ad36-7e0fb7ef4878": "Alex Rivera",
+    "14f1aa14-c684-4f3c-ab43-8c26f723a37d": "Dana Ortiz"
   },
   "openTasks": {
-    "525cf878-1ce7-4107-94d7-f8e9529b59e7": "Reach out to Jordan",
-    "231e1d56-bd0d-439e-a7f8-f4c508bd3471": "Follow up with Ben Kim"
+    "0f21f351-fb6d-410c-8e52-7e282504201f": "Reach out to Jordan",
+    "e8305960-f6f2-4b74-885b-63c7af2959e6": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -25,17 +25,27 @@
       {
         "kind": "new_intro",
         "from": {
-          "existingId": "7fd496f7-9597-4bd9-b955-c77a88ae0929",
+          "existingId": "14f1aa14-c684-4f3c-ab43-8c26f723a37d",
           "quote": "Dana"
         },
         "to": {
-          "existingId": "dc1b91a6-fcbd-4b6d-b7c3-b72b02b1664f",
+          "existingId": "a5325c9a-aa3f-4e3b-a975-257fb5a10188",
           "quote": "Priya Shah"
         },
         "evidence": {
-          "value": "Priya Shah introduced via Dana",
+          "value": "Dana introduced student to Priya Shah",
           "quote": "Priya Shah, via Dana"
         }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "a5325c9a-aa3f-4e3b-a975-257fb5a10188",
+          "quote": "Priya Shah"
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to Priya Shah",
+        "duePhrase": null
       }
     ]
   }

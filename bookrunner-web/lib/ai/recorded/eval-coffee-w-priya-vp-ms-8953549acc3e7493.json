@@ -5,14 +5,15 @@
   "writtenOn": "2026-10-22",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:48:37.058Z",
+  "recordedAt": "2026-12-01T08:29:21.629Z",
   "people": {
-    "aaa4c22c-041b-4de3-882e-46e203978044": "Chris",
-    "30d14061-9ab0-47fb-9968-a23adb3aa130": "Dana"
+    "25f61a5b-8246-493e-a8ba-688c82a37020": "Chris",
+    "32133476-7a71-47aa-a1af-35314cb3839c": "Dana"
   },
   "openTasks": {
-    "d82cd5b2-200e-41df-aa08-c084c3db6f2b": "Follow up with Chris",
-    "9bec817d-fbfd-418a-a340-7d3b9337c733": "Email Dana (associate at GS FIG NY)"
+    "801941c9-9c8a-4cf3-9a73-5634f170d5db": "Thank you sent",
+    "35ce506e-137e-4be6-941c-e33ded2e7be6": "Follow up with Chris",
+    "adf9aecb-bc09-45c3-94ab-231439a04d5f": "Email Dana"
   },
   "response": {
     "verdict": "networking_note",
@@ -49,21 +50,8 @@
           }
         },
         "text": {
-          "value": "Grew up in Richmond too.",
+          "value": "grew up in Richmond too",
           "quote": "grew up in Richmond too"
-        }
-      },
-      {
-        "kind": "timeline",
-        "person": {
-          "newName": {
-            "value": "Priya",
-            "quote": "Priya"
-          }
-        },
-        "text": {
-          "value": "Her analyst Jordan runs the UVA recruiting list.",
-          "quote": "her analyst Jordan runs the UVA recruiting list"
         }
       },
       {
@@ -75,7 +63,7 @@
           }
         },
         "taskKind": "thank_you",
-        "label": "Thank you sent to Priya after coffee chat",
+        "label": "Thank you sent",
         "duePhrase": null
       },
       {
@@ -85,7 +73,7 @@
           "quote": "Jordan"
         },
         "title": {
-          "value": "Analyst",
+          "value": "analyst",
           "quote": "analyst"
         },
         "firm": {
@@ -94,7 +82,7 @@
         },
         "group": {
           "value": "M&A",
-          "quote": "MS M&A"
+          "quote": "M&A"
         },
         "stage": {
           "value": "to_reach",
@@ -110,7 +98,7 @@
           }
         },
         "text": {
-          "value": "Runs the UVA recruiting list.",
+          "value": "runs the UVA recruiting list",
           "quote": "runs the UVA recruiting list"
         }
       },
@@ -129,8 +117,8 @@
           }
         },
         "evidence": {
-          "value": "Priya mentioned her analyst Jordan.",
-          "quote": "her analyst Jordan runs the UVA recruiting list"
+          "value": "her analyst Jordan",
+          "quote": "her analyst Jordan"
         }
       },
       {
@@ -142,7 +130,7 @@
           }
         },
         "taskKind": "reach_out",
-        "label": "Reach out to Jordan about UVA recruiting list",
+        "label": "Reach out to Jordan",
         "duePhrase": {
           "value": "next week",
           "quote": "next week"

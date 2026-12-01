@@ -5,37 +5,37 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:50:18.026Z",
+  "recordedAt": "2026-12-01T08:31:07.921Z",
   "people": {},
   "openTasks": {},
   "response": {
     "points": [
       {
         "text": "Ben Kim works as an Analyst in M&A at Centerview Partners.",
-        "evidence": "coffee w/ Ben Kim, Centerview M&A",
+        "evidence": "\"Ben Kim, Centerview M&A\"",
         "note": "N1"
       },
       {
-        "text": "Ben Kim was staffed on a healthcare deal.",
-        "evidence": "talked about the healthcare deal he staffed",
+        "text": "Ben Kim was staffed on a healthcare deal, which came up during your previous conversation.",
+        "evidence": "\"talked about the healthcare deal he staffed\"",
         "note": "N1"
       },
       {
-        "text": "Ben Kim relocated from Chicago.",
-        "evidence": "his move from Chicago",
+        "text": "Ben Kim relocated from Chicago at some point.",
+        "evidence": "\"his move from Chicago\"",
         "note": "N1"
       },
       {
-        "text": "You had a coffee chat with Ben on 2026-10-21 and planned to follow up in two weeks.",
-        "evidence": "follow up in 2 wks",
+        "text": "You had coffee with Ben Kim on 2026-10-21 and planned to follow up within two weeks.",
+        "evidence": "\"coffee w/ Ben Kim, Centerview M&A... follow up in 2 wks\"",
         "note": "N1"
       }
     ],
     "askAbout": [
       "How has the healthcare deal you were staffed on progressed since we last spoke?",
-      "What was the most challenging part of transitioning from Chicago to your current role at Centerview?",
-      "What does the day-to-day look like for an M&A Analyst at Centerview, especially on live deals?",
-      "Are there particular sectors beyond healthcare that Centerview's M&A team is focused on right now?"
+      "What drew you to Centerview's M&A group specifically after making the move from Chicago?",
+      "What does the deal flow or day-to-day look like for an Analyst in Centerview's M&A group right now?",
+      "Are there particular sectors or deal types you've been focusing on most recently?"
     ]
   }
 }

@@ -5,7 +5,7 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:49:35.788Z",
+  "recordedAt": "2026-12-01T08:30:23.609Z",
   "people": {},
   "openTasks": {},
   "response": {
@@ -21,7 +21,7 @@
         "note": "N1"
       },
       {
-        "text": "Sarah mentioned the group is hiring two analysts and asked you to send your resume by Friday.",
+        "text": "Sarah mentioned her group is hiring two analysts and asked you to send your resume by Friday.",
         "evidence": "\"she said the group is hiring two analysts and to send my resume by Friday\"",
         "note": "N1"
       },
@@ -32,10 +32,10 @@
       }
     ],
     "askAbout": [
-      "What has your experience been like working in Evercore's M&A group as an analyst?",
-      "What qualities are most important to your team when evaluating candidates for the two open analyst roles?",
-      "How did you find your way into M&A advisory, and is there anything you wish you had known before joining Evercore?",
-      "What does the deal flow and day-to-day work look like for analysts in your group right now?"
+      "What does the analyst recruiting timeline look like for the two open roles in the M&A group?",
+      "What has your experience as an analyst at Evercore M&A been like, and what types of deals does the group focus on?",
+      "What qualities or experiences stand out to you in the candidates you've seen go through this process?",
+      "How did your own path lead you to Evercore M&A?"
     ]
   }
 }

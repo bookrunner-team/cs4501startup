@@ -5,12 +5,12 @@
   "writtenOn": "2026-09-22",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:45:52.647Z",
+  "recordedAt": "2026-12-01T08:26:18.843Z",
   "people": {
-    "0503b111-26e5-4485-af29-7a742043f1b5": "Riley Kerr"
+    "ea89b090-6faa-4c61-b532-18474a418564": "Riley Kerr"
   },
   "openTasks": {
-    "f814bad8-4b5a-4de9-8c00-9e8b180e5bab": "Follow up with Riley Kerr"
+    "596c8051-5559-47c4-aec8-090218869c9d": "Follow up with Riley Kerr before apps"
   },
   "response": {
     "verdict": "networking_note",
@@ -35,19 +35,6 @@
         }
       },
       {
-        "kind": "timeline",
-        "person": {
-          "newName": {
-            "value": "Teddy Brandt",
-            "quote": "Teddy Brandt"
-          }
-        },
-        "text": {
-          "value": "Went to Gonzaga",
-          "quote": "gonzaga"
-        }
-      },
-      {
         "kind": "new_task",
         "person": {
           "newName": {
@@ -59,7 +46,7 @@
         "label": "Call again with Teddy Brandt",
         "duePhrase": {
           "value": "9/24",
-          "quote": "call again 9/24"
+          "quote": "9/24"
         }
       },
       {
@@ -71,8 +58,8 @@
           }
         },
         "text": {
-          "value": "Might intro me to his MD",
-          "quote": "he might intro me to his MD"
+          "value": "Went to Gonzaga; may intro student to his MD",
+          "quote": "gonzaga. call again 9/24, he might intro me to his MD"
         }
       }
     ]

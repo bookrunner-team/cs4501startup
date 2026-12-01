@@ -5,29 +5,29 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:49:44.959Z",
+  "recordedAt": "2026-12-01T08:30:32.586Z",
   "people": {},
   "openTasks": {},
   "response": {
     "subject": "Following Up",
     "greetingName": "Jordan",
     "paragraphs": [
-      "I wanted to follow up on our conversation from the info session on October 2nd — I really appreciated you taking the time to chat and offering to introduce me to Sarah and Priya.",
-      "I'm still very interested in learning more about the restructuring group at Lazard, and I'd be grateful if that introduction is still something you'd be open to. No pressure at all — I just wanted to stay on your radar.",
-      "Thanks again for your generosity, and I hope things are going well!"
+      "I wanted to follow up on our conversation at the Lazard info session on October 2nd — I really appreciated you taking the time to chat with me.",
+      "I know things get busy, so no pressure at all, but I wanted to check in on the introductions to Sarah and Priya you kindly offered. I'd love to connect with them when the timing works for everyone.",
+      "Thanks again for your generosity — it meant a lot, and I'm excited about the possibility of learning more about the RX group at Lazard."
     ],
-    "signoff": "Best regards,",
+    "signoff": "Best",
     "claims": [
       {
-        "text": "our conversation from the info session on October 2nd",
+        "text": "our conversation at the Lazard info session on October 2nd",
         "evidence": "[N1 2026-10-02] met at the info session"
       },
       {
-        "text": "offering to introduce me to Sarah and Priya",
+        "text": "the introductions to Sarah and Priya you kindly offered",
         "evidence": "offered to intro me to Sarah and Priya"
       },
       {
-        "text": "the restructuring group at Lazard",
+        "text": "the RX group at Lazard",
         "evidence": "Jordan Lee, Lazard RX"
       }
     ]

@@ -5,26 +5,30 @@
   "writtenOn": "prompt",
   "source": "recorded",
   "model": "claude-sonnet-4-6",
-  "recordedAt": "2026-12-01T06:49:29.778Z",
+  "recordedAt": "2026-12-01T08:30:18.443Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "subject": "Introduction via Jordan Lee",
+    "subject": "Introduction from Jordan Lee",
     "greetingName": "Sarah",
     "paragraphs": [
-      "Jordan Lee suggested I reach out to you directly — I'm very grateful for the introduction.",
-      "I understand your group is currently hiring two analysts, and I'd love to be considered. Please find my resume attached; I want to make sure it reaches you by Friday as you requested.",
-      "I'd welcome any chance to learn more about your work in M&A at Evercore. Thank you so much for your time and consideration."
+      "I hope this note finds you well. Jordan Lee suggested I reach out to you directly, and I wanted to introduce myself and express my strong interest in Evercore's M&A group.",
+      "I understand your group is currently hiring two analysts, and I'd love to be considered. I've attached my resume as you requested — please let me know if there's anything else you'd like from me before Friday's deadline.",
+      "Thank you so much for taking the time, and I look forward to hopefully connecting soon."
     ],
-    "signoff": "Best regards,",
+    "signoff": "Best regards",
     "claims": [
       {
-        "text": "your group is currently hiring two analysts",
-        "evidence": "she said the group is hiring two analysts"
+        "text": "Jordan Lee suggested I reach out to you directly",
+        "evidence": "[N1 2026-10-14] call w/ Sarah Chen at Evercore M&A via Jordan"
       },
       {
-        "text": "I want to make sure it reaches you by Friday as you requested",
-        "evidence": "to send my resume by Friday"
+        "text": "your group is currently hiring two analysts",
+        "evidence": "[N1 2026-10-14] she said the group is hiring two analysts"
+      },
+      {
+        "text": "before Friday's deadline",
+        "evidence": "[N1 2026-10-14] to send my resume by Friday"
       }
     ]
   }
