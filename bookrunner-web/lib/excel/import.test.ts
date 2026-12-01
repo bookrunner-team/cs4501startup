@@ -208,5 +208,25 @@ describe("parseWorkbook", () => {
     ]);
   });
 
+  it("[manual] keeps contacts with the same name at different firms", async () => {
+    const csv = [
+      "Name,Firm",
+      "Alex Rivera,Evercore",
+      "Alex Rivera,Moelis",
+    ].join("\n");
+
+    const preview = parseCsv(csv);
+    expect(preview.skipped).toEqual([]);
+    expect(preview.questions.some((questions) => questions.kind === "same_person")).toBe(false);
+
+    const contacts = finishImport(preview, {}).map(({ name, firmText }) => ({ name, firmText }));
+
+    expect(contacts).toEqual([
+      { name: "Alex Rivera", firmText: "Evercore" },
+      { name: "Alex Rivera", firmText: "Moelis" },
+    ]);
+
+  });
+
   it.todo("Untitled test");
 });

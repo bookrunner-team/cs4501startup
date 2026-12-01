@@ -16,6 +16,10 @@ function correctedFirmName(text: string): string {
 }
 
 function lastTouchDate(value: unknown, uses1904Dates: boolean): string | null {
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const date = new Date(value);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : null;
+  }
   if (value instanceof Date && Number.isFinite(value.getTime())) {
     return value.toISOString().slice(0, 10);
   }
@@ -182,7 +186,8 @@ function previewSheet([header = [], ...data]: unknown[][], file?: ArrayBuffer): 
     }
 
     const lastTouchCell = cells[lastTouchColumn];
-    const unresolvedDateText = cellText(lastTouchCell);
+    const lastTouch = lastTouchDate(lastTouchCell, uses1904Dates);
+    const unresolvedDateText = lastTouch ? "" : cellText(lastTouchCell);
     if (unresolvedDateText) {
       preview.questions.push({
         id: `import-last-touch-${sourceRow}`,
@@ -203,7 +208,7 @@ function previewSheet([header = [], ...data]: unknown[][], file?: ArrayBuffer): 
       group: cellText(cells[teamColumn]) || null,
       city: cellText(cells[cityColumn]) || null,
       introducedByName: cellText(cells[introducerColumn]) || null,
-      lastTouch: lastTouchDate(lastTouchCell, uses1904Dates),
+      lastTouch,
       notes: null,
       sourceRow,
     };
