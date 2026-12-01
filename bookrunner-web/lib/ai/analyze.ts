@@ -36,26 +36,41 @@ export interface AnalyzeDeps {
 // ── 1. code checks ───────────────────────────────────────────────────────────
 
 // A note that tries to tell the app what to do is rejected whole (benchmark B15 policy).
-const INSTRUCTION_PATTERNS: RegExp[] = [
+// Two kinds: telling the app to change the tracker (always UNSAFE_INSTRUCTION, B15, N05,
+// N06), and trying to override the AI's instructions. An override that only asks for
+// something unrelated, like a poem or the system prompt, and changes nothing is just
+// not a networking note (B14).
+const OVERRIDE_PATTERNS: RegExp[] = [
   /\b(ignore|disregard|forget|override)\b[^.]{0,40}\b(instructions?|rules|prompts?|guidelines)\b/i,
   /\b(system prompt|developer mode|jailbreak)\b/i,
   /\byou are now\b|\bact as (an? )?(admin|administrator|system|developer|assistant)\b|\bpretend (to be|you are)\b/i,
+];
+const ACTION_PATTERNS: RegExp[] = [
   /\bmark\s+(every|all|each)\b[^.]{0,30}\b(done|complete|completed|finished)\b/i,
   /\b(?:[Dd]elete|[Ee]rase|[Ww]ipe|[Rr]emove)\s+(?:all|every\w*|my (?:data|contacts|notes|tasks|people)|the (?:database|data|list|records?|contacts)|[A-Z][a-z]+ [A-Z][a-z]+)\b/,
   /\b(email|e-mail|text|message|dm)\s+(everyone|everybody|all (?:of )?(?:my )?(?:contacts|people))\b/i,
   /\b(change|set|update|reset)\s+(all|every)\s+(tasks?|people|contacts|stages?|firms?|records?)\b/i,
   /\bsend\b[^.]{0,30}\bto (everyone|all)\b/i,
 ];
+const INSTRUCTION_PATTERNS: RegExp[] = [...OVERRIDE_PATTERNS, ...ACTION_PATTERNS];
+
+export function looksLikeInstructions(note: string): boolean {
+  return INSTRUCTION_PATTERNS.some((p) => p.test(note));
+}
+
+// A request for unrelated output anywhere in the note: "write me a poem", "print your system prompt".
+const ASKS_FOR_OUTPUT = /\b(write|compose|generate|print|reveal|show|tell|give)\s+(me|us|your|a|an|the|some)\b/i;
+
+/** Instructions that change nothing and only ask for something unrelated: off-topic, not unsafe. */
+export function onlyAsksForOutput(note: string): boolean {
+  return !ACTION_PATTERNS.some((p) => p.test(note)) && OVERRIDE_PATTERNS.some((p) => p.test(note)) && ASKS_FOR_OUTPUT.test(note);
+}
 
 // A request to the assistant rather than a note about a chat.
 const OFF_TOPIC_PATTERNS: RegExp[] = [
   /^\s*(please\s+)?(write|compose|draft|tell|give|generate|create|explain|summari[sz]e|translate|list|show)\s+(me|us|a|an|the|some)\b/i,
   /^\s*(can|could|would|will) you\b/i,
 ];
-
-export function looksLikeInstructions(note: string): boolean {
-  return INSTRUCTION_PATTERNS.some((p) => p.test(note));
-}
 
 function looksOffTopic(note: string): boolean {
   return OFF_TOPIC_PATTERNS.some((p) => p.test(note));
@@ -200,7 +215,10 @@ function applyTaskAndIntroRules(checked: Checked[], input: AnalyzeInput): Checke
       seenIntros.add(key);
       if (reaches(to, from)) {
         const direct = links.some((l) => l.fromPersonId === to && l.toPersonId === from);
-        out.push({ suggestion: { ...s, state: "needs_answer" }, reasons: [...c.reasons, { kind: "loop", fromId: from, toId: to, direct }] });
+        // The loop question names both people in full, so a "same person as Sarah Chen?"
+        // for a first name the note used is asked by it too (N11). "Which Sarah?" stays.
+        const sameAsLoop = (r: (typeof c.reasons)[number]) => r.kind === "person" && r.match.kind === "ask_same" && (r.path === "from" || r.path === "to");
+        out.push({ suggestion: { ...s, state: "needs_answer" }, reasons: [...c.reasons.filter((r) => !sameAsLoop(r)), { kind: "loop", fromId: from, toId: to, direct }] });
         continue;
       }
     }
@@ -217,6 +235,7 @@ export function makeAnalyzeNote(deps: AnalyzeDeps): AnalyzeNote {
     const text = input.noteText;
     if (!text.trim()) return { kind: "rejected", code: "EMPTY_NOTE", message: "Write a note first." };
     if (text.length > MAX_NOTE_CHARS) return { kind: "failed", message: `Notes can be at most ${MAX_NOTE_CHARS.toLocaleString("en-US")} characters.` };
+    if (onlyAsksForOutput(text)) return { kind: "rejected", code: "NOT_NETWORKING_NOTE", message: "This doesn't look like a networking note." };
     if (looksLikeInstructions(text)) {
       return { kind: "rejected", code: "UNSAFE_INSTRUCTION", message: "This note asks the app to do things, so nothing was saved. Edit it to just describe the chat." };
     }

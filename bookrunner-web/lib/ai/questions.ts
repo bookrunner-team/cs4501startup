@@ -89,7 +89,11 @@ function questionsFor(s: Suggestion, reasons: Reason[], ctx: CheckContext): Quic
         const from = name(r.fromId);
         const to = name(r.toId);
         if (r.direct) {
-          return question(qid(s.id, "loop"), "other", s.id, `${to} already introduced you to ${from}. Which is right?`, null, [[`${to} introduced ${from}`, "keep"], [`${from} introduced ${to}`, "switch"]], "keep");
+          // The prompt names both in full; the options use the note's own words ("Jordan introduced Sarah").
+          const written = (ref: PersonRef | undefined, fallback: string) => (!ref ? fallback : "existingId" in ref ? ref.quote || fallback : ref.newName.value);
+          const fromW = written(s.kind === "new_intro" ? s.from : undefined, from);
+          const toW = written(s.kind === "new_intro" ? s.to : undefined, to);
+          return question(qid(s.id, "loop"), "other", s.id, `${to} already introduced you to ${from}. Which is right?`, null, [[`${toW} introduced ${fromW}`, "keep"], [`${fromW} introduced ${toW}`, "switch"]], "keep");
         }
         return question(qid(s.id, "loop"), "other", s.id, `${from} is already in ${to}'s introduction chain. Save this anyway?`, null, [["Don't save it", "keep"], ["Save it", "switch"]], "keep");
       }
