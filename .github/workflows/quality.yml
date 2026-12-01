@@ -1,0 +1,113 @@
+name: quality
+
+# Feature 13: lint, the fake-name scan, the accuracy eval in fake mode, and mutation
+# testing (Stryker fails the job below 80%, set by `break` in stryker.conf.json).
+# None of these needs an API key: fake mode replays lib/ai/recorded/.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: bookrunner-web
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: bookrunner-web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+
+  name-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the scan reads the whole history; a shallow clone is reported as incomplete
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: bookrunner-web/package-lock.json
+      - run: npm ci
+      - run: npm run scan:names
+        env:
+          SCAN_NAMES_EMAIL_DOMAINS: ${{ secrets.SCAN_NAMES_EMAIL_DOMAINS }}
+
+  eval-fake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: bookrunner-web/package-lock.json
+      - run: npm ci
+      - name: Accuracy eval, replaying recorded answers
+        run: npm run eval:accuracy
+        env:
+          LLM_FAKE: "1"
+      - name: Every eval note must replay
+        # Scores are reported, not gated: they change with the model. A note that fails
+        # to replay means a code change broke the AI step or a recording is missing.
+        run: |
+          node -e '
+            const fs = require("fs"), path = require("path");
+            const dir = "eval/results";
+            const file = fs.readdirSync(dir).filter((f) => f.includes("-recorded-")).sort().pop();
+            const r = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+            const line = `benchmark ${r.benchmark.passed}/${r.benchmark.total}, hard ${r.hard.passed}/${r.hard.total}, stress ${r.stress.points}/${r.stress.total}, scale ${r.scale.points}/${r.scale.total}, invented saved without a flag ${r.invented.unflagged}, AI step failed on ${r.notesFailed} note(s)`;
+            console.log(line);
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Accuracy (fake mode)\n${line}\n`);
+            if (r.notesFailed > 0) { console.error("Some eval notes failed to replay. Run npm run record after prompt changes."); process.exit(1); }
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accuracy-results
+          path: bookrunner-web/eval/results/
+
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # About 20 minutes, so on pull requests only when code Stryker mutates (or its config) changes.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dorny/paths-filter@v3
+        id: changed
+        with:
+          filters: |
+            mutated:
+              - 'bookrunner-web/lib/ai/**'
+              - 'bookrunner-web/lib/firms/**'
+              - 'bookrunner-web/lib/dates.ts'
+              - 'bookrunner-web/app/api/**'
+              - 'bookrunner-web/stryker.conf.json'
+      - uses: actions/setup-node@v4
+        if: steps.changed.outputs.mutated == 'true' || github.event_name != 'pull_request'
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: bookrunner-web/package-lock.json
+      - run: npm ci
+        if: steps.changed.outputs.mutated == 'true' || github.event_name != 'pull_request'
+      - name: Stryker (fails below 80%)
+        if: steps.changed.outputs.mutated == 'true' || github.event_name != 'pull_request'
+        run: npx stryker run
+      - uses: actions/upload-artifact@v4
+        if: always() && (steps.changed.outputs.mutated == 'true' || github.event_name != 'pull_request')
+        with:
+          name: mutation-report
+          path: bookrunner-web/reports/mutation/
