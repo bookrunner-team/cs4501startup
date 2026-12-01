@@ -160,4 +160,44 @@ describe("today", () => {
     // Only the two dated seed tasks say overdue.
     expect(screen.getAllByText(/overdue/i)).toHaveLength(2);
   });
+
+  it("[ai] tabs look ahead: Tomorrow, Next week, This month", async () => {
+    const ben = await person("Ben Kim");
+    await renderToday([
+      task(ben.id, { label: "Send Ben the deck", due: "2026-12-01" }), // tomorrow
+      task(ben.id, { label: "Coffee with Ben", kind: "chat", due: "2026-12-06" }), // within 7 days
+      task(ben.id, { label: "Ask Ben about January", due: "2026-12-20" }), // later (next month)
+    ]);
+    const tab = (name: RegExp) => screen.getByRole("tab", { name });
+    expect(tab(/^Tomorrow/).textContent).toBe("Tomorrow1");
+
+    fireEvent.click(tab(/^Tomorrow/));
+    expect(screen.getByRole("heading", { name: "Tomorrow" })).toBeTruthy();
+    expect(rows().map((r) => within(r).getByTestId("task-label").textContent)).toEqual(["Send Ben the deck"]);
+    expect(within(rowFor("Send Ben the deck")).getByText(/Due tomorrow/)).toBeTruthy();
+
+    fireEvent.click(tab(/^Next week/));
+    expect(rows().map((r) => within(r).getByTestId("task-label").textContent)).toEqual(["Send Ben the deck", "Coffee with Ben"]);
+
+    // Nov 30 is the last day of the month, so nothing else is due this month.
+    fireEvent.click(tab(/^This month/));
+    expect(screen.getByText("Nothing else due this month.")).toBeTruthy();
+  });
+
+  it("[ai] calendar shows tasks on their day and lists a clicked day", async () => {
+    const ben = await person("Ben Kim");
+    await renderToday([task(ben.id, { label: "Send Ben the deck", due: "2026-11-12" })]);
+    fireEvent.click(screen.getByRole("tab", { name: "Calendar" }));
+    expect(screen.getByRole("heading", { name: "November 2026" })).toBeTruthy();
+    // Today is selected first.
+    expect(screen.getByRole("gridcell", { name: /Mon, Nov 30 \(today\)/ }).getAttribute("aria-selected")).toBe("true");
+
+    fireEvent.click(screen.getByRole("gridcell", { name: "Thu, Nov 12: 1 task" }));
+    expect(rows().map((r) => within(r).getByTestId("task-label").textContent)).toEqual(["Send Ben the deck"]);
+    expect(within(rowFor("Send Ben the deck")).getByText(/Overdue since/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+    expect(screen.getByRole("heading", { name: "December 2026" })).toBeTruthy();
+    expect(screen.getByText("Nothing due on Tue, Dec 1.")).toBeTruthy();
+  });
 });

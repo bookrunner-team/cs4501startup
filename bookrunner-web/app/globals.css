@@ -486,6 +486,41 @@ button.op-via:hover { text-decoration: underline; }
 .op-task-error { margin: 4px 0 0; color: var(--op-red); font-size: 13px; font-weight: 600; }
 .op-task-side { flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
 
+/* Today: range tabs and month calendar */
+.op-today-tabs { margin-bottom: 12px; }
+.op-chip[role="tab"][aria-selected="true"] { background: var(--op-teal-soft); border-color: var(--op-teal); color: var(--op-teal); }
+.op-chip[role="tab"][aria-selected="true"] .op-chip-count { color: inherit; }
+.op-calendar { margin-bottom: 14px; }
+.op-calendar-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.op-calendar-title { margin: 0; min-width: 150px; text-align: center; font-size: 16px; font-weight: 800; }
+.op-calendar-nav { width: 32px; height: 32px; font-size: 20px; }
+.op-calendar-grid { display: grid; gap: 4px; }
+.op-calendar-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.op-calendar-weekday { font-size: 12px; font-weight: 800; color: var(--op-muted); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; padding: 2px 0; }
+.op-calendar-day {
+  position: relative; min-height: 84px; padding: 6px; border: 1px solid var(--op-line); border-radius: 10px; background: var(--op-card);
+  display: flex; flex-direction: column; align-items: stretch; gap: 3px; text-align: left; font: inherit; color: var(--op-ink); cursor: pointer; min-width: 0;
+}
+.op-calendar-day:hover { border-color: var(--op-muted); }
+.op-calendar-day.is-outside { background: var(--op-bg); color: var(--op-muted); }
+.op-calendar-day.is-selected { border-color: var(--op-teal); box-shadow: 0 0 0 1px var(--op-teal); }
+.op-calendar-num { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.op-calendar-day.is-today .op-calendar-num { align-self: flex-start; padding: 0 7px; border-radius: 999px; background: var(--op-teal); color: #fff; }
+.op-calendar-items { display: grid; gap: 2px; min-width: 0; }
+.op-calendar-item { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 6px; background: var(--op-teal-soft); color: var(--op-teal); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.op-calendar-day.is-overdue .op-calendar-item:not(.is-done) { background: var(--op-red-soft); color: var(--op-red); }
+.op-calendar-item.is-done { background: var(--op-bg); color: var(--op-muted); text-decoration: line-through; }
+.op-calendar-more { font-size: 11px; color: var(--op-muted); padding: 0 6px; }
+.op-calendar-dot { display: none; }
+.op-calendar-day-title { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+@media (max-width: 767px) {
+  .op-calendar-day { min-height: 48px; align-items: center; padding: 4px 2px; }
+  .op-calendar-items { display: none; }
+  .op-calendar-dot { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--op-teal-soft); color: var(--op-teal); font-size: 11px; font-weight: 800; }
+  .op-calendar-day.is-overdue .op-calendar-dot { background: var(--op-red-soft); color: var(--op-red); }
+  .op-calendar-day.is-today .op-calendar-num { align-self: center; }
+}
+
 /* ── One page: side panel (feature 7) ──────────────────────────────────────── */
 .op-panel-backdrop { position: fixed; inset: 0; background: rgba(43, 42, 40, 0.18); z-index: 40; animation: op-fade 160ms ease-out; }
 .op-panel {
