@@ -1,0 +1,31 @@
+{
+  "id": "B08",
+  "baseline": "7",
+  "title": "Repeated referral to an existing lead is merged",
+  "refDate": "2026-10-21",
+  "note": "2nd call w/ Marcus (Evercore). he said reach out to Dana at Goldman FIG, she's an associate. at the end he said again that Dana is the best person to talk to about FIG",
+  "expected": {
+    "contacts": [
+      {
+        "match": "c-marcus",
+        "action": "update"
+      },
+      {
+        "match": "c-dana",
+        "action": "update",
+        "title": "Associate",
+        "firm": "gs",
+        "group": "FIG"
+      }
+    ],
+    "referrals": [
+      {
+        "from": "c-marcus",
+        "to": "c-dana"
+      }
+    ],
+    "tasks": []
+  },
+  "allowExtraQuestions": true,
+  "why": "Dana already exists (lead from Chris, Goldman FIG). The note must not create a second Dana, and the two mentions become ONE referral edge. Existing t-chris-dana stays the only reach-out; no new one."
+}

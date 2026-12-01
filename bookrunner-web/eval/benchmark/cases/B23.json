@@ -1,0 +1,27 @@
+{
+  "id": "B23",
+  "baseline": "P2",
+  "title": "Existing contact moves to another firm",
+  "refDate": "2026-10-21",
+  "note": "Marcus Lee update: left Evercore, now at Centerview M&A",
+  "expected": {
+    "contacts": [
+      {
+        "match": "c-marcus",
+        "action": "update",
+        "firm": "cvp",
+        "group": "M&A"
+      }
+    ],
+    "timeline": [
+      {
+        "contact": "c-marcus",
+        "date": "2026-10-21"
+      }
+    ],
+    "tasks": [],
+    "questions": [],
+    "referrals": []
+  },
+  "why": "Keep the existing Marcus Lee record, update his firm from Evercore to Centerview, and record that move in his timeline on the reference date. The note supplies no new contact, referral, or follow-up."
+}

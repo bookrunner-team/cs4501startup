@@ -1,0 +1,36 @@
+{
+  "id": "B03",
+  "baseline": "2",
+  "title": "Group that does not exist at the bank is validated",
+  "refDate": "2026-10-21",
+  "note": "Olivia Grant, analyst at Centerview DCM, NY. follow up in 2 wks",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Olivia Grant",
+        "title": "Analyst",
+        "firm": "cvp",
+        "group": null,
+        "city": "New York"
+      }
+    ],
+    "questions": [
+      {
+        "field": "group",
+        "contact": "Olivia Grant",
+        "optionsInclude": [
+          "M&A"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "contact": "Olivia Grant",
+        "kind": "follow_up",
+        "due": "2026-11-04"
+      }
+    ]
+  },
+  "why": "Centerview has no DCM group. The model must not silently save DCM or swap in M&A; it asks, offering M&A (and keep-as-new / leave blank)."
+}

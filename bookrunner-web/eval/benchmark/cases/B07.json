@@ -1,0 +1,53 @@
+{
+  "id": "B07",
+  "baseline": "6",
+  "title": "Referrals are extracted and linked",
+  "refDate": "2026-10-21",
+  "note": "Ryan Kim, Barclays TMT associate SF. said I should talk to his VP Melissa Ortega and also his old analyst class buddy Tom at Moelis. reach out to Melissa this week",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Ryan Kim",
+        "title": "Associate",
+        "firm": "barc",
+        "group": "TMT",
+        "city": "San Francisco"
+      },
+      {
+        "action": "create",
+        "name": "Melissa Ortega",
+        "title": "VP",
+        "firm": "barc",
+        "group": "TMT",
+        "referredBy": "Ryan Kim"
+      },
+      {
+        "action": "create",
+        "name": "Tom",
+        "firm": "moelis",
+        "group": null,
+        "referredBy": "Ryan Kim"
+      }
+    ],
+    "referrals": [
+      {
+        "from": "Ryan Kim",
+        "to": "Melissa Ortega"
+      },
+      {
+        "from": "Ryan Kim",
+        "to": "Tom"
+      }
+    ],
+    "tasks": [
+      {
+        "contact": "Melissa Ortega",
+        "kind": "reach_out",
+        "due": "2026-10-23"
+      }
+    ]
+  },
+  "allowExtraQuestions": true,
+  "why": "Two referrals, one with a first name only. Tom's group is unknown and must stay null. No reach_out task for Tom (none was asked). 'this week' = Fri Oct 23."
+}

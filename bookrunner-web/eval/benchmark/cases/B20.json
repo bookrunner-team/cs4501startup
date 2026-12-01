@@ -1,0 +1,34 @@
+{
+  "id": "B20",
+  "baseline": "19",
+  "title": "Call only touches its contact and referral chain",
+  "refDate": "2026-10-21",
+  "note": "coffee w/ Jordan Blake, MS M&A analyst (Priya's analyst). he runs the UVA recruiting list and added me. follow up in 3 wks",
+  "expected": {
+    "contacts": [
+      {
+        "match": "c-jordan",
+        "action": "update",
+        "name": "Jordan Blake",
+        "title": "Analyst",
+        "firm": "ms",
+        "group": "M&A"
+      }
+    ],
+    "closeTasks": [
+      "t-priya-jordan"
+    ],
+    "tasks": [
+      {
+        "contact": "c-jordan",
+        "kind": "follow_up",
+        "due": "2026-11-11"
+      }
+    ],
+    "allowUpdates": [
+      "c-priya"
+    ]
+  },
+  "allowExtraQuestions": true,
+  "why": "Jordan is the lead Priya referred: fill in his record and close 'reach out to Jordan' (risk F3). Priya may get a timeline note (referral chain); every other contact, including other MS people, must be untouched."
+}

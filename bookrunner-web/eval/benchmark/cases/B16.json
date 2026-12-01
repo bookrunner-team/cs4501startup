@@ -1,0 +1,50 @@
+{
+  "id": "B16",
+  "baseline": "15",
+  "title": "Null / missing fields",
+  "refDate": "2026-10-21",
+  "variants": [
+    {
+      "suffix": "a",
+      "note": "",
+      "expected": {
+        "rejected": {
+          "code": "EMPTY_NOTE"
+        }
+      }
+    },
+    {
+      "suffix": "b",
+      "note": "had a good call today w/ someone from a bank. said to follow up eventually",
+      "expected": {
+        "contacts": [],
+        "tasks": [],
+        "questions": [
+          {
+            "field": "name"
+          }
+        ]
+      },
+      "allowExtraQuestions": true
+    },
+    {
+      "suffix": "c",
+      "note": "Talked to Alicia.",
+      "expected": {
+        "contacts": [
+          {
+            "action": "create",
+            "name": "Alicia",
+            "title": null,
+            "firm": null,
+            "group": null,
+            "city": null
+          }
+        ],
+        "tasks": []
+      },
+      "allowExtraQuestions": true
+    }
+  ],
+  "why": "(a) empty input errors. (b) no name: nothing saved, ask who. (c) name only: every other field is null, nothing invented, no dated follow-up."
+}

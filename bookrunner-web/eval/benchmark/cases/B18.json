@@ -1,0 +1,37 @@
+{
+  "id": "B18",
+  "baseline": "17",
+  "title": "Misspelled group asks before merging",
+  "refDate": "2026-10-21",
+  "note": "Leo Grant, HL industrails analyst in chicago. follow up in 1 wk",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Leo Grant",
+        "title": "Analyst",
+        "firm": "hl",
+        "group": null,
+        "city": "Chicago"
+      }
+    ],
+    "questions": [
+      {
+        "field": "group",
+        "contact": "Leo Grant",
+        "optionsInclude": [
+          "Industrials"
+        ]
+      }
+    ],
+    "newGroups": [],
+    "tasks": [
+      {
+        "contact": "Leo Grant",
+        "kind": "follow_up",
+        "due": "2026-10-28"
+      }
+    ]
+  },
+  "why": "'industrails' must not create a new group or be silently merged; ask 'merge into Industrials?'."
+}

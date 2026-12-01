@@ -1,0 +1,22 @@
+{
+  "id": "B06",
+  "baseline": "5",
+  "title": "No follow-up timing given: no invented date",
+  "refDate": "2026-10-21",
+  "note": "talked to Nate Fisher, JPM healthcare analyst. good chat about the group, he was really nice. said to keep in touch",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Nate Fisher",
+        "title": "Analyst",
+        "firm": "jpm",
+        "group": "Healthcare",
+        "city": null
+      }
+    ],
+    "tasks": []
+  },
+  "allowExtraQuestions": true,
+  "why": "Top risk F1. 'keep in touch' has no date, so no dated follow_up may appear (an undated one or a 'when?' question is fine). city must stay null."
+}

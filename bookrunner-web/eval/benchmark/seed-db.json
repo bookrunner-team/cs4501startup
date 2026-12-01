@@ -1,0 +1,312 @@
+{
+  "refDate": "2026-10-21",
+  "_comment": "Every case starts from this exact state. State is NOT carried between cases. Group lists are this benchmark's source of truth (not a claim about the real banks).",
+  "firms": [
+    {
+      "id": "gs",
+      "name": "Goldman Sachs",
+      "aliases": [
+        "Goldman",
+        "GS"
+      ],
+      "groups": [
+        "M&A",
+        "FIG",
+        "TMT",
+        "Real Estate",
+        "Healthcare",
+        "Natural Resources",
+        "Consumer & Retail",
+        "Industrials",
+        "Leveraged Finance"
+      ]
+    },
+    {
+      "id": "gugg",
+      "name": "Guggenheim Securities",
+      "aliases": [
+        "Guggenheim",
+        "Gugg",
+        "GS"
+      ],
+      "groups": [
+        "M&A",
+        "FIG",
+        "TMT",
+        "Real Estate",
+        "Healthcare",
+        "Restructuring"
+      ]
+    },
+    {
+      "id": "ms",
+      "name": "Morgan Stanley",
+      "aliases": [
+        "MS"
+      ],
+      "groups": [
+        "M&A",
+        "TMT",
+        "Healthcare",
+        "FIG"
+      ]
+    },
+    {
+      "id": "jpm",
+      "name": "J.P. Morgan",
+      "aliases": [
+        "JPM",
+        "JP Morgan",
+        "JPMorgan"
+      ],
+      "groups": [
+        "M&A",
+        "TMT",
+        "Healthcare",
+        "FIG",
+        "DCM"
+      ]
+    },
+    {
+      "id": "citi",
+      "name": "Citigroup",
+      "aliases": [
+        "Citi",
+        "Citibank"
+      ],
+      "groups": [
+        "M&A",
+        "DCM",
+        "FIG",
+        "TMT"
+      ]
+    },
+    {
+      "id": "barc",
+      "name": "Barclays",
+      "aliases": [
+        "Barclays Capital"
+      ],
+      "groups": [
+        "M&A",
+        "TMT",
+        "Healthcare"
+      ]
+    },
+    {
+      "id": "evr",
+      "name": "Evercore",
+      "aliases": [
+        "EVR"
+      ],
+      "groups": [
+        "M&A",
+        "Restructuring",
+        "TMT"
+      ]
+    },
+    {
+      "id": "laz",
+      "name": "Lazard",
+      "aliases": [
+        "Lazard Freres"
+      ],
+      "groups": [
+        "M&A",
+        "Restructuring"
+      ]
+    },
+    {
+      "id": "cvp",
+      "name": "Centerview",
+      "aliases": [
+        "CVP",
+        "Centerview Partners"
+      ],
+      "groups": [
+        "M&A"
+      ]
+    },
+    {
+      "id": "pjt",
+      "name": "PJT Partners",
+      "aliases": [
+        "PJT"
+      ],
+      "groups": [
+        "Restructuring",
+        "M&A"
+      ]
+    },
+    {
+      "id": "moelis",
+      "name": "Moelis",
+      "aliases": [
+        "Moelis & Company"
+      ],
+      "groups": [
+        "M&A",
+        "Restructuring"
+      ]
+    },
+    {
+      "id": "pwp",
+      "name": "Perella Weinberg Partners",
+      "aliases": [
+        "PWP",
+        "Perella"
+      ],
+      "groups": [
+        "Restructuring",
+        "M&A"
+      ]
+    },
+    {
+      "id": "hl",
+      "name": "Houlihan Lokey",
+      "aliases": [
+        "HL"
+      ],
+      "groups": [
+        "Restructuring",
+        "Industrials",
+        "M&A",
+        "Healthcare"
+      ]
+    },
+    {
+      "id": "jeff",
+      "name": "Jefferies",
+      "aliases": [
+        "Jeff",
+        "Jefs"
+      ],
+      "groups": [
+        "Consumer & Retail",
+        "M&A",
+        "Healthcare"
+      ]
+    }
+  ],
+  "groupAliases": {
+    "FIG": "FIG",
+    "M&A": "M&A",
+    "MA": "M&A",
+    "TMT": "TMT",
+    "RX": "Restructuring",
+    "HC": "Healthcare",
+    "CNR": "Consumer & Retail",
+    "DCM": "DCM",
+    "LevFin": "Leveraged Finance",
+    "RE": "Real Estate",
+    "NatRes": "Natural Resources"
+  },
+  "contacts": [
+    {
+      "id": "c-chris",
+      "name": "Chris Park",
+      "title": "Analyst",
+      "firmId": "gs",
+      "group": "FIG",
+      "city": "New York",
+      "stage": "chatted"
+    },
+    {
+      "id": "c-dana",
+      "name": "Dana",
+      "title": null,
+      "firmId": "gs",
+      "group": "FIG",
+      "city": "New York",
+      "stage": "to_reach",
+      "referredBy": "c-chris"
+    },
+    {
+      "id": "c-priya",
+      "name": "Priya Shah",
+      "title": "VP",
+      "firmId": "ms",
+      "group": "M&A",
+      "city": "New York",
+      "stage": "chatted"
+    },
+    {
+      "id": "c-jordan",
+      "name": "Jordan",
+      "title": null,
+      "firmId": "ms",
+      "group": "M&A",
+      "city": null,
+      "stage": "to_reach",
+      "referredBy": "c-priya"
+    },
+    {
+      "id": "c-marcus",
+      "name": "Marcus Lee",
+      "title": "Analyst",
+      "firmId": "evr",
+      "group": "M&A",
+      "city": "New York",
+      "stage": "chatted"
+    },
+    {
+      "id": "c-lauren",
+      "name": "Lauren Wu",
+      "title": "VP",
+      "firmId": "jpm",
+      "group": "TMT",
+      "city": "San Francisco",
+      "stage": "chatted"
+    },
+    {
+      "id": "c-ben",
+      "name": "Ben Adler",
+      "title": "Analyst",
+      "firmId": "laz",
+      "group": "Restructuring",
+      "city": "New York",
+      "stage": "chatted"
+    },
+    {
+      "id": "c-kathryn",
+      "name": "Kathryn Velloran",
+      "title": "Associate",
+      "firmId": "laz",
+      "group": "Restructuring",
+      "city": "New York",
+      "stage": "chatted"
+    },
+    {
+      "id": "c-sam",
+      "name": "Sam Torres",
+      "title": "Associate",
+      "firmId": "pwp",
+      "group": "Restructuring",
+      "city": "Houston",
+      "stage": "chatted"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t-lauren-fu",
+      "contactId": "c-lauren",
+      "kind": "follow_up",
+      "due": "2026-11-20",
+      "label": "Check in with Lauren"
+    },
+    {
+      "id": "t-priya-jordan",
+      "contactId": "c-jordan",
+      "kind": "reach_out",
+      "due": "2026-10-23",
+      "label": "Reach out to Jordan (from Priya)"
+    },
+    {
+      "id": "t-chris-dana",
+      "contactId": "c-dana",
+      "kind": "reach_out",
+      "due": "2026-10-24",
+      "label": "Email Dana (from Chris)"
+    }
+  ]
+}
