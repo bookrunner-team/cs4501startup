@@ -1,10 +1,8 @@
 // End-to-end tests (Feature 13). They run against a real deployment, the live site by default
 // for the showcase checklist:
 //   E2E_BASE_URL=https://<live-url> npx playwright test
-// Signed-in tests need a saved sign-in (see e2e/README.md); without one they're skipped.
+// Signed-in tests sign in with "Try with sample data" (the demo account); see e2e/README.md.
 import { defineConfig, devices } from "@playwright/test";
-
-const storageState = process.env.E2E_STORAGE_STATE || undefined;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -15,7 +13,6 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
   use: {
     baseURL: process.env.E2E_BASE_URL || "http://localhost:3000",
-    storageState,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
