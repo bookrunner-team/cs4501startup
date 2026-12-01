@@ -38,6 +38,8 @@ export interface CaptureBoxProps {
   // A pinned demo day from BOOKRUNNER_TODAY (development only), so fake-mode recordings line up.
   fixedToday?: ISODate | null;
   analyzeTimeoutMs?: number;
+  // The missing-notes nudge: focus the box and pick this person. `nonce` changes on every tap.
+  pick?: { personId: Id; name: string; nonce: number } | null;
 }
 
 type Alert = { kind: "failed" | "limit" | "signed_out" | "rejected"; text: string };
@@ -49,7 +51,7 @@ const SAVE_FAILED = "Couldn't save that. Try again.";
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 export function CaptureBox(props: CaptureBoxProps) {
-  const { people, tasks, introLinks, firms, draftKey, saveQuickLog, saveReview, undoChange, analyzeTimeoutMs, fixedToday } = props;
+  const { people, tasks, introLinks, firms, draftKey, saveQuickLog, saveReview, undoChange, analyzeTimeoutMs, fixedToday, pick } = props;
   const today = props.today ?? (() => fixedToday ?? todayISO());
 
   const [text, setText] = useState("");
@@ -71,6 +73,7 @@ export function CaptureBox(props: CaptureBoxProps) {
   const allTasks = useMemo(() => [...tasks, ...loggedTasks.filter((t) => !tasks.some((x) => x.id === t.id))], [tasks, loggedTasks]);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const inFlight = useRef(false);
+  const section = useRef<HTMLElement>(null);
 
   // Restore the unsaved note for this account after mount (storage isn't there on the server).
   useEffect(() => {
@@ -87,6 +90,27 @@ export function CaptureBox(props: CaptureBoxProps) {
   useEffect(() => {
     if (hydrated) saveDraft(draftKey, { text, source, kept });
   }, [hydrated, draftKey, text, source, kept]);
+
+  // "Tell us in 30 sec": bring the box into view, start the note with the person's name (only if the
+  // box is empty, so nothing typed is lost) and put the cursor at the end.
+  useEffect(() => {
+    if (!pick || review) return;
+    const el = textarea.current;
+    const current = el?.value ?? "";
+    const next = current.trim() ? current : `Chat with ${pick.name}: `;
+    if (next !== current) {
+      setText(next);
+      setAlert(null);
+      setRetry(false);
+    }
+    section.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+    requestAnimationFrame(() => {
+      el?.focus();
+      el?.setSelectionRange(next.length, next.length);
+    });
+    el?.focus();
+    // Only a new tap (nonce) should do this, not every re-render.
+  }, [pick?.nonce]);
 
   const edit = (next: string, how: "typed" | "voice" = "typed") => {
     setText(next);
@@ -261,7 +285,7 @@ export function CaptureBox(props: CaptureBoxProps) {
   };
 
   return (
-    <section className="op-card op-capture" aria-labelledby="capture-title">
+    <section ref={section} className="op-card op-capture" aria-labelledby="capture-title">
       <h1 id="capture-title" className="op-capture-title">Hi there. How did your last chat go?</h1>
 
       {fixedToday && (
@@ -378,7 +402,7 @@ export function CaptureBox(props: CaptureBoxProps) {
       )}
       </div>
 
-      <QuickLog people={people} today={today} saveQuickLog={saveQuickLog} onLogged={(added) => {
+      <QuickLog people={people} today={today} saveQuickLog={saveQuickLog} picked={pick ?? null} onLogged={(added) => {
           setLoggedTasks((cur) => [...cur, ...added]);
           // A newer change exists now, so the old Undo would undo the wrong thing.
           setToast(null);
@@ -387,9 +411,13 @@ export function CaptureBox(props: CaptureBoxProps) {
   );
 }
 
-type QuickLogProps = Pick<CaptureBoxProps, "people" | "saveQuickLog"> & { today: () => ISODate; onLogged: (tasks: Task[]) => void };
+type QuickLogProps = Pick<CaptureBoxProps, "people" | "saveQuickLog"> & {
+  today: () => ISODate;
+  onLogged: (tasks: Task[]) => void;
+  picked: { personId: Id; nonce: number } | null;
+};
 
-function QuickLog({ people, today, saveQuickLog, onLogged }: QuickLogProps) {
+function QuickLog({ people, today, saveQuickLog, onLogged, picked }: QuickLogProps) {
   const [rating, setRating] = useState<QuickRating | null>(null);
   const [actions, setActions] = useState<QuickAction[]>([]);
   const [personId, setPersonId] = useState<string | null>(null);
@@ -403,7 +431,12 @@ function QuickLog({ people, today, saveQuickLog, onLogged }: QuickLogProps) {
     return { shortList: active.slice(0, SHORT_LIST), others: active.slice(SHORT_LIST) };
   }, [people]);
 
-  const started = rating !== null || actions.length > 0;
+  // The nudge picks someone for the student; the "With" row then shows who.
+  useEffect(() => {
+    if (picked) setPersonId(picked.personId);
+  }, [picked]);
+
+  const started = rating !== null || actions.length > 0 || personId !== null;
   const canLog = rating !== null && personId !== null && !saving;
 
   const toggleAction = (a: QuickAction) => {

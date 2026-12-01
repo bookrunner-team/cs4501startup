@@ -4,7 +4,8 @@ import { readSupabaseConfig } from "./config";
 
 export type Access = "allow" | "to_sign_in" | "to_app";
 
-const OPEN_PATHS = ["/sign-in", "/auth/"];
+// /demo/start signs the visitor in; /demo/reset is for the cron job and checks its own secret.
+const OPEN_PATHS = ["/sign-in", "/auth/", "/demo/"];
 
 // API routes answer 401 themselves (Ausdin's routes), so they are never redirected here.
 export function routeAccess(pathname: string, signedIn: boolean): Access {

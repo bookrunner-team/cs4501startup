@@ -50,7 +50,7 @@ export async function saveReview(input: SaveReviewInput): Promise<SaveReviewResu
   if (!valid(input)) return { ok: false, message: COULDNT_SAVE };
 
   try {
-    const db = getDbFor(user.id);
+    const db = getDbFor(user);
     const [people, tasks, firms] = await Promise.all([db.listPeople(), db.listTasks(), db.listFirms()]);
 
     // Every person, task and firm must already be this user's. Checked before writing anything,
@@ -78,7 +78,7 @@ export async function saveReview(input: SaveReviewInput): Promise<SaveReviewResu
 
     const note = await db.saveDraftNote({ text: input.noteText, source: input.source, quickLog: null, writtenOn: input.writtenOn, personId: null });
     const change = await db.saveReviewedNote(note.id, accepted, input.answers);
-    rememberChange(user.id, change.id);
+    await rememberChange(user.id, change.id);
     revalidatePath("/");
     return { ok: true, change };
   } catch {
@@ -91,12 +91,12 @@ export async function undoChange(changeId: string): Promise<UndoResult> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, message: "You're signed out. Sign in again to undo." };
   if (typeof changeId !== "string" || !changeId) return { ok: false, message: COULDNT_UNDO };
-  if (!isLatestChange(user.id, changeId)) {
+  if (!(await isLatestChange(user.id, changeId))) {
     return { ok: false, message: "Only your latest change can be undone." };
   }
   try {
-    await getDbFor(user.id).undo(changeId);
-    forgetChange(user.id);
+    await getDbFor(user).undo(changeId);
+    await forgetChange(user.id);
     revalidatePath("/");
     return { ok: true };
   } catch {

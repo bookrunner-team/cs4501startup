@@ -25,7 +25,6 @@ export default function BoardPage() {
       if (!q) return true;
       return [c.name, c.group, c.title, firm?.name ?? ""].some((s) => s.toLowerCase().includes(q));
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.contacts, tier, query]);
 
   const coverage = state.firms

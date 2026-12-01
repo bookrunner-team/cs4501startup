@@ -8,6 +8,9 @@ export interface SignedInUser {
   email: string | null;
   name: string | null;
   avatarUrl: string | null;
+  // The session's access token, so the Db can read and write as this user (row-level security).
+  // Only getCurrentUser() fills it in; it never goes to the browser.
+  accessToken?: string | null;
 }
 
 // A Supabase client for server components, server actions and route handlers, reading the
@@ -42,14 +45,24 @@ export function toSignedInUser(user: User): SignedInUser {
 }
 
 // getUser() checks the token with Supabase Auth, unlike getSession(), so it can't be faked by
-// editing a cookie. Any failure counts as signed out.
+// editing a cookie. Any failure counts as signed out. Only after that check is the session's
+// access token read, for the Db; Supabase checks that token again on every database call.
 export async function getCurrentUser(): Promise<SignedInUser | null> {
   const supabase = await getServerSupabase();
   if (!supabase) return null;
   try {
     const { data, error } = await supabase.auth.getUser();
     if (error || !data.user) return null;
-    return toSignedInUser(data.user);
+    return { ...toSignedInUser(data.user), accessToken: await accessTokenFrom(supabase) };
+  } catch {
+    return null;
+  }
+}
+
+async function accessTokenFrom(supabase: SupabaseClient): Promise<string | null> {
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data.session?.access_token ?? null;
   } catch {
     return null;
   }
