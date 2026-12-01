@@ -1,0 +1,87 @@
+{
+  "key": "93f203237a79b1f4",
+  "kind": "analyze",
+  "note": "call w/ Dana (Chris's associate, GS FIG). said apply by Nov 15 and send her my resume first. sent thank you",
+  "writtenOn": "2026-10-28",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:48:52.072Z",
+  "people": {
+    "aaa4c22c-041b-4de3-882e-46e203978044": "Chris",
+    "30d14061-9ab0-47fb-9968-a23adb3aa130": "Dana",
+    "0c60e85f-06d6-4476-9383-e3602a682065": "Priya",
+    "2bf629ec-a98f-42a8-a4da-78e681e1530d": "Jordan",
+    "8e33d53a-bbc1-4abf-a513-bc2a01dcb50f": "Sam",
+    "80c3575e-34bf-4e8f-afad-5dc10cfdde99": "Alex"
+  },
+  "openTasks": {
+    "d82cd5b2-200e-41df-aa08-c084c3db6f2b": "Follow up with Chris",
+    "9bec817d-fbfd-418a-a340-7d3b9337c733": "Email Dana (associate at GS FIG NY)",
+    "6130cbc6-b1fe-4340-891a-e7b129da6953": "Thank you sent to Priya after coffee chat",
+    "c52a497b-19c5-4918-9caf-3602dccfbaa2": "Reach out to Jordan about UVA recruiting list",
+    "a9c23523-b9f8-44d7-abea-9aff0efebf88": "Ping Alex after Thanksgiving"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "close_task",
+        "taskId": "9bec817d-fbfd-418a-a340-7d3b9337c733",
+        "person": {
+          "existingId": "30d14061-9ab0-47fb-9968-a23adb3aa130",
+          "quote": "Dana"
+        },
+        "evidence": {
+          "value": "call happened",
+          "quote": "call w/ Dana"
+        }
+      },
+      {
+        "kind": "close_task",
+        "taskId": "6130cbc6-b1fe-4340-891a-e7b129da6953",
+        "person": {
+          "existingId": "30d14061-9ab0-47fb-9968-a23adb3aa130",
+          "quote": "Dana"
+        },
+        "evidence": {
+          "value": "thank you sent",
+          "quote": "sent thank you"
+        }
+      },
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "30d14061-9ab0-47fb-9968-a23adb3aa130",
+          "quote": "Dana"
+        },
+        "set": {
+          "stage": {
+            "value": "chatted",
+            "quote": "call w/ Dana"
+          }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "30d14061-9ab0-47fb-9968-a23adb3aa130",
+          "quote": "Dana"
+        },
+        "text": {
+          "value": "Said apply by Nov 15 and send her resume first",
+          "quote": "said apply by Nov 15 and send her my resume first"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "30d14061-9ab0-47fb-9968-a23adb3aa130",
+          "quote": "Dana"
+        },
+        "taskKind": "follow_up",
+        "label": "Send Dana resume",
+        "duePhrase": null
+      }
+    ]
+  }
+}

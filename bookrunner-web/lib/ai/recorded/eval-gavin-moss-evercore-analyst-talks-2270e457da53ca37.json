@@ -1,0 +1,69 @@
+{
+  "key": "2270e457da53ca37",
+  "kind": "analyze",
+  "note": "Gavin Moss, Evercore analyst, talks fast. need to call again in nov (Nov 12)",
+  "writtenOn": "2026-09-29",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:46:09.030Z",
+  "people": {
+    "0503b111-26e5-4485-af29-7a742043f1b5": "Riley Kerr",
+    "b595b57c-1624-4118-9de8-57a8446730fe": "Teddy Brandt",
+    "4bfa4bbc-fc81-4527-b7b0-f4c5f6f57144": "James Holt",
+    "c13b3612-a6a3-4558-b4d1-c462af4c2ffe": "Stuart"
+  },
+  "openTasks": {
+    "f814bad8-4b5a-4de9-8c00-9e8b180e5bab": "Follow up with Riley Kerr",
+    "8f7c8c8c-c89a-4bb4-8031-9b8b135fa1f5": "Call again with Teddy Brandt",
+    "42ced0db-3a49-4d0f-adf2-87fb3e7099f2": "Send thank you to James Holt",
+    "ecbc889d-f218-43c4-8adc-90e14d5b1e9a": "Follow up with Stuart closer to app date"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Gavin Moss",
+          "quote": "Gavin Moss"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "Evercore",
+          "quote": "Evercore"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Gavin Moss",
+            "quote": "Gavin Moss"
+          }
+        },
+        "text": {
+          "value": "talks fast",
+          "quote": "talks fast"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Gavin Moss",
+            "quote": "Gavin Moss"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Call again with Gavin Moss",
+        "duePhrase": {
+          "value": "Nov 12",
+          "quote": "Nov 12"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "key": "3286b7fa568ea655",
+  "kind": "analyze",
+  "note": "call w/ Sam from PWP restructuring, 2nd yr associate in Houston, talked energy rx and his path from McIntire",
+  "writtenOn": "2026-10-24",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:48:40.926Z",
+  "people": {
+    "aaa4c22c-041b-4de3-882e-46e203978044": "Chris",
+    "30d14061-9ab0-47fb-9968-a23adb3aa130": "Dana",
+    "0c60e85f-06d6-4476-9383-e3602a682065": "Priya",
+    "2bf629ec-a98f-42a8-a4da-78e681e1530d": "Jordan"
+  },
+  "openTasks": {
+    "d82cd5b2-200e-41df-aa08-c084c3db6f2b": "Follow up with Chris",
+    "9bec817d-fbfd-418a-a340-7d3b9337c733": "Email Dana (associate at GS FIG NY)",
+    "6130cbc6-b1fe-4340-891a-e7b129da6953": "Thank you sent to Priya after coffee chat",
+    "c52a497b-19c5-4918-9caf-3602dccfbaa2": "Reach out to Jordan about UVA recruiting list"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Sam",
+          "quote": "Sam"
+        },
+        "firm": {
+          "value": "PWP",
+          "quote": "PWP"
+        },
+        "group": {
+          "value": "restructuring",
+          "quote": "PWP restructuring"
+        },
+        "title": {
+          "value": "2nd yr associate",
+          "quote": "2nd yr associate"
+        },
+        "city": {
+          "value": "Houston",
+          "quote": "Houston"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "call w/ Sam"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Sam",
+            "quote": "Sam"
+          }
+        },
+        "text": {
+          "value": "Talked energy rx and his path from McIntire",
+          "quote": "talked energy rx and his path from McIntire"
+        }
+      }
+    ]
+  }
+}

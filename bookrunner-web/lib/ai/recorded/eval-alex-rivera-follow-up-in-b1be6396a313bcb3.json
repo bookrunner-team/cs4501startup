@@ -1,0 +1,40 @@
+{
+  "key": "b1be6396a313bcb3",
+  "kind": "analyze",
+  "note": "Alex Rivera: follow up in 2 wks",
+  "writtenOn": "2026-12-28",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:45:30.067Z",
+  "people": {
+    "c78852a7-0667-440a-9b77-4c3752498215": "Sarah Chen",
+    "28602dde-3ab9-4e98-814c-456ab9966326": "Jordan Lee",
+    "c3407422-09dd-43af-bc15-6a63583313c6": "Priya Shah",
+    "6889b367-9d9b-40d1-8797-243bbcdf3c36": "Ben Kim",
+    "9b642a50-70bc-4634-8ecd-6458289fd271": "Marcus Webb",
+    "e029e6f7-3bcf-4b76-839f-2e04b0d534b1": "Alex Rivera",
+    "5014974d-aba0-4367-8f0a-635a09d0a4dd": "Dana Ortiz"
+  },
+  "openTasks": {
+    "dd44c7ee-1e67-4618-8366-a367ba1b39a9": "Reach out to Jordan",
+    "fcddcee8-da39-4023-b485-dcedb188e8d6": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "e029e6f7-3bcf-4b76-839f-2e04b0d534b1",
+          "quote": "Alex Rivera"
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Alex Rivera",
+        "duePhrase": {
+          "value": "in 2 wks",
+          "quote": "in 2 wks"
+        }
+      }
+    ]
+  }
+}

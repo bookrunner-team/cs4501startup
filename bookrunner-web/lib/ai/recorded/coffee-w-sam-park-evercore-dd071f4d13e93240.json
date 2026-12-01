@@ -3,21 +3,21 @@
   "kind": "analyze",
   "note": "coffee w/ Sam Park, Evercore TMT, via Jordan. follow up in 2 wks",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.441Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:43:21.555Z",
   "people": {
-    "221040c5-a0f9-4d2c-aa64-677d6a6e48ee": "Sarah Chen",
-    "353ef51a-b6fc-4b51-9e09-5f4bfc07721a": "Jordan Lee",
-    "c5f337eb-ba1c-4282-a007-f2facc437b83": "Priya Shah",
-    "81e9658f-abf5-4335-a659-6347bef0700d": "Ben Kim",
-    "60d11f69-172f-4a49-aaec-75637e673259": "Marcus Webb",
-    "7bbae93d-1b2e-4120-a790-16c0de251719": "Alex Rivera",
-    "4cd977c9-5c40-41d5-ac9b-ca8079bc6c6b": "Dana Ortiz"
+    "e119a2d0-a72b-408c-9fa3-28b9fe63aee2": "Sarah Chen",
+    "d6d1086d-e1e4-4886-8160-c753482abd7d": "Jordan Lee",
+    "9dc2999a-a124-4df0-bbc2-f23729881537": "Priya Shah",
+    "8f602dcc-7866-459f-847a-b5e697fe04ba": "Ben Kim",
+    "f90de699-650a-4c72-bd6a-a22b3d40ec53": "Marcus Webb",
+    "6fdc61e4-af12-4b2d-b8ed-e57315b6ef80": "Alex Rivera",
+    "6cf6004a-4506-42f0-9a85-54510e976bf1": "Dana Ortiz"
   },
   "openTasks": {
-    "fcf139fe-d969-4c79-8c3f-7af735c18094": "Reach out to Jordan",
-    "e2799f6c-e794-4785-8d63-189839b5a6c2": "Follow up with Ben Kim"
+    "39e55672-55a2-474b-a67e-1e20119648a5": "Reach out to Jordan",
+    "24d9f8c7-8059-46f9-8191-4b99a26fa34e": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -35,12 +35,16 @@
         "group": {
           "value": "TMT",
           "quote": "TMT"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "coffee w/ Sam Park"
         }
       },
       {
         "kind": "new_intro",
         "from": {
-          "existingId": "353ef51a-b6fc-4b51-9e09-5f4bfc07721a",
+          "existingId": "d6d1086d-e1e4-4886-8160-c753482abd7d",
           "quote": "Jordan"
         },
         "to": {
@@ -50,7 +54,7 @@
           }
         },
         "evidence": {
-          "value": "via Jordan",
+          "value": "introduced via Jordan",
           "quote": "via Jordan"
         }
       },

@@ -3,21 +3,31 @@
   "kind": "draft",
   "note": "KIND: thank_you\nTO: Sarah Chen (Analyst, M&A, Evercore)\n<<<SAVED_NOTES\n[N1 2026-10-14] call w/ Sarah Chen at Evercore M&A via Jordan. she said the group is hiring two analysts and to send my resume by Friday\n[N2 2026-10-15] Sarah intro'd me to Alex Rivera at PJT M&A\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.443Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:49:20.537Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "subject": "Thank you",
+    "subject": "Thank you, Sarah",
     "greetingName": "Sarah",
-    "signoff": "Best,",
     "paragraphs": [
-      "Thank you for taking the time to chat. I especially enjoyed hearing Sarah intro'd me to Alex Rivera at PJT M&A."
+      "Thank you so much for taking the time to speak with me — I really appreciated your insights into the M&A group at Evercore.",
+      "I'll make sure to have my resume over to you by Friday. And thank you as well for introducing me to Alex Rivera at PJT — that was incredibly kind of you.",
+      "I hope to stay in touch, and please don't hesitate to reach out if there's anything I can do in the meantime."
     ],
+    "signoff": "Best,",
     "claims": [
       {
-        "text": "Sarah intro'd me to Alex Rivera at PJT M&A",
+        "text": "the M&A group at Evercore",
+        "evidence": "call w/ Sarah Chen at Evercore M&A via Jordan"
+      },
+      {
+        "text": "have my resume over to you by Friday",
+        "evidence": "to send my resume by Friday"
+      },
+      {
+        "text": "introducing me to Alex Rivera at PJT",
         "evidence": "Sarah intro'd me to Alex Rivera at PJT M&A"
       }
     ]

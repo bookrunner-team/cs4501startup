@@ -1,0 +1,83 @@
+{
+  "key": "59fb3837fb789db6",
+  "kind": "analyze",
+  "note": "2nd chat w/ Lauren Wu from JPM TMT. she's an ED now. talked about the group's AI deals. follow up in 3 wks",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:44:12.042Z",
+  "people": {
+    "8844e8d6-4d05-49d9-bbfa-3ff813749418": "Chris Park",
+    "2ec2d014-d1c2-4f04-8808-09470662e3d0": "Dana",
+    "abe74db2-d3c3-4f41-875c-8b339d29b1fd": "Priya Shah",
+    "de387b4b-2723-486a-adba-b81da3dc4cc0": "Jordan",
+    "8331b181-2974-4486-8727-44e6f889a3c8": "Marcus Lee",
+    "6a2f5baa-bb20-4fd5-94cd-14cf8c0cf523": "Lauren Wu",
+    "41a53d08-d6c1-41f5-97a3-ccc500b39742": "Ben Adler",
+    "a3db82f6-20b3-477e-b8d8-a280a67b781f": "Kathryn Velloran",
+    "ba369a58-b5a6-4100-824e-b2517346bdfc": "Sam Torres"
+  },
+  "openTasks": {
+    "c5788766-69df-4a32-99a8-589e25beac59": "Check in with Lauren",
+    "66804e89-4dc2-4435-908a-8d152e98d5c6": "Reach out to Jordan (from Priya)",
+    "fecec1eb-dd6d-428e-8174-81d0abad6358": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "6a2f5baa-bb20-4fd5-94cd-14cf8c0cf523",
+          "quote": "Lauren Wu from JPM TMT"
+        },
+        "set": {
+          "title": {
+            "value": "ED",
+            "quote": "she's an ED now"
+          },
+          "stage": {
+            "value": "chatted",
+            "quote": "2nd chat w/ Lauren Wu"
+          }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "6a2f5baa-bb20-4fd5-94cd-14cf8c0cf523",
+          "quote": "Lauren Wu from JPM TMT"
+        },
+        "text": {
+          "value": "2nd chat; talked about the group's AI deals",
+          "quote": "2nd chat w/ Lauren Wu from JPM TMT. talked about the group's AI deals"
+        }
+      },
+      {
+        "kind": "close_task",
+        "taskId": "c5788766-69df-4a32-99a8-589e25beac59",
+        "person": {
+          "existingId": "6a2f5baa-bb20-4fd5-94cd-14cf8c0cf523",
+          "quote": "Lauren Wu from JPM TMT"
+        },
+        "evidence": {
+          "value": "Had 2nd chat",
+          "quote": "2nd chat w/ Lauren Wu from JPM TMT"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "6a2f5baa-bb20-4fd5-94cd-14cf8c0cf523",
+          "quote": "Lauren Wu from JPM TMT"
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Lauren Wu",
+        "duePhrase": {
+          "value": "in 3 wks",
+          "quote": "follow up in 3 wks"
+        }
+      }
+    ]
+  }
+}

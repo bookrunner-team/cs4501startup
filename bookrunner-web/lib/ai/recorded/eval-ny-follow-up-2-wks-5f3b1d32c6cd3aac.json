@@ -1,0 +1,72 @@
+{
+  "key": "5f3b1d32c6cd3aac",
+  "kind": "analyze",
+  "note": "NY. follow up 2 wks. Healthcare. Goldman. VP. Isabella Rossi. sent ty.",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:45:00.450Z",
+  "people": {
+    "97dc17c2-4d38-4219-b8bb-9694a291a9b7": "Chris Park",
+    "8d36885c-6009-4ed3-a511-5129ecc755f2": "Dana",
+    "54b6237c-abbe-437d-9b6c-9bcca05e05f8": "Priya Shah",
+    "788168ff-f30b-4d45-90a3-6c378ab4c532": "Jordan",
+    "70623b46-69ee-4be7-b7cc-dc676b589932": "Marcus Lee",
+    "7c0a13b0-1a61-4fc0-9002-507da5a0095a": "Lauren Wu",
+    "2a7d301d-102a-428f-948a-346f33bdf4fd": "Ben Adler",
+    "c3cd868c-c8cd-4e56-9923-c0cac3bfd835": "Kathryn Velloran",
+    "465a99ab-95ec-424c-864f-aaa11934ad8c": "Sam Torres"
+  },
+  "openTasks": {
+    "e37a8968-ebcb-4cfe-856f-9cd1332b9fa4": "Check in with Lauren",
+    "59fbefa1-3487-41fe-a43a-5d386b9ff223": "Reach out to Jordan (from Priya)",
+    "1b89c2a7-2248-4d79-a5a1-df8c35c79bf7": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Isabella Rossi",
+          "quote": "Isabella Rossi"
+        },
+        "title": {
+          "value": "VP",
+          "quote": "VP"
+        },
+        "firm": {
+          "value": "Goldman",
+          "quote": "Goldman"
+        },
+        "group": {
+          "value": "Healthcare",
+          "quote": "Healthcare"
+        },
+        "city": {
+          "value": "NY",
+          "quote": "NY"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "sent ty"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Isabella Rossi",
+            "quote": "Isabella Rossi"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Isabella Rossi",
+        "duePhrase": {
+          "value": "2 wks",
+          "quote": "2 wks"
+        }
+      }
+    ]
+  }
+}

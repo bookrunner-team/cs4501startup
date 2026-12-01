@@ -3,22 +3,28 @@
   "kind": "draft",
   "note": "KIND: intro_email\nTO: Sarah Chen (Analyst, M&A, Evercore)\nINTRODUCED_BY: Jordan Lee\n<<<SAVED_NOTES\n[N1 2026-10-14] call w/ Sarah Chen at Evercore M&A via Jordan. she said the group is hiring two analysts and to send my resume by Friday\n[N2 2026-10-15] Sarah intro'd me to Alex Rivera at PJT M&A\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.443Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:49:29.778Z",
   "people": {},
   "openTasks": {},
   "response": {
     "subject": "Introduction via Jordan Lee",
     "greetingName": "Sarah",
-    "signoff": "Best,",
     "paragraphs": [
-      "Jordan Lee suggested I reach out. I'm a student recruiting for investment banking and would love 15 minutes to hear about your path."
+      "Jordan Lee suggested I reach out to you directly — I'm very grateful for the introduction.",
+      "I understand your group is currently hiring two analysts, and I'd love to be considered. Please find my resume attached; I want to make sure it reaches you by Friday as you requested.",
+      "I'd welcome any chance to learn more about your work in M&A at Evercore. Thank you so much for your time and consideration."
     ],
+    "signoff": "Best regards,",
     "claims": [
       {
-        "text": "Jordan Lee suggested I reach out",
-        "evidence": "Jordan Lee, Lazard RX, met at the info session. offered to intro me to Sarah and Priya"
+        "text": "your group is currently hiring two analysts",
+        "evidence": "she said the group is hiring two analysts"
+      },
+      {
+        "text": "I want to make sure it reaches you by Friday as you requested",
+        "evidence": "to send my resume by Friday"
       }
     ]
   }

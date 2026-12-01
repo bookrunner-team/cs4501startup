@@ -1,0 +1,64 @@
+{
+  "key": "76ca355d323fb796",
+  "kind": "analyze",
+  "note": "Grace Kim, analyst, wait no she's an associate, at Jefferies HC. follow up in 2 wks… actually make it next month",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:45:10.934Z",
+  "people": {
+    "33eeacab-82b2-473a-b5df-6dd0c995c5e6": "Chris Park",
+    "a6e9cba3-3f2e-4a1a-972c-645bbcdf852d": "Dana",
+    "38bcd06c-3089-452c-87ad-f063e7c43256": "Priya Shah",
+    "3b033c39-4466-407a-94ab-f11c49e5abeb": "Jordan",
+    "8dae6de1-0d0b-4136-b443-b53b5f0c84ee": "Marcus Lee",
+    "89cd27f0-2150-4b39-a107-7804a5d9b309": "Lauren Wu",
+    "1c053f84-7f89-41e7-84fa-05a67a57a520": "Ben Adler",
+    "e976b26a-0109-47fc-b638-a09206c6956a": "Kathryn Velloran",
+    "16714c68-6f6d-4d54-9fe4-45fc8786d545": "Sam Torres"
+  },
+  "openTasks": {
+    "91bec1df-6b56-4a31-8e06-8b2b014d6521": "Check in with Lauren",
+    "b8ef2e84-555b-4c46-aca8-63989ae853cc": "Reach out to Jordan (from Priya)",
+    "b6135d04-ca1f-400e-a772-b22e8a0baf37": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Grace Kim",
+          "quote": "Grace Kim"
+        },
+        "title": {
+          "value": "Associate",
+          "quote": "associate"
+        },
+        "firm": {
+          "value": "Jefferies",
+          "quote": "Jefferies"
+        },
+        "group": {
+          "value": "HC",
+          "quote": "HC"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Grace Kim",
+            "quote": "Grace Kim"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Grace Kim",
+        "duePhrase": {
+          "value": "next month",
+          "quote": "next month"
+        }
+      }
+    ]
+  }
+}

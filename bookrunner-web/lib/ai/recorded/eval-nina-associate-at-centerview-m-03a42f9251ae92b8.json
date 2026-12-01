@@ -1,0 +1,69 @@
+{
+  "key": "03a42f9251ae92b8",
+  "kind": "analyze",
+  "note": "Nina, associate at Centerview M&A, follow up on the 20th",
+  "writtenOn": "2026-11-09",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:49:14.560Z",
+  "people": {
+    "aaa4c22c-041b-4de3-882e-46e203978044": "Chris",
+    "30d14061-9ab0-47fb-9968-a23adb3aa130": "Dana",
+    "0c60e85f-06d6-4476-9383-e3602a682065": "Priya",
+    "2bf629ec-a98f-42a8-a4da-78e681e1530d": "Jordan",
+    "8e33d53a-bbc1-4abf-a513-bc2a01dcb50f": "Sam",
+    "80c3575e-34bf-4e8f-afad-5dc10cfdde99": "Alex",
+    "f52d5fb6-4b26-4a18-a230-65deef94280e": "Marcus",
+    "0cc1f72b-d414-474d-9c3e-5c4f646bba6d": "Lauren",
+    "42731515-14b9-41d1-ab2d-fed15b6bc3f9": "Ben"
+  },
+  "openTasks": {
+    "d82cd5b2-200e-41df-aa08-c084c3db6f2b": "Follow up with Chris",
+    "a9c23523-b9f8-44d7-abea-9aff0efebf88": "Ping Alex after Thanksgiving",
+    "090a265c-4300-4d0c-a3ab-98736aa8085a": "Send Dana resume",
+    "38d87a11-96cf-4d04-8ed2-b87fa833a6f3": "Follow up with Marcus",
+    "81c372bb-f554-45fb-a87f-265e291a2f26": "Check back with Jordan about superday invites",
+    "a4f69253-7132-4aa9-8c35-818699667d2b": "Send thank you to Lauren",
+    "20c2f171-bf52-45e8-a11b-0c281637d1c4": "Follow up with Lauren",
+    "4098f03c-f89a-4806-9eab-9a1bbcf993b0": "Check back with Ben"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Nina",
+          "quote": "Nina"
+        },
+        "title": {
+          "value": "Associate",
+          "quote": "associate"
+        },
+        "firm": {
+          "value": "Centerview",
+          "quote": "Centerview"
+        },
+        "group": {
+          "value": "M&A",
+          "quote": "M&A"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Nina",
+            "quote": "Nina"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Nina",
+        "duePhrase": {
+          "value": "on the 20th",
+          "quote": "on the 20th"
+        }
+      }
+    ]
+  }
+}

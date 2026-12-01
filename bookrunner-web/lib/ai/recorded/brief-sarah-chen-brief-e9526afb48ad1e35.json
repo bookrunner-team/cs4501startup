@@ -3,26 +3,39 @@
   "kind": "brief",
   "note": "ABOUT: Sarah Chen (Analyst, M&A, Evercore)\n<<<SAVED_NOTES\n[N1 2026-10-14] call w/ Sarah Chen at Evercore M&A via Jordan. she said the group is hiring two analysts and to send my resume by Friday\n[N2 2026-10-15] Sarah intro'd me to Alex Rivera at PJT M&A\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.445Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:49:35.788Z",
   "people": {},
   "openTasks": {},
   "response": {
     "points": [
       {
-        "text": "call w/ Sarah Chen at Evercore M&A via Jordan",
-        "evidence": "call w/ Sarah Chen at Evercore M&A via Jordan",
+        "text": "Sarah Chen is an Analyst in M&A at Evercore.",
+        "evidence": "\"call w/ Sarah Chen at Evercore M&A\"",
         "note": "N1"
       },
       {
-        "text": "Sarah intro'd me to Alex Rivera at PJT M&A",
-        "evidence": "Sarah intro'd me to Alex Rivera at PJT M&A",
+        "text": "You were connected to Sarah through Jordan.",
+        "evidence": "\"via Jordan\"",
+        "note": "N1"
+      },
+      {
+        "text": "Sarah mentioned the group is hiring two analysts and asked you to send your resume by Friday.",
+        "evidence": "\"she said the group is hiring two analysts and to send my resume by Friday\"",
+        "note": "N1"
+      },
+      {
+        "text": "Sarah introduced you to Alex Rivera at PJT M&A.",
+        "evidence": "\"Sarah intro'd me to Alex Rivera at PJT M&A\"",
         "note": "N2"
       }
     ],
     "askAbout": [
-      "What does a typical week look like in M&A?"
+      "What has your experience been like working in Evercore's M&A group as an analyst?",
+      "What qualities are most important to your team when evaluating candidates for the two open analyst roles?",
+      "How did you find your way into M&A advisory, and is there anything you wish you had known before joining Evercore?",
+      "What does the deal flow and day-to-day work look like for analysts in your group right now?"
     ]
   }
 }

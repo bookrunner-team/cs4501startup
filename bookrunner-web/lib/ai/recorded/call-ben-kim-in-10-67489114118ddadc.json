@@ -3,33 +3,32 @@
   "kind": "analyze",
   "note": "call Ben Kim in 10 days",
   "writtenOn": "2026-11-25",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.427Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:42:36.035Z",
   "people": {
-    "0f45cb0f-e3ef-40a0-a2e3-2bc96a2cfa1d": "Sarah Chen",
-    "f7acb6c4-4696-4f75-af66-015f7764938c": "Jordan Lee",
-    "03f50a4b-d585-455c-9f87-ea8313b8bd7c": "Priya Shah",
-    "57e0b399-5859-486d-95f9-b5c3a7e7d40d": "Ben Kim",
-    "aac3f33f-b8cb-4e41-ab4c-90ea620112b1": "Marcus Webb",
-    "7fcc8e16-9af3-46cd-96fa-3106394f4dbe": "Alex Rivera",
-    "7f7d0a0b-3e3f-43fa-8fa2-4e489160d5cd": "Dana Ortiz"
+    "b2396f58-6763-439d-a583-8234830e639c": "Sarah Chen",
+    "100c58e7-ea86-44c3-91be-5c690310e022": "Jordan Lee",
+    "6911cf01-599c-405f-814c-f9dde71c2a75": "Priya Shah",
+    "5a31762e-29cb-43e6-82a8-019dfb6267b3": "Ben Kim",
+    "c04bf482-a3bd-4560-9b16-a146e7df0cdc": "Marcus Webb",
+    "0fa3a7e9-2a03-48ae-b067-94c42b67c031": "Alex Rivera",
+    "9a9b919f-d38c-49d2-b79e-f1aa82ef6fce": "Dana Ortiz"
   },
   "openTasks": {
-    "ea6f5917-b3e4-46a4-9765-dc2bf714bf2d": "Reach out to Jordan",
-    "86961595-5670-4a8e-b2eb-f6743489edbb": "Follow up with Ben Kim"
+    "80496a92-052e-4988-9b79-8eb322e86090": "Reach out to Jordan",
+    "51409763-d36f-415f-915c-27a0dab5524f": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "new_task",
+        "kind": "update_task",
+        "taskId": "51409763-d36f-415f-915c-27a0dab5524f",
         "person": {
-          "existingId": "57e0b399-5859-486d-95f9-b5c3a7e7d40d",
+          "existingId": "5a31762e-29cb-43e6-82a8-019dfb6267b3",
           "quote": "Ben Kim"
         },
-        "taskKind": "chat",
-        "label": "Call Ben Kim",
         "duePhrase": {
           "value": "in 10 days",
           "quote": "in 10 days"

@@ -1,0 +1,84 @@
+{
+  "key": "da941b8c8cae630e",
+  "kind": "analyze",
+  "note": "Lauren, VP at JPM TMT in SF. follow up in a month. sent thank you",
+  "writtenOn": "2026-11-04",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:49:06.958Z",
+  "people": {
+    "aaa4c22c-041b-4de3-882e-46e203978044": "Chris",
+    "30d14061-9ab0-47fb-9968-a23adb3aa130": "Dana",
+    "0c60e85f-06d6-4476-9383-e3602a682065": "Priya",
+    "2bf629ec-a98f-42a8-a4da-78e681e1530d": "Jordan",
+    "8e33d53a-bbc1-4abf-a513-bc2a01dcb50f": "Sam",
+    "80c3575e-34bf-4e8f-afad-5dc10cfdde99": "Alex",
+    "f52d5fb6-4b26-4a18-a230-65deef94280e": "Marcus"
+  },
+  "openTasks": {
+    "d82cd5b2-200e-41df-aa08-c084c3db6f2b": "Follow up with Chris",
+    "a9c23523-b9f8-44d7-abea-9aff0efebf88": "Ping Alex after Thanksgiving",
+    "090a265c-4300-4d0c-a3ab-98736aa8085a": "Send Dana resume",
+    "38d87a11-96cf-4d04-8ed2-b87fa833a6f3": "Follow up with Marcus",
+    "81c372bb-f554-45fb-a87f-265e291a2f26": "Check back with Jordan about superday invites"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Lauren",
+          "quote": "Lauren"
+        },
+        "title": {
+          "value": "VP",
+          "quote": "VP"
+        },
+        "firm": {
+          "value": "JPM",
+          "quote": "JPM"
+        },
+        "group": {
+          "value": "TMT",
+          "quote": "TMT"
+        },
+        "city": {
+          "value": "SF",
+          "quote": "SF"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "sent thank you"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Lauren",
+            "quote": "Lauren"
+          }
+        },
+        "taskKind": "thank_you",
+        "label": "Send thank you to Lauren",
+        "duePhrase": null
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Lauren",
+            "quote": "Lauren"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Lauren",
+        "duePhrase": {
+          "value": "in a month",
+          "quote": "in a month"
+        }
+      }
+    ]
+  }
+}

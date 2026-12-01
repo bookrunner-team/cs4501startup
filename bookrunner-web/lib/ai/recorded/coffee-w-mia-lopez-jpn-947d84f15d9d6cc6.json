@@ -3,40 +3,24 @@
   "kind": "analyze",
   "note": "coffee w/ Mia Lopez, JPN TNT",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.425Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:42:27.781Z",
   "people": {
-    "a674098d-0c33-4db9-9232-b5b689b19e50": "Sarah Chen",
-    "54ee6209-a3c7-42db-8bb8-f67a056e00a6": "Jordan Lee",
-    "32c4b1d2-0835-4612-9508-febdbd8bf507": "Priya Shah",
-    "0e1c7a8f-b05f-4dd6-91d7-a9d4c2749f3c": "Ben Kim",
-    "267ad3f8-5d40-4867-993b-69bfa725cbd9": "Marcus Webb",
-    "da83780c-7e69-43ff-9b9f-e4371571db01": "Alex Rivera",
-    "8ff9adc5-8945-47bc-86d5-d10190d8528e": "Dana Ortiz"
+    "93858f2e-7b02-46af-b203-4e04b39986d3": "Sarah Chen",
+    "8fed1fc5-a01e-4b9c-8ff6-4d4343657e86": "Jordan Lee",
+    "ea800265-e732-4b38-bca9-bcaa0049d963": "Priya Shah",
+    "a0a66827-c0f1-4370-b7ea-a544cfd6109a": "Ben Kim",
+    "cd7504a6-f3ad-47de-9530-e7e4b4e8e76a": "Marcus Webb",
+    "870e7f19-8e29-499d-9ec5-6d1c4d54ba98": "Alex Rivera",
+    "f7bb323d-9bae-4e79-96bb-680186adb49e": "Dana Ortiz"
   },
   "openTasks": {
-    "9f4ddb0c-af4d-4ab2-84cd-f6e9f1cc409e": "Reach out to Jordan",
-    "47664288-d9d3-4066-bdce-155a5ab1ebdd": "Follow up with Ben Kim"
+    "e1fc51ef-23b3-49a3-8368-a21d398c1048": "Reach out to Jordan",
+    "9c328c7c-6db0-4cab-a239-bdfe21fce6f8": "Follow up with Ben Kim"
   },
   "response": {
-    "verdict": "networking_note",
-    "suggestions": [
-      {
-        "kind": "new_person",
-        "name": {
-          "value": "Mia Lopez",
-          "quote": "Mia Lopez"
-        },
-        "firm": {
-          "value": "JPN",
-          "quote": "JPN"
-        },
-        "group": {
-          "value": "TNT",
-          "quote": "TNT"
-        }
-      }
-    ]
+    "verdict": "off_topic",
+    "suggestions": []
   }
 }

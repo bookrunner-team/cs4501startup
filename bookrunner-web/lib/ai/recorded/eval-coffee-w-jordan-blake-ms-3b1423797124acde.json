@@ -1,0 +1,83 @@
+{
+  "key": "3b1423797124acde",
+  "kind": "analyze",
+  "note": "coffee w/ Jordan Blake, MS M&A analyst (Priya's analyst). he runs the UVA recruiting list and added me. follow up in 3 wks",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:44:56.005Z",
+  "people": {
+    "2e1994d4-9f81-46a5-bf3c-6d87586d2b69": "Chris Park",
+    "2667ffa3-c95a-4496-bbd2-ab80e44226a9": "Dana",
+    "b6e1c3ab-6045-4106-bd68-8b5947668e65": "Priya Shah",
+    "577cacdc-c989-4d8b-94fa-8c9c5599ba51": "Jordan",
+    "f14de49a-6308-4e7a-a80a-e96ffb85ee75": "Marcus Lee",
+    "fd91911d-9f4d-401c-a24d-1df3cf1f4691": "Lauren Wu",
+    "7de9b403-1e25-47e3-98d7-dbdef34042e6": "Ben Adler",
+    "ca243d57-1923-4046-b054-1b46a2b4cc0e": "Kathryn Velloran",
+    "af861cf0-c27c-4706-b8a1-078f6bd0c367": "Sam Torres"
+  },
+  "openTasks": {
+    "5c9a3c42-48ef-41b4-b31d-c0d52c63406f": "Check in with Lauren",
+    "d60cb460-b7f1-46c5-b7d4-3403fed65e9b": "Reach out to Jordan (from Priya)",
+    "f5208941-bfce-4499-bb5a-12e33108f0f8": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "577cacdc-c989-4d8b-94fa-8c9c5599ba51",
+          "quote": "Jordan"
+        },
+        "set": {
+          "title": {
+            "value": "analyst",
+            "quote": "MS M&A analyst"
+          },
+          "stage": {
+            "value": "chatted",
+            "quote": "coffee w/ Jordan Blake"
+          }
+        }
+      },
+      {
+        "kind": "close_task",
+        "taskId": "d60cb460-b7f1-46c5-b7d4-3403fed65e9b",
+        "person": {
+          "existingId": "577cacdc-c989-4d8b-94fa-8c9c5599ba51",
+          "quote": "Jordan"
+        },
+        "evidence": {
+          "value": "had coffee chat",
+          "quote": "coffee w/ Jordan Blake"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "577cacdc-c989-4d8b-94fa-8c9c5599ba51",
+          "quote": "Jordan Blake"
+        },
+        "text": {
+          "value": "Runs UVA recruiting list and added me",
+          "quote": "he runs the UVA recruiting list and added me"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "577cacdc-c989-4d8b-94fa-8c9c5599ba51",
+          "quote": "Jordan Blake"
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Jordan",
+        "duePhrase": {
+          "value": "in 3 wks",
+          "quote": "follow up in 3 wks"
+        }
+      }
+    ]
+  }
+}

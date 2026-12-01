@@ -1,0 +1,75 @@
+{
+  "key": "837f8ab4906bc868",
+  "kind": "analyze",
+  "note": "Joe Carr at Wells, Gavin's buddy. going on finance trek Nov 14, reach out before",
+  "writtenOn": "2026-10-01",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:46:14.356Z",
+  "people": {
+    "0503b111-26e5-4485-af29-7a742043f1b5": "Riley Kerr",
+    "b595b57c-1624-4118-9de8-57a8446730fe": "Teddy Brandt",
+    "4bfa4bbc-fc81-4527-b7b0-f4c5f6f57144": "James Holt",
+    "c13b3612-a6a3-4558-b4d1-c462af4c2ffe": "Stuart",
+    "b1b2502c-c604-4ad4-8a64-71651666fd62": "Gavin Moss"
+  },
+  "openTasks": {
+    "f814bad8-4b5a-4de9-8c00-9e8b180e5bab": "Follow up with Riley Kerr",
+    "8f7c8c8c-c89a-4bb4-8031-9b8b135fa1f5": "Call again with Teddy Brandt",
+    "42ced0db-3a49-4d0f-adf2-87fb3e7099f2": "Send thank you to James Holt",
+    "ecbc889d-f218-43c4-8adc-90e14d5b1e9a": "Follow up with Stuart closer to app date",
+    "068510eb-f173-4957-bc8e-78bfdd1ce27f": "Call again with Gavin Moss"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Joe Carr",
+          "quote": "Joe Carr"
+        },
+        "firm": {
+          "value": "Wells",
+          "quote": "Wells"
+        },
+        "stage": {
+          "value": "to_reach",
+          "quote": "reach out before"
+        }
+      },
+      {
+        "kind": "new_intro",
+        "from": {
+          "existingId": "b1b2502c-c604-4ad4-8a64-71651666fd62",
+          "quote": "Gavin's buddy"
+        },
+        "to": {
+          "newName": {
+            "value": "Joe Carr",
+            "quote": "Joe Carr"
+          }
+        },
+        "evidence": {
+          "value": "Gavin referred Joe Carr",
+          "quote": "Gavin's buddy"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Joe Carr",
+            "quote": "Joe Carr"
+          }
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to Joe Carr before finance trek",
+        "duePhrase": {
+          "value": "before Nov 14",
+          "quote": "going on finance trek Nov 14, reach out before"
+        }
+      }
+    ]
+  }
+}

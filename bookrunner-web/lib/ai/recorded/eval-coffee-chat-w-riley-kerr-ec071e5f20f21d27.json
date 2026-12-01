@@ -1,0 +1,76 @@
+{
+  "key": "ec071e5f20f21d27",
+  "kind": "analyze",
+  "note": "coffee chat w/ Riley Kerr, chief of staff at Truist, gonzaga alum. follow up in Jan right before apps. said he'd connect me w/ an MD",
+  "writtenOn": "2026-09-18",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:45:46.853Z",
+  "people": {},
+  "openTasks": {},
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Riley Kerr",
+          "quote": "Riley Kerr"
+        },
+        "title": {
+          "value": "Chief of Staff",
+          "quote": "chief of staff"
+        },
+        "firm": {
+          "value": "Truist",
+          "quote": "Truist"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "coffee chat w/ Riley Kerr"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Riley Kerr",
+            "quote": "Riley Kerr"
+          }
+        },
+        "text": {
+          "value": "Gonzaga alum",
+          "quote": "gonzaga alum"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Riley Kerr",
+            "quote": "Riley Kerr"
+          }
+        },
+        "text": {
+          "value": "Said he'd connect me with an MD",
+          "quote": "said he'd connect me w/ an MD"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Riley Kerr",
+            "quote": "Riley Kerr"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Riley Kerr",
+        "duePhrase": {
+          "value": "in Jan right before apps",
+          "quote": "in Jan right before apps"
+        }
+      }
+    ]
+  }
+}

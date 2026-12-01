@@ -1,0 +1,58 @@
+{
+  "key": "085b4e31e035212f",
+  "kind": "analyze",
+  "note": "Marcus Lee update: left Evercore, now at Centerview M&A",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:45:07.131Z",
+  "people": {
+    "822d68fe-202f-437b-aa69-9eb3f2a19ee7": "Chris Park",
+    "63d3da15-2145-4188-8b6e-e018acd6041e": "Dana",
+    "1fba0069-5ef8-4006-999f-6312b9da89e2": "Priya Shah",
+    "f303ee12-a2e6-4cdc-9b31-22f6e52de6d9": "Jordan",
+    "5150637d-3dd7-4a41-a208-5bac845a9f93": "Marcus Lee",
+    "b937c8d8-fbea-4d27-9f6c-acc8cfee895f": "Lauren Wu",
+    "7fc04ba9-0cfc-45c2-8129-5d3f1bc0d003": "Ben Adler",
+    "2c246630-455f-4261-af16-49322cf78386": "Kathryn Velloran",
+    "7a34d250-3f9f-406f-8f90-7538cf200a67": "Sam Torres"
+  },
+  "openTasks": {
+    "617ec01b-2c3e-439d-a92d-4540b2daa0b1": "Check in with Lauren",
+    "7f37ff8b-ae21-4a0a-86a5-d2fe1220684d": "Reach out to Jordan (from Priya)",
+    "d6c38a09-f0d1-4f6a-a1f9-da0b9d61bd81": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "5150637d-3dd7-4a41-a208-5bac845a9f93",
+          "quote": "Marcus Lee"
+        },
+        "set": {
+          "firm": {
+            "value": "Centerview",
+            "quote": "Centerview"
+          },
+          "group": {
+            "value": "M&A",
+            "quote": "M&A"
+          }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "5150637d-3dd7-4a41-a208-5bac845a9f93",
+          "quote": "Marcus Lee"
+        },
+        "text": {
+          "value": "Left Evercore, now at Centerview M&A",
+          "quote": "left Evercore, now at Centerview M&A"
+        }
+      }
+    ]
+  }
+}

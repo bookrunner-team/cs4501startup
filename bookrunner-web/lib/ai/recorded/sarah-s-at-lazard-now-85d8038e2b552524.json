@@ -3,21 +3,21 @@
   "kind": "analyze",
   "note": "Sarah's at Lazard now",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.439Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:43:16.435Z",
   "people": {
-    "1289fe15-36e1-4d3c-8561-92d476570723": "Sarah Chen",
-    "2e681098-f07d-4974-b642-0a83ae370363": "Jordan Lee",
-    "1b66893d-1e01-4a9b-aca9-1c75e1494d82": "Priya Shah",
-    "861ff4af-64be-47ee-bf11-eac6f005df2b": "Ben Kim",
-    "9b7e7a62-658b-4c27-a83e-077df0d2e212": "Marcus Webb",
-    "dcd97439-0fed-4645-a06c-5192fdfd7e56": "Alex Rivera",
-    "7b15ec0b-7e44-4035-bf1a-8da1dc15f476": "Dana Ortiz"
+    "fdb5c3dc-ebdc-4e34-9e55-a5a1ea780676": "Sarah Chen",
+    "a82fe395-6484-4c59-b06b-db35ba4bf3fe": "Jordan Lee",
+    "010813da-dbd4-418b-aaf7-2988fcfa7ade": "Priya Shah",
+    "110220b2-5606-45f0-a54d-bbb7b536fe7e": "Ben Kim",
+    "c4db13c0-479b-4c19-a1cf-2c93b87af25d": "Marcus Webb",
+    "46748504-e5ed-4977-a9a3-c189bca28a77": "Alex Rivera",
+    "c44d22f4-f490-4c58-b43c-b4e39df03088": "Dana Ortiz"
   },
   "openTasks": {
-    "0f35946e-cfb4-4a0e-b79f-63fc576b284c": "Reach out to Jordan",
-    "25fc5404-7701-4220-b493-49b9859b2a46": "Follow up with Ben Kim"
+    "e459c788-4219-4262-9e72-7d462b827a44": "Reach out to Jordan",
+    "efc7771f-8e3b-4c6e-8f32-389cf7ad7ee7": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -25,8 +25,8 @@
       {
         "kind": "update_person",
         "person": {
-          "existingId": "1289fe15-36e1-4d3c-8561-92d476570723",
-          "quote": "Sarah"
+          "existingId": "fdb5c3dc-ebdc-4e34-9e55-a5a1ea780676",
+          "quote": "Sarah's"
         },
         "set": {
           "firm": {

@@ -3,34 +3,47 @@
   "kind": "analyze",
   "note": "great chat with Marcus Webb, keep in touch",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.431Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:42:55.656Z",
   "people": {
-    "4cfae3c6-6de5-4f13-a7c0-2911f230e954": "Sarah Chen",
-    "075d7101-d742-420b-abc5-1ca950e4b2e2": "Jordan Lee",
-    "b145b5d3-02fd-433a-ba72-1812f053c528": "Priya Shah",
-    "cca7c50b-961e-4042-9205-93c2bd84b188": "Ben Kim",
-    "0695aff5-ff18-435f-9d96-5b5933237c26": "Marcus Webb",
-    "8b3bc3cc-353c-4d0a-82ab-1cf236dbf0c9": "Alex Rivera",
-    "9d72292f-cb79-462c-9174-b99480cc7f27": "Dana Ortiz"
+    "1bf4b639-29f1-4984-867b-4ba41d17f0f9": "Sarah Chen",
+    "d26e2412-e324-4a55-a3fd-de2c53737f99": "Jordan Lee",
+    "5eb52406-fd35-48ff-a8ba-74fdbaba511f": "Priya Shah",
+    "903b7a9e-637a-47eb-aa45-a5f37efa52fc": "Ben Kim",
+    "a90759f9-971e-430b-96a8-88d037133f2b": "Marcus Webb",
+    "e943d008-d11c-4931-99d9-e71e17a7f614": "Alex Rivera",
+    "7af4e64a-3150-4679-8db7-e306f2a6842b": "Dana Ortiz"
   },
   "openTasks": {
-    "503d3731-43d0-42a4-8df4-3b2de54fd76a": "Reach out to Jordan",
-    "72f9efc7-1400-4d52-98a8-4736339a1e8f": "Follow up with Ben Kim"
+    "1893c44c-f026-46c6-8976-341e5a74694b": "Reach out to Jordan",
+    "7b34f391-ed65-4779-bf62-461355572a2e": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
+        "kind": "update_person",
+        "person": {
+          "existingId": "a90759f9-971e-430b-96a8-88d037133f2b",
+          "quote": "Marcus Webb"
+        },
+        "set": {
+          "stage": {
+            "value": "chatted",
+            "quote": "great chat with Marcus Webb"
+          }
+        }
+      },
+      {
         "kind": "timeline",
         "person": {
-          "existingId": "0695aff5-ff18-435f-9d96-5b5933237c26",
+          "existingId": "a90759f9-971e-430b-96a8-88d037133f2b",
           "quote": "Marcus Webb"
         },
         "text": {
-          "value": "great chat",
-          "quote": "great chat"
+          "value": "Had a chat",
+          "quote": "great chat with Marcus Webb"
         }
       }
     ]

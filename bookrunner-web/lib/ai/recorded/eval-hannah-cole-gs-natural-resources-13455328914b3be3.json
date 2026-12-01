@@ -1,0 +1,102 @@
+{
+  "key": "13455328914b3be3",
+  "kind": "analyze",
+  "note": "Hannah Cole, GS natural resources analyst, houston. her friend Raj Mehta does GS rx, reach out to him next week",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:43:32.367Z",
+  "people": {
+    "0e786a42-3498-4325-81c7-b0126ec4fa7d": "Chris Park",
+    "93de7f66-9948-4a4b-9aa5-96a5df6aa27d": "Dana",
+    "38436d00-4256-4a94-b4ae-62abeb5a0ab5": "Priya Shah",
+    "beb214ee-22f8-4b24-b5cc-a6faa69e7b7c": "Jordan",
+    "9d52ae7b-41ac-4ccf-971c-5b62671eb8b0": "Marcus Lee",
+    "ba44c418-15ca-4554-87fb-134af3f9ec70": "Lauren Wu",
+    "ddf0fcfd-e0ab-49e4-80e5-0f9f45ed8b6b": "Ben Adler",
+    "b614dc04-f6ec-4de7-a651-536cd4c21506": "Kathryn Velloran",
+    "5b88b1c1-157d-4c56-b8e3-e82cecf6a101": "Sam Torres"
+  },
+  "openTasks": {
+    "8b569bcc-9ba9-4da3-8506-2aa5d0a2aec3": "Check in with Lauren",
+    "79f36c61-835c-4add-ac64-5a9231d5145b": "Reach out to Jordan (from Priya)",
+    "ebfe98a0-d471-4b7d-a126-51e20abd3c3a": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Hannah Cole",
+          "quote": "Hannah Cole"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "GS",
+          "quote": "GS"
+        },
+        "group": {
+          "value": "natural resources",
+          "quote": "natural resources"
+        },
+        "city": {
+          "value": "houston",
+          "quote": "houston"
+        }
+      },
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Raj Mehta",
+          "quote": "Raj Mehta"
+        },
+        "firm": {
+          "value": "GS",
+          "quote": "GS"
+        },
+        "group": {
+          "value": "rx",
+          "quote": "GS rx"
+        }
+      },
+      {
+        "kind": "new_intro",
+        "from": {
+          "newName": {
+            "value": "Hannah Cole",
+            "quote": "Hannah Cole"
+          }
+        },
+        "to": {
+          "newName": {
+            "value": "Raj Mehta",
+            "quote": "Raj Mehta"
+          }
+        },
+        "evidence": {
+          "value": "Hannah introduced Raj Mehta",
+          "quote": "her friend Raj Mehta"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Raj Mehta",
+            "quote": "Raj Mehta"
+          }
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to Raj Mehta",
+        "duePhrase": {
+          "value": "next week",
+          "quote": "next week"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "key": "b57d8832780b15bb",
+  "kind": "analyze",
+  "note": "chat w/ Emily Zhao, anaylst at Evercor M&A in new yrok. folow up in 10 days",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:43:45.198Z",
+  "people": {
+    "9365fc0d-d475-4ed2-80af-f54192eba1b8": "Chris Park",
+    "715b3ad1-a63d-46a1-a4a7-acf16eb7e70a": "Dana",
+    "a404808d-908b-4c74-af31-444d06617e15": "Priya Shah",
+    "ca55f5ce-7b67-44fd-8e96-d20e1e4ae70e": "Jordan",
+    "75acfca0-9990-4bff-93bd-335a50dc7dbf": "Marcus Lee",
+    "81c04152-a599-429e-a7ad-e07f0b1aff70": "Lauren Wu",
+    "baa4e7e2-544e-4795-97f9-fd8689d8e4be": "Ben Adler",
+    "5b5f4ff2-e744-4bcf-afb1-618565ad1fbf": "Kathryn Velloran",
+    "314ca5bc-7ed2-4a39-8d00-260ea60cbc21": "Sam Torres"
+  },
+  "openTasks": {
+    "aa7cbaf0-9c04-49cf-8e33-16fce5150147": "Check in with Lauren",
+    "f3b1917c-eb38-46c1-84b0-8f5245dd9a26": "Reach out to Jordan (from Priya)",
+    "147869b3-5de0-4f85-8d2a-71f3761db79c": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Emily Zhao",
+          "quote": "Emily Zhao"
+        },
+        "title": {
+          "value": "Analyst",
+          "quote": "anaylst"
+        },
+        "firm": {
+          "value": "Evercor",
+          "quote": "Evercor"
+        },
+        "group": {
+          "value": "M&A",
+          "quote": "M&A"
+        },
+        "city": {
+          "value": "New York",
+          "quote": "new yrok"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "chat w/"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Emily Zhao",
+            "quote": "Emily Zhao"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Emily Zhao",
+        "duePhrase": {
+          "value": "in 10 days",
+          "quote": "in 10 days"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "key": "ff2ecbc278642d2e",
+  "kind": "analyze",
+  "note": "talked to Jordan (Priya's analyst at MS), added me to the UVA list. check back mid-Nov (Nov 16) about superday invites",
+  "writtenOn": "2026-11-02",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:49:01.894Z",
+  "people": {
+    "aaa4c22c-041b-4de3-882e-46e203978044": "Chris",
+    "30d14061-9ab0-47fb-9968-a23adb3aa130": "Dana",
+    "0c60e85f-06d6-4476-9383-e3602a682065": "Priya",
+    "2bf629ec-a98f-42a8-a4da-78e681e1530d": "Jordan",
+    "8e33d53a-bbc1-4abf-a513-bc2a01dcb50f": "Sam",
+    "80c3575e-34bf-4e8f-afad-5dc10cfdde99": "Alex",
+    "f52d5fb6-4b26-4a18-a230-65deef94280e": "Marcus"
+  },
+  "openTasks": {
+    "d82cd5b2-200e-41df-aa08-c084c3db6f2b": "Follow up with Chris",
+    "c52a497b-19c5-4918-9caf-3602dccfbaa2": "Reach out to Jordan about UVA recruiting list",
+    "a9c23523-b9f8-44d7-abea-9aff0efebf88": "Ping Alex after Thanksgiving",
+    "090a265c-4300-4d0c-a3ab-98736aa8085a": "Send Dana resume",
+    "38d87a11-96cf-4d04-8ed2-b87fa833a6f3": "Follow up with Marcus"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "close_task",
+        "taskId": "c52a497b-19c5-4918-9caf-3602dccfbaa2",
+        "person": {
+          "existingId": "2bf629ec-a98f-42a8-a4da-78e681e1530d",
+          "quote": "Jordan"
+        },
+        "evidence": {
+          "value": "Task completed: Jordan added student to the UVA list",
+          "quote": "added me to the UVA list"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "2bf629ec-a98f-42a8-a4da-78e681e1530d",
+          "quote": "Jordan"
+        },
+        "text": {
+          "value": "talked to Jordan; added me to the UVA list",
+          "quote": "talked to Jordan (Priya's analyst at MS), added me to the UVA list"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "2bf629ec-a98f-42a8-a4da-78e681e1530d",
+          "quote": "Jordan"
+        },
+        "taskKind": "follow_up",
+        "label": "Check back with Jordan about superday invites",
+        "duePhrase": {
+          "value": "mid-Nov (Nov 16)",
+          "quote": "check back mid-Nov (Nov 16) about superday invites"
+        }
+      }
+    ]
+  }
+}

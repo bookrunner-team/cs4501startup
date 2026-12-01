@@ -1,0 +1,61 @@
+{
+  "key": "95f1a86435f1d8a2",
+  "kind": "analyze",
+  "note": "call with Benjamin Kim, talked Centerview culture",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:45:18.148Z",
+  "people": {
+    "0a30669a-bcfb-442c-8454-12c965d33bf3": "Sarah Chen",
+    "b8bd4c22-6216-4c66-9f5f-fbd313a802e3": "Jordan Lee",
+    "99982a63-283b-4934-a4b7-6feee7024153": "Priya Shah",
+    "b57465e1-638e-4b85-85a2-d219be802f56": "Ben Kim",
+    "284e70e6-f816-4fa0-bc03-35c00714bba7": "Marcus Webb",
+    "2d993f54-26ac-4921-98c9-5b01b687e792": "Alex Rivera",
+    "2d1a19c3-7944-430c-a372-9a66e925f19c": "Dana Ortiz"
+  },
+  "openTasks": {
+    "89d76fc9-d722-49ee-abf4-75a85df9d093": "Reach out to Jordan",
+    "da87480e-e6fa-42c9-a09f-bfd9d8714b8f": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "b57465e1-638e-4b85-85a2-d219be802f56",
+          "quote": "Benjamin Kim"
+        },
+        "set": {
+          "stage": {
+            "value": "chatted",
+            "quote": "call with Benjamin Kim"
+          }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "b57465e1-638e-4b85-85a2-d219be802f56",
+          "quote": "Benjamin Kim"
+        },
+        "text": {
+          "value": "Call; discussed Centerview culture",
+          "quote": "call with Benjamin Kim, talked Centerview culture"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "b57465e1-638e-4b85-85a2-d219be802f56",
+          "quote": "Benjamin Kim"
+        },
+        "taskKind": "thank_you",
+        "label": "Send thank-you to Ben Kim after call",
+        "duePhrase": null
+      }
+    ]
+  }
+}

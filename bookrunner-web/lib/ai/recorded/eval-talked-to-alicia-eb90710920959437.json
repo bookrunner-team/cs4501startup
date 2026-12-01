@@ -1,0 +1,29 @@
+{
+  "key": "eb90710920959437",
+  "kind": "analyze",
+  "note": "Talked to Alicia.",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:44:35.189Z",
+  "people": {
+    "d38e80b0-f3a1-49a8-9dbc-2e012cbdf0d7": "Chris Park",
+    "2d3a5371-8247-44ee-85dd-390ef29e7ffa": "Dana",
+    "55e57dc9-b8e3-4da3-99c9-2c553ddb618b": "Priya Shah",
+    "8f3d3e81-de96-4325-a607-42e8e2c743bb": "Jordan",
+    "4973aba9-a920-4895-853a-19dd2184fb8f": "Marcus Lee",
+    "5da5f535-87bf-453a-b46f-857e87186697": "Lauren Wu",
+    "d0a0982e-8989-4633-a26f-540ab35073c5": "Ben Adler",
+    "a9b2c3d7-c8f3-48dd-8d68-5689ba6e3c91": "Kathryn Velloran",
+    "88045549-5dff-42f6-b5b3-9ff1c22a3f8a": "Sam Torres"
+  },
+  "openTasks": {
+    "99b1adc5-4a4d-4a28-ad86-0e0531554aa1": "Check in with Lauren",
+    "1c8d6819-e39d-46d3-90c6-bf5840fc5e67": "Reach out to Jordan (from Priya)",
+    "c273c113-a229-4c59-a896-a26354c6959f": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "off_topic",
+    "suggestions": []
+  }
+}

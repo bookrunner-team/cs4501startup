@@ -3,36 +3,35 @@
   "kind": "analyze",
   "note": "call Ben Kim on Nov 31",
   "writtenOn": "2026-10-06",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.431Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:42:51.930Z",
   "people": {
-    "179146b5-12f7-4d5f-8238-bd8c3f973fe7": "Sarah Chen",
-    "8268974d-3949-4f9f-aeaa-a52db8a06923": "Jordan Lee",
-    "9caf45cb-01a9-4fd2-9cd3-7072e51915c9": "Priya Shah",
-    "bad8a53e-99a4-49a2-ad36-05e08b7ae0f8": "Ben Kim",
-    "fc668e08-615b-4065-b6d4-d704bfbde916": "Marcus Webb",
-    "2265bedb-898b-44e4-8da9-99740beec0ed": "Alex Rivera",
-    "54a2cde9-dbf8-4284-aa86-c24938318f42": "Dana Ortiz"
+    "35a858c4-2a47-4a84-830f-093a48a339de": "Sarah Chen",
+    "a225fd9f-1798-406c-90a7-0cdac8d649eb": "Jordan Lee",
+    "ed209c0c-acfb-47c3-b30c-339a3843f7c2": "Priya Shah",
+    "78e44c70-4c8c-4b14-8e39-9e21164dfc22": "Ben Kim",
+    "456b7616-3319-49e4-afa0-ec86d941d487": "Marcus Webb",
+    "0a8581d9-9a14-4265-bc8d-e48b188cb417": "Alex Rivera",
+    "c3b7a97b-f0c3-4fe5-8870-daf4dcd445a6": "Dana Ortiz"
   },
   "openTasks": {
-    "5317c36d-ec77-4e6b-a095-ad318d433e15": "Reach out to Jordan",
-    "92c43c41-b808-4061-9f7e-35f178949ce0": "Follow up with Ben Kim"
+    "502c420a-5c1f-4578-a785-6cd77edc811e": "Reach out to Jordan",
+    "79336afe-f82d-485e-b9be-f230d8a72c90": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "new_task",
+        "kind": "update_task",
+        "taskId": "79336afe-f82d-485e-b9be-f230d8a72c90",
         "person": {
-          "existingId": "bad8a53e-99a4-49a2-ad36-05e08b7ae0f8",
+          "existingId": "78e44c70-4c8c-4b14-8e39-9e21164dfc22",
           "quote": "Ben Kim"
         },
-        "taskKind": "chat",
-        "label": "Call Ben Kim",
         "duePhrase": {
-          "value": "on Nov 31",
-          "quote": "on Nov 31"
+          "value": "Nov 31",
+          "quote": "Nov 31"
         }
       }
     ]

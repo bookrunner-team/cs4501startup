@@ -1,0 +1,53 @@
+{
+  "key": "33e419a55fd38015",
+  "kind": "analyze",
+  "note": "Marcus Web replied, call thurs",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:45:22.191Z",
+  "people": {
+    "ca1247d0-426f-453b-89cd-34801b719d39": "Sarah Chen",
+    "da8205e0-d06b-468d-8baf-e5739c5c81ca": "Jordan Lee",
+    "5064eec0-a7a5-443e-9497-96e2aebe0f58": "Priya Shah",
+    "b1fd9007-f3f4-4fcb-a3d4-b735ef9dba6f": "Ben Kim",
+    "1ea32ce3-2e63-46e7-ac50-2d3b9a2bfb84": "Marcus Webb",
+    "26e739d1-6e5b-4b01-b420-15d2884bb0a0": "Alex Rivera",
+    "0464671d-61b6-471b-a71b-42cf03a474a3": "Dana Ortiz"
+  },
+  "openTasks": {
+    "7418576d-e73a-47f0-a327-1c48dd1f6b12": "Reach out to Jordan",
+    "6b7b4adc-af60-4ff5-836c-afa208836697": "Follow up with Ben Kim"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "1ea32ce3-2e63-46e7-ac50-2d3b9a2bfb84",
+          "quote": "Marcus Web"
+        },
+        "set": {
+          "stage": {
+            "value": "chat_booked",
+            "quote": "call thurs"
+          }
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "1ea32ce3-2e63-46e7-ac50-2d3b9a2bfb84",
+          "quote": "Marcus Web"
+        },
+        "taskKind": "chat",
+        "label": "Call with Marcus Webb",
+        "duePhrase": {
+          "value": "thurs",
+          "quote": "call thurs"
+        }
+      }
+    ]
+  }
+}

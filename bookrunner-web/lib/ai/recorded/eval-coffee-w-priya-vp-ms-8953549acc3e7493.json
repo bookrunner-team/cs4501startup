@@ -1,0 +1,153 @@
+{
+  "key": "8953549acc3e7493",
+  "kind": "analyze",
+  "note": "coffee w/ Priya (VP, MS M&A), grew up in Richmond too. her analyst Jordan runs the UVA recruiting list, reach out next week. sent thank you that night",
+  "writtenOn": "2026-10-22",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:48:37.058Z",
+  "people": {
+    "aaa4c22c-041b-4de3-882e-46e203978044": "Chris",
+    "30d14061-9ab0-47fb-9968-a23adb3aa130": "Dana"
+  },
+  "openTasks": {
+    "d82cd5b2-200e-41df-aa08-c084c3db6f2b": "Follow up with Chris",
+    "9bec817d-fbfd-418a-a340-7d3b9337c733": "Email Dana (associate at GS FIG NY)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Priya",
+          "quote": "Priya"
+        },
+        "title": {
+          "value": "VP",
+          "quote": "VP"
+        },
+        "firm": {
+          "value": "MS",
+          "quote": "MS"
+        },
+        "group": {
+          "value": "M&A",
+          "quote": "M&A"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "coffee w/ Priya"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Priya",
+            "quote": "Priya"
+          }
+        },
+        "text": {
+          "value": "Grew up in Richmond too.",
+          "quote": "grew up in Richmond too"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Priya",
+            "quote": "Priya"
+          }
+        },
+        "text": {
+          "value": "Her analyst Jordan runs the UVA recruiting list.",
+          "quote": "her analyst Jordan runs the UVA recruiting list"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Priya",
+            "quote": "Priya"
+          }
+        },
+        "taskKind": "thank_you",
+        "label": "Thank you sent to Priya after coffee chat",
+        "duePhrase": null
+      },
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Jordan",
+          "quote": "Jordan"
+        },
+        "title": {
+          "value": "Analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "MS",
+          "quote": "MS"
+        },
+        "group": {
+          "value": "M&A",
+          "quote": "MS M&A"
+        },
+        "stage": {
+          "value": "to_reach",
+          "quote": "reach out next week"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Jordan",
+            "quote": "Jordan"
+          }
+        },
+        "text": {
+          "value": "Runs the UVA recruiting list.",
+          "quote": "runs the UVA recruiting list"
+        }
+      },
+      {
+        "kind": "new_intro",
+        "from": {
+          "newName": {
+            "value": "Priya",
+            "quote": "Priya"
+          }
+        },
+        "to": {
+          "newName": {
+            "value": "Jordan",
+            "quote": "Jordan"
+          }
+        },
+        "evidence": {
+          "value": "Priya mentioned her analyst Jordan.",
+          "quote": "her analyst Jordan runs the UVA recruiting list"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Jordan",
+            "quote": "Jordan"
+          }
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to Jordan about UVA recruiting list",
+        "duePhrase": {
+          "value": "next week",
+          "quote": "next week"
+        }
+      }
+    ]
+  }
+}

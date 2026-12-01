@@ -1,0 +1,68 @@
+{
+  "key": "03ff3ea407044235",
+  "kind": "analyze",
+  "note": "Leo Grant, HL industrails analyst in chicago. follow up in 1 wk",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:44:44.248Z",
+  "people": {
+    "ae9f405f-6c17-4696-ad74-af3b86f83998": "Chris Park",
+    "784e01ba-e813-4999-8334-4b9b705a392d": "Dana",
+    "9daa24f1-2af5-4669-ba1f-1e78830e0b7a": "Priya Shah",
+    "1b279377-6ee2-40fd-9118-3b729087a088": "Jordan",
+    "517f5c1c-de6d-469e-abd1-9856cc4a1803": "Marcus Lee",
+    "60cd33c1-7a45-4e57-ba43-ee04f210659f": "Lauren Wu",
+    "c22b365d-c4e4-445e-838f-51ef3f39252c": "Ben Adler",
+    "b134eb7b-128c-42c8-b632-1b7740781cb8": "Kathryn Velloran",
+    "36f014fb-de34-4e19-82ec-d56d8582fb65": "Sam Torres"
+  },
+  "openTasks": {
+    "e365b968-bd61-4f05-89ee-2f3936a869fb": "Check in with Lauren",
+    "3a9c8890-4ab6-480b-911a-1f4170d8cdc4": "Reach out to Jordan (from Priya)",
+    "1cc3773e-d674-4ef9-a1ae-85f562e5b635": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Leo Grant",
+          "quote": "Leo Grant"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "HL",
+          "quote": "HL"
+        },
+        "group": {
+          "value": "industrails",
+          "quote": "industrails"
+        },
+        "city": {
+          "value": "chicago",
+          "quote": "chicago"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Leo Grant",
+            "quote": "Leo Grant"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Leo Grant",
+        "duePhrase": {
+          "value": "in 1 wk",
+          "quote": "in 1 wk"
+        }
+      }
+    ]
+  }
+}

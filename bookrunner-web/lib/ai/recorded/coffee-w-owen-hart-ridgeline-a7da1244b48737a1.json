@@ -3,36 +3,24 @@
   "kind": "analyze",
   "note": "coffee w/ Owen Hart, Ridgeline Capital (PE)",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.424Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:42:26.776Z",
   "people": {
-    "46ed3d9f-1bb4-4450-b8c5-99a6c8755e03": "Sarah Chen",
-    "f6f8d6a0-95ea-4508-b8a6-fbaec0346526": "Jordan Lee",
-    "d9885424-54dc-46e6-8b7f-7b62b5e4e19f": "Priya Shah",
-    "cc59ed30-e3cf-4d1b-a9ca-d9f228fc4c03": "Ben Kim",
-    "18d96765-81de-4a6b-8dde-d2f76f4cf063": "Marcus Webb",
-    "6397eff3-9d7b-4d3e-84fa-bd07f7893247": "Alex Rivera",
-    "7951d475-1fa2-4516-a0d7-b53844c5a36d": "Dana Ortiz"
+    "4a58e74b-a13a-45ff-97c4-83d1614dc7c0": "Sarah Chen",
+    "40b69900-286d-44f7-9352-291e932d3ae2": "Jordan Lee",
+    "3974a533-08f0-4286-b71d-c1bc53f98179": "Priya Shah",
+    "7e012662-d7fd-452e-9f26-5b82886f9122": "Ben Kim",
+    "7a2a65ad-fa14-4f45-9a25-aebabfa87cab": "Marcus Webb",
+    "37ffbab5-ad9d-4e13-9207-65fa916f3065": "Alex Rivera",
+    "085ec0e9-6402-442f-b6c9-80e094dba48d": "Dana Ortiz"
   },
   "openTasks": {
-    "c190b4d0-a1af-4404-be55-0bc811a4b896": "Reach out to Jordan",
-    "a3013b62-9751-41a3-958a-d45af81f1ece": "Follow up with Ben Kim"
+    "5aeabe77-e4c2-456b-adba-033becf42002": "Reach out to Jordan",
+    "67191d88-7609-4ab7-af2e-e5d623b1399d": "Follow up with Ben Kim"
   },
   "response": {
-    "verdict": "networking_note",
-    "suggestions": [
-      {
-        "kind": "new_person",
-        "name": {
-          "value": "Owen Hart",
-          "quote": "Owen Hart"
-        },
-        "firm": {
-          "value": "Ridgeline Capital",
-          "quote": "Ridgeline Capital"
-        }
-      }
-    ]
+    "verdict": "off_topic",
+    "suggestions": []
   }
 }

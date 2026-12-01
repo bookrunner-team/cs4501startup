@@ -3,21 +3,34 @@
   "kind": "brief",
   "note": "ABOUT: Priya Shah (Analyst, TMT, Goldman Sachs)\n<<<SAVED_NOTES\n[N1 2026-10-16] emailed Priya Shah, GS TMT, via Jordan. she likes semis coverage. reach out to Jordan this week to thank him\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.447Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:50:04.920Z",
   "people": {},
   "openTasks": {},
   "response": {
     "points": [
       {
-        "text": "emailed Priya Shah, GS TMT, via Jordan",
-        "evidence": "emailed Priya Shah, GS TMT, via Jordan",
+        "text": "Priya Shah is an Analyst in TMT at Goldman Sachs.",
+        "evidence": "\"Priya Shah, GS TMT\"",
+        "note": "N1"
+      },
+      {
+        "text": "She likes semis (semiconductors) coverage.",
+        "evidence": "\"she likes semis coverage\"",
+        "note": "N1"
+      },
+      {
+        "text": "The student was introduced to Priya via a mutual contact named Jordan.",
+        "evidence": "\"emailed Priya Shah, GS TMT, via Jordan\"",
         "note": "N1"
       }
     ],
     "askAbout": [
-      "What does a typical week look like in TMT?"
+      "How did you get into covering semiconductors within the TMT group at Goldman Sachs?",
+      "What trends in the semis space are you most focused on heading into the next cycle?",
+      "What does the day-to-day look like for an Analyst on the TMT desk at Goldman Sachs?",
+      "What advice would you give someone looking to break into TMT investment banking or equity research?"
     ]
   }
 }

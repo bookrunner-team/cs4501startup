@@ -1,0 +1,80 @@
+{
+  "key": "de005064b3e839db",
+  "kind": "analyze",
+  "note": "2nd call w/ Marcus (Evercore). he said reach out to Dana at Goldman FIG, she's an associate. at the end he said again that Dana is the best person to talk to about FIG",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:44:05.282Z",
+  "people": {
+    "9192d083-9273-43ac-a400-b72ec6c5c303": "Chris Park",
+    "39e6ef5b-6416-4c19-b2d2-25c993e1c09c": "Dana",
+    "5bc5d66b-45f3-45dc-b7d2-03b9a0c2950c": "Priya Shah",
+    "62f17c1a-eff7-4495-b9d0-07aba6c17b4d": "Jordan",
+    "500e5d6a-f7d1-4133-a8a0-36a591fa7210": "Marcus Lee",
+    "a677a9fc-f735-448c-a43e-ce306b35bc42": "Lauren Wu",
+    "4b57f54d-0454-44a9-95ba-61cd45a389bd": "Ben Adler",
+    "72a48f7b-43ee-4102-916b-d225ef80791e": "Kathryn Velloran",
+    "0a78a5a8-d6ee-457a-89c0-4fce4112364c": "Sam Torres"
+  },
+  "openTasks": {
+    "be40ed84-f950-4e7a-ba60-74ee790e8311": "Check in with Lauren",
+    "538c9fd2-53b2-4653-b572-dfecd6669dfe": "Reach out to Jordan (from Priya)",
+    "7da52df6-a1a5-45dc-ab29-c8ecc8bf338c": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "500e5d6a-f7d1-4133-a8a0-36a591fa7210",
+          "quote": "Marcus"
+        },
+        "text": {
+          "value": "2nd call with Marcus",
+          "quote": "2nd call w/ Marcus"
+        }
+      },
+      {
+        "kind": "new_intro",
+        "from": {
+          "existingId": "500e5d6a-f7d1-4133-a8a0-36a591fa7210",
+          "quote": "Marcus"
+        },
+        "to": {
+          "existingId": "39e6ef5b-6416-4c19-b2d2-25c993e1c09c",
+          "quote": "Dana"
+        },
+        "evidence": {
+          "value": "Marcus recommended reaching out to Dana",
+          "quote": "he said reach out to Dana at Goldman FIG"
+        }
+      },
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "39e6ef5b-6416-4c19-b2d2-25c993e1c09c",
+          "quote": "Dana at Goldman FIG"
+        },
+        "set": {
+          "title": {
+            "value": "Associate",
+            "quote": "she's an associate"
+          }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "39e6ef5b-6416-4c19-b2d2-25c993e1c09c",
+          "quote": "Dana"
+        },
+        "text": {
+          "value": "Marcus said Dana is the best person to talk to about FIG",
+          "quote": "Dana is the best person to talk to about FIG"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "key": "b1fb2af6d8d40261",
+  "kind": "analyze",
+  "note": "Marcus, analyst at Evercore M&A, super helpful on technicals. follow up in 2 wks",
+  "writtenOn": "2026-10-30",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:48:56.524Z",
+  "people": {
+    "aaa4c22c-041b-4de3-882e-46e203978044": "Chris",
+    "30d14061-9ab0-47fb-9968-a23adb3aa130": "Dana",
+    "0c60e85f-06d6-4476-9383-e3602a682065": "Priya",
+    "2bf629ec-a98f-42a8-a4da-78e681e1530d": "Jordan",
+    "8e33d53a-bbc1-4abf-a513-bc2a01dcb50f": "Sam",
+    "80c3575e-34bf-4e8f-afad-5dc10cfdde99": "Alex"
+  },
+  "openTasks": {
+    "d82cd5b2-200e-41df-aa08-c084c3db6f2b": "Follow up with Chris",
+    "c52a497b-19c5-4918-9caf-3602dccfbaa2": "Reach out to Jordan about UVA recruiting list",
+    "a9c23523-b9f8-44d7-abea-9aff0efebf88": "Ping Alex after Thanksgiving",
+    "090a265c-4300-4d0c-a3ab-98736aa8085a": "Send Dana resume"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Marcus",
+          "quote": "Marcus"
+        },
+        "title": {
+          "value": "Analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "Evercore",
+          "quote": "Evercore"
+        },
+        "group": {
+          "value": "M&A",
+          "quote": "M&A"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "super helpful on technicals"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Marcus",
+            "quote": "Marcus"
+          }
+        },
+        "text": {
+          "value": "Super helpful on technicals",
+          "quote": "super helpful on technicals"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Marcus",
+            "quote": "Marcus"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Marcus",
+        "duePhrase": {
+          "value": "in 2 wks",
+          "quote": "in 2 wks"
+        }
+      }
+    ]
+  }
+}

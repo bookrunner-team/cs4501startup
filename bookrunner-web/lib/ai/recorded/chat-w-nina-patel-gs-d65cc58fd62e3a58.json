@@ -3,21 +3,21 @@
   "kind": "analyze",
   "note": "chat w/ Nina Patel, GS natural resources",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.422Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:42:24.517Z",
   "people": {
-    "26d64dd1-c237-4c7a-bc17-20f069000779": "Sarah Chen",
-    "13ebec5b-964b-4a39-919e-014066e4cff5": "Jordan Lee",
-    "a3138cc7-2ff1-479e-a664-aa4b9f2f5f75": "Priya Shah",
-    "f4dccc15-4145-4fa4-a7db-63b90491aa04": "Ben Kim",
-    "cd15d76e-9065-4ef8-b95b-784737ec9dd4": "Marcus Webb",
-    "4289aa62-99db-428b-82e1-c80ab56c1ce7": "Alex Rivera",
-    "ae584773-e254-4a91-a62b-2d845efed44d": "Dana Ortiz"
+    "373aca41-7a14-4572-b694-c7c9a99651d9": "Sarah Chen",
+    "ac7b3afe-a5d1-4490-b4f9-fe8a40d392ee": "Jordan Lee",
+    "2d4d70c6-4bac-42a4-98eb-9820d3cc16ef": "Priya Shah",
+    "1a27fc1a-0115-455f-964d-8724df8db57c": "Ben Kim",
+    "0aa61d72-f3bc-4b90-a56b-b3f983005c1a": "Marcus Webb",
+    "9101fa6d-5983-4cfc-83da-af9120dbc17d": "Alex Rivera",
+    "eb27db24-8a25-496b-b23d-a97358a9a37c": "Dana Ortiz"
   },
   "openTasks": {
-    "0a8d00fc-7493-4fb4-89a6-26ea806c93d9": "Reach out to Jordan",
-    "219d0e15-7781-41e6-9b82-29970b1cad01": "Follow up with Ben Kim"
+    "e1ddefce-796d-4938-b7b1-ff723353932c": "Reach out to Jordan",
+    "3e287ab6-7b4f-4067-a1f1-f69241ae2478": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -35,6 +35,10 @@
         "group": {
           "value": "natural resources",
           "quote": "natural resources"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "chat w/"
         }
       }
     ]

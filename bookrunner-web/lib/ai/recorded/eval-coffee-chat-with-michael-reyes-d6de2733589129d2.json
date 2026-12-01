@@ -1,0 +1,72 @@
+{
+  "key": "d6de2733589129d2",
+  "kind": "analyze",
+  "note": "Coffee chat with Michael Reyes, Associate at Morgan Stanley in the Healthcare group, New York. Follow up in 2 weeks.",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:43:40.813Z",
+  "people": {
+    "651f0e5e-0f6d-4f11-8dde-b67a8bd3a15d": "Chris Park",
+    "0ed1951c-b54d-440b-a3a8-8da194cb9600": "Dana",
+    "ee81b3b0-4337-40bd-8b55-6520b8636133": "Priya Shah",
+    "f0b1eb39-69db-4d5c-9290-2137ca28c1fd": "Jordan",
+    "9b55ee09-81f5-4117-a2b7-d42f5310703d": "Marcus Lee",
+    "326b8035-7ed4-43d7-9887-1de2230dc8a8": "Lauren Wu",
+    "e5645a62-3e45-44d2-a0a2-5e59f75f05ae": "Ben Adler",
+    "c98d3f51-ba90-4a91-b9d7-b48d78d804f0": "Kathryn Velloran",
+    "6e5e2cc7-886c-465a-8823-1ddf8fd5c234": "Sam Torres"
+  },
+  "openTasks": {
+    "689efc29-3b76-472e-90bd-76426aa73eac": "Check in with Lauren",
+    "9d7e2f76-637d-4d23-b786-c0e9d1076237": "Reach out to Jordan (from Priya)",
+    "e58532ff-390d-4c27-bb3a-edb92072a496": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Michael Reyes",
+          "quote": "Michael Reyes"
+        },
+        "title": {
+          "value": "Associate",
+          "quote": "Associate"
+        },
+        "firm": {
+          "value": "Morgan Stanley",
+          "quote": "Morgan Stanley"
+        },
+        "group": {
+          "value": "Healthcare",
+          "quote": "Healthcare"
+        },
+        "city": {
+          "value": "New York",
+          "quote": "New York"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "Coffee chat"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Michael Reyes",
+            "quote": "Michael Reyes"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Michael Reyes",
+        "duePhrase": {
+          "value": "in 2 weeks",
+          "quote": "in 2 weeks"
+        }
+      }
+    ]
+  }
+}

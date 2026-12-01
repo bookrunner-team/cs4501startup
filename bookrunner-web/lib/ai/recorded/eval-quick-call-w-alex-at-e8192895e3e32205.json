@@ -1,0 +1,74 @@
+{
+  "key": "e8192895e3e32205",
+  "kind": "analyze",
+  "note": "quick call w/ Alex at GS healthcare, said Guggenheim's HC team is hiring, ping him after Thanksgiving",
+  "writtenOn": "2026-10-27",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:48:45.397Z",
+  "people": {
+    "aaa4c22c-041b-4de3-882e-46e203978044": "Chris",
+    "30d14061-9ab0-47fb-9968-a23adb3aa130": "Dana",
+    "0c60e85f-06d6-4476-9383-e3602a682065": "Priya",
+    "2bf629ec-a98f-42a8-a4da-78e681e1530d": "Jordan",
+    "8e33d53a-bbc1-4abf-a513-bc2a01dcb50f": "Sam"
+  },
+  "openTasks": {
+    "d82cd5b2-200e-41df-aa08-c084c3db6f2b": "Follow up with Chris",
+    "9bec817d-fbfd-418a-a340-7d3b9337c733": "Email Dana (associate at GS FIG NY)",
+    "6130cbc6-b1fe-4340-891a-e7b129da6953": "Thank you sent to Priya after coffee chat",
+    "c52a497b-19c5-4918-9caf-3602dccfbaa2": "Reach out to Jordan about UVA recruiting list"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Alex",
+          "quote": "Alex"
+        },
+        "firm": {
+          "value": "GS",
+          "quote": "GS"
+        },
+        "group": {
+          "value": "healthcare",
+          "quote": "healthcare"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "quick call w/ Alex"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Alex",
+            "quote": "Alex"
+          }
+        },
+        "text": {
+          "value": "Said Guggenheim's HC team is hiring",
+          "quote": "Guggenheim's HC team is hiring"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Alex",
+            "quote": "Alex"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Ping Alex after Thanksgiving",
+        "duePhrase": {
+          "value": "after Thanksgiving",
+          "quote": "after Thanksgiving"
+        }
+      }
+    ]
+  }
+}

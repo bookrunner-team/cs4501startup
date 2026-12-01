@@ -1,0 +1,79 @@
+{
+  "key": "a4d36c62cd42cac4",
+  "kind": "analyze",
+  "note": "chat w/ Sophia Martin, Moelis M&A analyst. she said follow up on oct 10 about the info session, and our next coffee is nov 31",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:44:28.363Z",
+  "people": {
+    "11c37d3b-02b2-4aa4-a451-f4b3a9b38553": "Chris Park",
+    "72e62009-fea8-4653-b79c-debff50da629": "Dana",
+    "bed8b3ba-85fb-4d5c-a4e2-df1ceb25fb46": "Priya Shah",
+    "839a3741-b7bb-4504-914c-ccbfac03cc89": "Jordan",
+    "7cc009f1-ded8-4536-90db-665cf5ccca61": "Marcus Lee",
+    "de7b4e48-84c5-4478-911d-3730913bf1e9": "Lauren Wu",
+    "9867891c-3df2-444b-beb9-2bc8ad1007ce": "Ben Adler",
+    "6eeae388-4d8f-41be-adb2-659d0cf0b594": "Kathryn Velloran",
+    "47c5a109-e99b-4dba-8119-e44da8f38b4f": "Sam Torres"
+  },
+  "openTasks": {
+    "3d990071-4757-4309-a51a-4884b9acd2e9": "Check in with Lauren",
+    "54ad1c2d-3d9b-487a-8482-c2d01fffb5ae": "Reach out to Jordan (from Priya)",
+    "a052a86d-2a7d-4602-9711-51f306071002": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Sophia Martin",
+          "quote": "Sophia Martin"
+        },
+        "firm": {
+          "value": "Moelis",
+          "quote": "Moelis"
+        },
+        "group": {
+          "value": "M&A",
+          "quote": "M&A"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "chat w/ Sophia Martin"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Sophia Martin",
+            "quote": "Sophia Martin"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up about the info session",
+        "duePhrase": {
+          "value": "oct 10",
+          "quote": "oct 10"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Sophia Martin",
+            "quote": "Sophia Martin"
+          }
+        },
+        "taskKind": "chat",
+        "label": "Next coffee chat",
+        "duePhrase": {
+          "value": "nov 31",
+          "quote": "nov 31"
+        }
+      }
+    ]
+  }
+}

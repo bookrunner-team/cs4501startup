@@ -1,0 +1,93 @@
+{
+  "key": "44f52987ca51c1af",
+  "kind": "analyze",
+  "note": "2nd call w/ Theodore - intro'd me to James Holt (MD, Evr). sent thank you",
+  "writtenOn": "2026-09-24",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:46:00.180Z",
+  "people": {
+    "0503b111-26e5-4485-af29-7a742043f1b5": "Riley Kerr",
+    "b595b57c-1624-4118-9de8-57a8446730fe": "Teddy Brandt"
+  },
+  "openTasks": {
+    "f814bad8-4b5a-4de9-8c00-9e8b180e5bab": "Follow up with Riley Kerr",
+    "8f7c8c8c-c89a-4bb4-8031-9b8b135fa1f5": "Call again with Teddy Brandt"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "close_task",
+        "taskId": "8f7c8c8c-c89a-4bb4-8031-9b8b135fa1f5",
+        "person": {
+          "existingId": "b595b57c-1624-4118-9de8-57a8446730fe",
+          "quote": "Theodore"
+        },
+        "evidence": {
+          "value": "2nd call completed",
+          "quote": "2nd call w/ Theodore"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "b595b57c-1624-4118-9de8-57a8446730fe",
+          "quote": "Theodore"
+        },
+        "text": {
+          "value": "2nd call; intro'd me to James Holt (MD, Evr); sent thank you",
+          "quote": "2nd call w/ Theodore - intro'd me to James Holt (MD, Evr). sent thank you"
+        }
+      },
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "James Holt",
+          "quote": "James Holt"
+        },
+        "title": {
+          "value": "MD",
+          "quote": "MD"
+        },
+        "firm": {
+          "value": "Evr",
+          "quote": "Evr"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "intro'd me to James Holt"
+        }
+      },
+      {
+        "kind": "new_intro",
+        "from": {
+          "existingId": "b595b57c-1624-4118-9de8-57a8446730fe",
+          "quote": "Theodore"
+        },
+        "to": {
+          "newName": {
+            "value": "James Holt",
+            "quote": "James Holt"
+          }
+        },
+        "evidence": {
+          "value": "Theodore intro'd me to James Holt",
+          "quote": "intro'd me to James Holt"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "James Holt",
+            "quote": "James Holt"
+          }
+        },
+        "taskKind": "thank_you",
+        "label": "Send thank you to James Holt",
+        "duePhrase": null
+      }
+    ]
+  }
+}

@@ -3,40 +3,24 @@
   "kind": "analyze",
   "note": "met an associate from Carlyle at the info session",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.423Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:42:25.610Z",
   "people": {
-    "b57a7e0a-3b3a-497e-b60d-48de258c4574": "Sarah Chen",
-    "b5fba54d-5c7c-45b2-9eec-1b908ee8cc52": "Jordan Lee",
-    "c9b02a12-1899-4a2b-a807-5e5c7727f839": "Priya Shah",
-    "2dab3664-6495-4302-bbf5-2e10a98391df": "Ben Kim",
-    "a3c08850-7f3f-4d9d-8e78-69b7ac5c54f8": "Marcus Webb",
-    "162ac5f8-6e03-4857-a8f9-ea8b744272b7": "Alex Rivera",
-    "8ebe0f91-d761-4ff3-aed3-a127d1ad39df": "Dana Ortiz"
+    "bf05b789-1e46-4406-a4a5-27258ba5f497": "Sarah Chen",
+    "2a194316-26ac-402c-afa6-d6fc5545e703": "Jordan Lee",
+    "a59b99a1-e720-4228-875c-c0f93d754a48": "Priya Shah",
+    "f11af32d-2c2e-4f9d-8bda-b6beccdac8fc": "Ben Kim",
+    "b487dbbd-e071-469e-bc2e-6e27510e83a1": "Marcus Webb",
+    "939d11b2-ddad-4ff0-913a-b6acbc4ec4c2": "Alex Rivera",
+    "ee5da48e-d76b-4989-8ebf-46d2856e6ad9": "Dana Ortiz"
   },
   "openTasks": {
-    "fdf6605d-f72a-4611-9f71-2e9db658e32f": "Reach out to Jordan",
-    "63b09dcd-a006-4b77-a02f-db8e4d89fc00": "Follow up with Ben Kim"
+    "d157689f-b76b-47eb-b76f-7993a7c59e4e": "Reach out to Jordan",
+    "811b19e0-85a7-4125-a9f3-491296af143b": "Follow up with Ben Kim"
   },
   "response": {
-    "verdict": "networking_note",
-    "suggestions": [
-      {
-        "kind": "new_person",
-        "name": {
-          "value": "Carlyle associate",
-          "quote": null
-        },
-        "title": {
-          "value": "Associate",
-          "quote": "associate"
-        },
-        "firm": {
-          "value": "Carlyle",
-          "quote": "Carlyle"
-        }
-      }
-    ]
+    "verdict": "off_topic",
+    "suggestions": []
   }
 }

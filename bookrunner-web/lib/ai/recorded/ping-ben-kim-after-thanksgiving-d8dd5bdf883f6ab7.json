@@ -3,33 +3,32 @@
   "kind": "analyze",
   "note": "ping Ben Kim after Thanksgiving",
   "writtenOn": "2026-11-23",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.427Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:42:33.533Z",
   "people": {
-    "2424abf4-ffb7-4339-85b4-d637dd571306": "Sarah Chen",
-    "4a1d9d73-32ae-4662-be67-83ab701f40a1": "Jordan Lee",
-    "6387a98f-732f-4be4-821d-d36c33c96f0c": "Priya Shah",
-    "0ba8e707-d37b-4aa8-b28f-029cd841439d": "Ben Kim",
-    "b73ba6d9-b130-4cd6-acbb-c2958fdaf6cc": "Marcus Webb",
-    "aef08874-89e6-4080-9cee-ecdd3b8d8347": "Alex Rivera",
-    "67c87425-e6c8-47a4-8076-42806b1172de": "Dana Ortiz"
+    "6e09d066-9eff-4efa-b92f-f887376def3d": "Sarah Chen",
+    "07e02673-8113-46bc-8f4c-bdcf2a5bd210": "Jordan Lee",
+    "92d0358d-b7af-49c6-8424-934b1ffd0b33": "Priya Shah",
+    "4874ed79-0027-4173-af03-c8663b946a42": "Ben Kim",
+    "3b6814c9-ca19-4fd5-9b14-ef754326cdca": "Marcus Webb",
+    "d6f46362-6f3b-4b90-b0d3-16ed3398284d": "Alex Rivera",
+    "dd83f5e1-5465-4c36-b162-6826808cf696": "Dana Ortiz"
   },
   "openTasks": {
-    "a585a4d6-e0d9-43a0-a6ca-ffb6ecfe8100": "Reach out to Jordan",
-    "80d90ccc-0e91-4e3f-b040-3d28cda23a55": "Follow up with Ben Kim"
+    "9561658b-0f90-45c6-b253-e660093bac6f": "Reach out to Jordan",
+    "da4a62c3-2484-4032-a968-9525bdc92f54": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "new_task",
+        "kind": "update_task",
+        "taskId": "da4a62c3-2484-4032-a968-9525bdc92f54",
         "person": {
-          "existingId": "0ba8e707-d37b-4aa8-b28f-029cd841439d",
+          "existingId": "4874ed79-0027-4173-af03-c8663b946a42",
           "quote": "Ben Kim"
         },
-        "taskKind": "follow_up",
-        "label": "Follow up with Ben Kim",
         "duePhrase": {
           "value": "after Thanksgiving",
           "quote": "after Thanksgiving"

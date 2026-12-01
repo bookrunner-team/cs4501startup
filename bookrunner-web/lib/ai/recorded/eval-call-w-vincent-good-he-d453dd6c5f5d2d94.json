@@ -1,0 +1,58 @@
+{
+  "key": "d453dd6c5f5d2d94",
+  "kind": "analyze",
+  "note": "call w/ Vincent, good. he's in DCM",
+  "writtenOn": "2026-10-20",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:47:06.940Z",
+  "people": {
+    "0503b111-26e5-4485-af29-7a742043f1b5": "Riley Kerr",
+    "b595b57c-1624-4118-9de8-57a8446730fe": "Teddy Brandt",
+    "4bfa4bbc-fc81-4527-b7b0-f4c5f6f57144": "James Holt",
+    "c13b3612-a6a3-4558-b4d1-c462af4c2ffe": "Stuart",
+    "b1b2502c-c604-4ad4-8a64-71651666fd62": "Gavin Moss",
+    "62a92097-f377-4c7c-b9cf-815c4d7ed350": "Joe Carr",
+    "b7530f2c-4e4c-4f8e-b830-fdfb4944c149": "Davis Burke",
+    "84a4b598-1b1b-45f9-a923-9ea7c226c192": "Sarah Dunn",
+    "a89be8aa-6f24-4721-a027-88291654d172": "Victor Hollis",
+    "6e3df626-85de-48ed-a8a0-21b4c29787c2": "Nick Gorski",
+    "0fdeaa76-4a6b-407a-8634-e2e16e1ece5e": "Thomas Grant",
+    "034bc259-edc9-4c60-947d-c39b4a890521": "Josh Feng",
+    "3ee3e5c5-2e04-4a5e-8655-21485c418afa": "Marlene Fahey",
+    "8703ec6a-67ad-4fa2-aa3b-f2985de4e1dc": "Maurice Webb",
+    "1cbbae77-36f7-49ef-9827-48481b149762": "Baker Reid"
+  },
+  "openTasks": {
+    "f814bad8-4b5a-4de9-8c00-9e8b180e5bab": "Follow up with Riley Kerr",
+    "8f7c8c8c-c89a-4bb4-8031-9b8b135fa1f5": "Call again with Teddy Brandt",
+    "42ced0db-3a49-4d0f-adf2-87fb3e7099f2": "Send thank you to James Holt",
+    "ecbc889d-f218-43c4-8adc-90e14d5b1e9a": "Follow up with Stuart closer to app date",
+    "068510eb-f173-4957-bc8e-78bfdd1ce27f": "Call again with Gavin Moss",
+    "63a4e856-c5ea-43fc-8b37-a6f9327b7bfb": "Reach out to Joe Carr before finance trek",
+    "4255557e-75bd-4c41-8847-8a08a9e0f627": "Call with Nick Gorski",
+    "500bf1ed-061f-4f39-91bf-1e7ac0965c74": "Follow up with Marlene Fahey",
+    "18369327-e08b-454c-8d8b-e64601fe0b69": "Send thank you to Baker Reid",
+    "c983165e-f333-4024-a7b1-967cf3576105": "Reach back out to Josh Feng"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Vincent",
+          "quote": "Vincent"
+        },
+        "group": {
+          "value": "DCM",
+          "quote": "DCM"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "call w/ Vincent, good"
+        }
+      }
+    ]
+  }
+}

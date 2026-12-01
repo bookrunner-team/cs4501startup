@@ -3,35 +3,59 @@
   "kind": "analyze",
   "note": "coffee with Benjamin Kim",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.420Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:42:15.463Z",
   "people": {
-    "f6a9b3b6-6f48-4f74-a687-e3252795361b": "Sarah Chen",
-    "6b941a50-4d8c-4166-b95e-efb0909c2efe": "Jordan Lee",
-    "c86dbf77-906c-4a49-9be9-b89311359cd4": "Priya Shah",
-    "062b39cf-cdd8-4883-b245-e699d3442e47": "Ben Kim",
-    "f40a0d73-c4a5-472e-929a-cb10f8aae561": "Marcus Webb",
-    "ce25fe0b-06f0-40d2-b8f6-ff3bfc7e3078": "Alex Rivera",
-    "3d331b4b-2849-457a-b123-5d94809ca11f": "Dana Ortiz"
+    "b6886a46-a10c-4032-ae3c-fd02a48924d4": "Sarah Chen",
+    "d3147915-8f1d-4b52-97ac-de08e275049f": "Jordan Lee",
+    "30c29179-d39b-4b4f-814b-9163b42c1c04": "Priya Shah",
+    "ce1408b0-0b22-49d3-8f5b-8ff74973372f": "Ben Kim",
+    "1fbdad33-dd5b-4986-8f88-5d61b9191513": "Marcus Webb",
+    "0c817292-b297-4960-9c2b-758ac5f72c29": "Alex Rivera",
+    "ab1cb1d2-4ee7-4f7f-be64-a51ab0da6e08": "Dana Ortiz"
   },
   "openTasks": {
-    "f84fea14-2f5a-47f5-bc73-947b74bcd6da": "Reach out to Jordan",
-    "6e214921-f7e2-4fdb-ae4a-523d3c6df123": "Follow up with Ben Kim"
+    "4f39d25a-7b44-4355-bc09-c037503f470f": "Reach out to Jordan",
+    "a5f9c521-de75-4189-818e-0b762d47198c": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "timeline",
+        "kind": "update_person",
         "person": {
-          "existingId": "062b39cf-cdd8-4883-b245-e699d3442e47",
+          "existingId": "ce1408b0-0b22-49d3-8f5b-8ff74973372f",
           "quote": "Benjamin Kim"
         },
-        "text": {
-          "value": "coffee",
-          "quote": "coffee"
+        "set": {
+          "stage": {
+            "value": "chatted",
+            "quote": "coffee with Benjamin Kim"
+          }
         }
+      },
+      {
+        "kind": "close_task",
+        "taskId": "a5f9c521-de75-4189-818e-0b762d47198c",
+        "person": {
+          "existingId": "ce1408b0-0b22-49d3-8f5b-8ff74973372f",
+          "quote": "Benjamin Kim"
+        },
+        "evidence": {
+          "value": "coffee chat happened",
+          "quote": "coffee with Benjamin Kim"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "ce1408b0-0b22-49d3-8f5b-8ff74973372f",
+          "quote": "Benjamin Kim"
+        },
+        "taskKind": "thank_you",
+        "label": "Send thank-you to Ben Kim after coffee",
+        "duePhrase": null
       }
     ]
   }

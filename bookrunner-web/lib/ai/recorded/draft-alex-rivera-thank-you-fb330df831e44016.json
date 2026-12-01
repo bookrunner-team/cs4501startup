@@ -3,18 +3,24 @@
   "kind": "draft",
   "note": "KIND: thank_you\nTO: Alex Rivera (Analyst, M&A, PJT Partners)\n<<<SAVED_NOTES\n[N1 2026-10-15] Sarah intro'd me to Alex Rivera at PJT M&A\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.448Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:50:20.995Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "subject": "Thank you",
+    "subject": "Thank You – Our Conversation",
     "greetingName": "Alex",
-    "signoff": "Best,",
     "paragraphs": [
-      "Thank you again for your time. I really appreciated it."
+      "Thank you so much for taking the time to speak with me. I really appreciated the chance to learn more about your experience in M&A at PJT Partners.",
+      "Our conversation gave me a lot to think about, and I'm grateful for your insights and generosity with your time."
     ],
-    "claims": []
+    "signoff": "Best regards,",
+    "claims": [
+      {
+        "text": "your experience in M&A at PJT Partners",
+        "evidence": "Alex Rivera at PJT M&A"
+      }
+    ]
   }
 }

@@ -1,0 +1,78 @@
+{
+  "key": "577eed7f4956affb",
+  "kind": "analyze",
+  "note": "marcus lee (evercore) update: he just got promoted to associate. evercore superdays are nov 12, he'll put in a word for me. check in nov 13 to debrief",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:44:49.766Z",
+  "people": {
+    "b00dfe47-eaba-43db-8484-ba9d30cb64bb": "Chris Park",
+    "82896b0e-aa7a-46dc-acc2-50e1b061812b": "Dana",
+    "61cbbf55-3919-4930-8564-ab742f52c32a": "Priya Shah",
+    "57ef6905-61f4-452f-9be2-d4aa44930d44": "Jordan",
+    "d7141e22-0a32-4333-9241-aaec6b6980c7": "Marcus Lee",
+    "24b20d5f-39e7-4a8f-ba36-a24dbd871b3a": "Lauren Wu",
+    "8e4f5f6e-0f7e-466c-af6c-0821769ade51": "Ben Adler",
+    "00bb79f5-097d-4d59-923e-3b27704b1f7e": "Kathryn Velloran",
+    "046c9fb9-0134-4fb2-80c6-9b226ee18496": "Sam Torres"
+  },
+  "openTasks": {
+    "5ff71b84-d943-491a-9e65-668f6f8573b2": "Check in with Lauren",
+    "a670dbe1-eda8-4743-9a50-c3b4d65aa330": "Reach out to Jordan (from Priya)",
+    "eef340d9-02ae-4cec-9245-0ebb99065ffa": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "d7141e22-0a32-4333-9241-aaec6b6980c7",
+          "quote": "marcus lee (evercore)"
+        },
+        "text": {
+          "value": "Promoted to associate",
+          "quote": "just got promoted to associate"
+        }
+      },
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "d7141e22-0a32-4333-9241-aaec6b6980c7",
+          "quote": "marcus lee (evercore)"
+        },
+        "set": {
+          "title": {
+            "value": "Associate",
+            "quote": "promoted to associate"
+          }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "d7141e22-0a32-4333-9241-aaec6b6980c7",
+          "quote": "marcus lee (evercore)"
+        },
+        "text": {
+          "value": "Evercore superdays are Nov 12; he will put in a word",
+          "quote": "evercore superdays are nov 12, he'll put in a word for me"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "d7141e22-0a32-4333-9241-aaec6b6980c7",
+          "quote": "marcus lee (evercore)"
+        },
+        "taskKind": "follow_up",
+        "label": "Check in with Marcus to debrief after superdays",
+        "duePhrase": {
+          "value": "nov 13",
+          "quote": "check in nov 13 to debrief"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "key": "d9391e87923d6997",
+  "kind": "analyze",
+  "note": "call w/ Derek Ng, analyst JPN TNT in SF. follow up in 2 wks",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:44:32.927Z",
+  "people": {
+    "9437d420-ad84-4235-8707-799979775659": "Chris Park",
+    "8f515a3a-08cb-46ed-9257-e7f8dca3a3fd": "Dana",
+    "8dd69e92-673c-4176-a217-9ad2f26cb04a": "Priya Shah",
+    "4ecaf407-6538-4175-9bed-ed965480d273": "Jordan",
+    "cb41bafe-c954-489f-9153-dfa5760b3be4": "Marcus Lee",
+    "8e0c294e-adf5-4c2c-97ea-b973c5bd0195": "Lauren Wu",
+    "10ec17fe-abbd-41bc-b98f-f88030b03654": "Ben Adler",
+    "e1600dfe-f45a-4e47-96cb-6e10e07cfb69": "Kathryn Velloran",
+    "63246fc1-2771-4ff5-87b6-1fccf5a15457": "Sam Torres"
+  },
+  "openTasks": {
+    "2b46fe9e-ac6b-4e79-9540-73b58950fbbd": "Check in with Lauren",
+    "1c4bc722-83c9-4efe-9586-865618d16ed7": "Reach out to Jordan (from Priya)",
+    "50638cc6-b82f-4d78-90d8-7ba42421b332": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Derek Ng",
+          "quote": "Derek Ng"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "JPN",
+          "quote": "JPN"
+        },
+        "group": {
+          "value": "TNT",
+          "quote": "TNT"
+        },
+        "city": {
+          "value": "SF",
+          "quote": "SF"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "call w/"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Derek Ng",
+            "quote": "Derek Ng"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Derek Ng",
+        "duePhrase": {
+          "value": "in 2 wks",
+          "quote": "in 2 wks"
+        }
+      }
+    ]
+  }
+}

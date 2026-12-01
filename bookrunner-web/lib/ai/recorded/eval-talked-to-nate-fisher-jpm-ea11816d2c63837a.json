@@ -1,0 +1,66 @@
+{
+  "key": "ea11816d2c63837a",
+  "kind": "analyze",
+  "note": "talked to Nate Fisher, JPM healthcare analyst. good chat about the group, he was really nice. said to keep in touch",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:43:48.806Z",
+  "people": {
+    "045fed2c-a69e-4d84-8489-fe1842109d4f": "Chris Park",
+    "16d74806-8258-4cbe-9c03-6e9f9bd9654f": "Dana",
+    "22849ee7-c678-4a88-9748-d4cebed05a2a": "Priya Shah",
+    "ac137148-e918-40c0-8cdc-5cd006374ac6": "Jordan",
+    "d0e1cf45-e5c3-4b5d-bbda-ac0f7473ce8d": "Marcus Lee",
+    "d7ced91e-7e0e-436a-bc91-a62a4743af71": "Lauren Wu",
+    "12362ba9-01c0-4c78-9fc0-e5a772fec1be": "Ben Adler",
+    "a6fa3670-a4d1-4e5c-be80-f5d9ff6f5058": "Kathryn Velloran",
+    "172f223f-a244-49dc-a3fd-3b4d29a2fb15": "Sam Torres"
+  },
+  "openTasks": {
+    "052a657e-1cd9-4d8f-afcc-4c0aeea333b3": "Check in with Lauren",
+    "6b35929b-ece4-4948-80eb-b0cc3916fe84": "Reach out to Jordan (from Priya)",
+    "dc392955-1a95-42d8-a6ab-7fb07269238f": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Nate Fisher",
+          "quote": "Nate Fisher"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "JPM",
+          "quote": "JPM"
+        },
+        "group": {
+          "value": "healthcare",
+          "quote": "healthcare"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "talked to"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Nate Fisher",
+            "quote": "Nate Fisher"
+          }
+        },
+        "text": {
+          "value": "Good chat about the group, he was really nice.",
+          "quote": "good chat about the group, he was really nice"
+        }
+      }
+    ]
+  }
+}

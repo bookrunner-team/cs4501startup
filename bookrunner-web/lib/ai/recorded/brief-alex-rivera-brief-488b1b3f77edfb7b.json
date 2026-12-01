@@ -3,15 +3,29 @@
   "kind": "brief",
   "note": "ABOUT: Alex Rivera (Analyst, M&A, PJT Partners)\n<<<SAVED_NOTES\n[N1 2026-10-15] Sarah intro'd me to Alex Rivera at PJT M&A\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.448Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:50:33.097Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "points": [],
+    "points": [
+      {
+        "text": "Alex Rivera works as an Analyst in M&A at PJT Partners.",
+        "evidence": "\"Alex Rivera at PJT M&A\"",
+        "note": "N1"
+      },
+      {
+        "text": "The student was introduced to Alex Rivera by someone named Sarah.",
+        "evidence": "\"Sarah intro'd me to Alex Rivera\"",
+        "note": "N1"
+      }
+    ],
     "askAbout": [
-      "What does a typical week look like in M&A?"
+      "What types of M&A transactions does Alex focus on at PJT Partners?",
+      "How did Alex break into M&A advisory, and what drew him to PJT Partners specifically?",
+      "What trends is Alex currently seeing in the M&A market?",
+      "What advice would Alex give to someone looking to pursue a career in M&A?"
     ]
   }
 }

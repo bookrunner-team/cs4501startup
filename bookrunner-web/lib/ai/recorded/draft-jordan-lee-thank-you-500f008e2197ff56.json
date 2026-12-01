@@ -3,22 +3,32 @@
   "kind": "draft",
   "note": "KIND: thank_you\nTO: Jordan Lee (Associate, RX, Lazard)\n<<<SAVED_NOTES\n[N1 2026-10-02] Jordan Lee, Lazard RX, met at the info session. offered to intro me to Sarah and Priya\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.445Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T06:49:40.332Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "subject": "Thank you",
+    "subject": "Thank You – Great Connecting at the Info Session",
     "greetingName": "Jordan",
-    "signoff": "Best,",
     "paragraphs": [
-      "Thank you for taking the time to chat. I especially enjoyed hearing met at the info session."
+      "Thank you so much for taking the time to chat with me at the info session – I really enjoyed our conversation and learning more about your work in restructuring at Lazard.",
+      "I also truly appreciate your offer to introduce me to Sarah and Priya. That means a lot, and I look forward to connecting with them.",
+      "I hope to stay in touch, and please don't hesitate to reach out if there's ever anything I can do on my end. Thanks again for your generosity with your time!"
     ],
+    "signoff": "Best regards,",
     "claims": [
       {
-        "text": "met at the info session",
+        "text": "your work in restructuring at Lazard",
+        "evidence": "Jordan Lee, Lazard RX"
+      },
+      {
+        "text": "at the info session",
         "evidence": "met at the info session"
+      },
+      {
+        "text": "your offer to introduce me to Sarah and Priya",
+        "evidence": "offered to intro me to Sarah and Priya"
       }
     ]
   }
