@@ -41,6 +41,17 @@ describe("auth server", () => {
     expect(await getCurrentUser()).toMatchObject({ id: "u1", name: "Sarah Chen" });
   });
 
+  it("[ai] carries the session's access token, so the Db can act as this user", async () => {
+    const getSession = vi.fn().mockResolvedValue({ data: { session: { access_token: "user-token" } }, error: null });
+    mocks.createServerClient.mockImplementation(() => ({ auth: { getUser: mocks.getUser, getSession } }));
+    mocks.getUser.mockResolvedValue({ data: { user: user({}) }, error: null });
+    expect(await getCurrentUser()).toMatchObject({ id: "u1", accessToken: "user-token" });
+
+    // No session to read: still signed in (getUser said so), just with no token.
+    getSession.mockRejectedValueOnce(new Error("no cookie"));
+    expect(await getCurrentUser()).toMatchObject({ id: "u1", accessToken: null });
+  });
+
   it("[ai] any auth error or exception counts as signed out", async () => {
     mocks.getUser.mockResolvedValueOnce({ data: { user: null }, error: new Error("expired") });
     expect(await getCurrentUser()).toBeNull();

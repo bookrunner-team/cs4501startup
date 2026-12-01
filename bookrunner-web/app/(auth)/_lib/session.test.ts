@@ -79,6 +79,13 @@ describe("auth session", () => {
     expect(routeAccess("/", true)).toBe("allow");
   });
 
+  it("[ai] the demo routes are open to signed-out visitors (they sign in, or check the cron secret)", () => {
+    expect(routeAccess("/demo/start", false)).toBe("allow");
+    expect(routeAccess("/demo/reset", false)).toBe("allow");
+    expect(routeAccess("/demo", false)).toBe("to_sign_in");
+    expect(routeAccess("/demonstration", false)).toBe("to_sign_in");
+  });
+
   it("[ai] only follows next links that stay on this site", () => {
     expect(safeNext("/")).toBe("/");
     expect(safeNext("/?a=1")).toBe("/?a=1");

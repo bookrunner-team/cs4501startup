@@ -9,10 +9,10 @@ import { getDbFor, rememberChange } from "./db";
 export async function logQuickChat(input: QuickLogInput): Promise<QuickLogResult> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, message: "You're signed out. Sign in again to log this." };
-  const result = await saveQuickLog(getDbFor(user.id), input);
+  const result = await saveQuickLog(getDbFor(user), input);
   // Re-render the page so its people and tasks include what was just saved.
   if (result.ok) {
-    if (result.change) rememberChange(user.id, result.change.id);
+    if (result.change) await rememberChange(user.id, result.change.id);
     revalidatePath("/");
   }
   return result;
