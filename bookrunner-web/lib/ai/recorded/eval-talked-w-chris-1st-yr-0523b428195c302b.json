@@ -1,0 +1,97 @@
+{
+  "key": "0523b428195c302b",
+  "kind": "analyze",
+  "note": "talked w/ Chris, 1st yr analyst GS FIG NY. follow up in 3 wks, email his associate Dana. sent thank you same day",
+  "writtenOn": "2026-10-20",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:29:14.463Z",
+  "people": {},
+  "openTasks": {},
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Chris",
+          "quote": "Chris"
+        },
+        "title": {
+          "value": "1st yr analyst",
+          "quote": "1st yr analyst"
+        },
+        "firm": {
+          "value": "GS",
+          "quote": "GS"
+        },
+        "group": {
+          "value": "FIG",
+          "quote": "FIG"
+        },
+        "city": {
+          "value": "NY",
+          "quote": "NY"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "talked w/ Chris"
+        }
+      },
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Dana",
+          "quote": "Dana"
+        },
+        "title": {
+          "value": "associate",
+          "quote": "associate"
+        },
+        "stage": {
+          "value": "to_reach",
+          "quote": "email his associate Dana"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Chris",
+            "quote": "Chris"
+          }
+        },
+        "taskKind": "thank_you",
+        "label": "Thank you sent",
+        "duePhrase": null
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Chris",
+            "quote": "Chris"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Chris",
+        "duePhrase": {
+          "value": "in 3 wks",
+          "quote": "in 3 wks"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Dana",
+            "quote": "Dana"
+          }
+        },
+        "taskKind": "reach_out",
+        "label": "Email Dana",
+        "duePhrase": null
+      }
+    ]
+  }
+}

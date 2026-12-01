@@ -1,0 +1,57 @@
+{
+  "key": "63c649a557b0540a",
+  "kind": "analyze",
+  "note": "coffee w/ Chris Nguyen, MS TMT analyst SF",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:25:33.575Z",
+  "people": {
+    "c2e1384b-8001-477b-82c3-2dff7f94cb9b": "Chris Park",
+    "6d5b456e-37d0-489c-acfe-b0df7bebf9fb": "Dana",
+    "2400c06b-fcac-4f7b-b4e1-49f574e1b395": "Priya Shah",
+    "b7aae3b3-2874-4b84-9ed3-e2e96fd360b1": "Jordan",
+    "eff354ef-b291-475d-8ef7-7fa4b7c398dc": "Marcus Lee",
+    "a98c9789-7fc1-4fa6-ae4d-5da9015e4e3c": "Lauren Wu",
+    "f19319f1-1193-4ef0-a112-0ddea9b34c67": "Ben Adler",
+    "fc26789e-6f42-4d8e-9b1c-0d234829a5ae": "Kathryn Velloran",
+    "68f4d641-8a7e-4712-bcd6-a0e005ae5469": "Sam Torres"
+  },
+  "openTasks": {
+    "99c18932-557a-41a6-8992-2f80f56199e6": "Check in with Lauren",
+    "76be12a0-bca1-4fb0-aac7-e3c380d48f78": "Reach out to Jordan (from Priya)",
+    "e9b28e8f-5a3f-43d9-820d-df83a173137a": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Chris Nguyen",
+          "quote": "Chris Nguyen"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "MS",
+          "quote": "MS"
+        },
+        "group": {
+          "value": "TMT",
+          "quote": "TMT"
+        },
+        "city": {
+          "value": "SF",
+          "quote": "SF"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "coffee w/"
+        }
+      }
+    ]
+  }
+}

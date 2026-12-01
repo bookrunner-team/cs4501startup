@@ -1,0 +1,68 @@
+{
+  "key": "ccd0a80ec0cc5fe4",
+  "kind": "analyze",
+  "note": "Olivia Grant, analyst at Centerview DCM, NY. follow up in 2 wks",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:24:07.991Z",
+  "people": {
+    "79b1b243-1545-40d8-973a-4b1c2b4b9bfb": "Chris Park",
+    "0885cc95-f834-4348-8ec7-618f14cc6ed5": "Dana",
+    "6fe18d16-3315-409f-ae6f-cf789d7b8860": "Priya Shah",
+    "8316b7cd-bb1c-40d8-896a-d6f2aeaa762f": "Jordan",
+    "9b03e52f-1ede-4817-b237-42b221d95973": "Marcus Lee",
+    "e380a202-6bf8-47c4-83bd-b23e73affa96": "Lauren Wu",
+    "9371d47f-8258-42d3-9403-94b82bebdc47": "Ben Adler",
+    "adac92d5-50ae-48ea-8235-b050d340b804": "Kathryn Velloran",
+    "6866d331-7c74-439c-82d1-7dcdbe9a0cd9": "Sam Torres"
+  },
+  "openTasks": {
+    "565c4b36-8788-4e05-85bf-3a7b4a6baf79": "Check in with Lauren",
+    "41851120-8f53-412c-96bc-3eb3b7934e44": "Reach out to Jordan (from Priya)",
+    "e54f78e1-45c6-4462-8fe9-de592672a85b": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Olivia Grant",
+          "quote": "Olivia Grant"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "Centerview",
+          "quote": "Centerview"
+        },
+        "group": {
+          "value": "DCM",
+          "quote": "DCM"
+        },
+        "city": {
+          "value": "NY",
+          "quote": "NY"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Olivia Grant",
+            "quote": "Olivia Grant"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Olivia Grant",
+        "duePhrase": {
+          "value": "in 2 wks",
+          "quote": "in 2 wks"
+        }
+      }
+    ]
+  }
+}

@@ -4,7 +4,8 @@ import { z } from "zod";
 import type { Db } from "@/lib/contracts";
 import { makeDraftMessage, makePrepBriefFor } from "@/lib/ai/drafts";
 import { RECORDINGS } from "@/lib/ai/recorded";
-import { makePromptRecordedClient } from "@/lib/ai/recorded-client";
+import { makePromptRecordedClient, PROMPT_KEY_DATE, promptKey } from "@/lib/ai/recorded-client";
+import type { Recording } from "@/lib/ai/recorded";
 import { MemoryUsageLimiter } from "@/lib/ai/usage";
 import { createMemoryDb, createMemoryStore } from "@/lib/fakes/memory-db";
 import { makeAiRoute, type AiRouteDeps } from "../ai-route";
@@ -66,10 +67,22 @@ describe("drafts and briefs in fake mode", () => {
     expect(replayed).toBe(drafts + briefs);
   });
 
-  it("the Denver example is removed on replay too", async () => {
+  it("a made-up detail in a recording is still removed on replay", async () => {
+    // Its own recording, so this tests the check, not what the live model happened to say.
     const db = freshDb();
     const ben = (await db.listPeople()).find((p) => p.name === "Ben Kim")!;
-    const r = await makeDraftMessage({ llm: makePromptRecordedClient(), db })(ben.id, "thank_you");
+    let prompt = "";
+    await makeDraftMessage({ llm: { completeJson: async (_s, u) => ((prompt ||= u), null) }, db })(ben.id, "thank_you");
+    const recording: Recording = {
+      key: promptKey(prompt), kind: "draft", note: prompt, writtenOn: PROMPT_KEY_DATE, source: "hand-written", model: null,
+      recordedAt: "2026-12-01T00:00:00Z", people: {}, openTasks: {},
+      response: {
+        subject: "Thank you", greetingName: "Ben", signoff: "Best,",
+        paragraphs: ["Thanks for taking the time to chat.", "I also enjoyed our talk about Denver."],
+        claims: [{ text: "our talk about Denver", evidence: "talked about Denver" }],
+      },
+    };
+    const r = await makeDraftMessage({ llm: makePromptRecordedClient([recording]), db })(ben.id, "thank_you");
     expect(r.kind === "ok" && r.draft.removed).toEqual(["our talk about Denver"]);
     expect(r.kind === "ok" && r.draft.paragraphs.join(" ")).not.toMatch(/denver/i);
   });

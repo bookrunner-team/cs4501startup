@@ -1,0 +1,79 @@
+{
+  "key": "b9693b39c64d6b81",
+  "kind": "analyze",
+  "note": "Ben, Lazard rx analyst NY, said check back in 10 days",
+  "writtenOn": "2026-11-06",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:30:00.643Z",
+  "people": {
+    "25f61a5b-8246-493e-a8ba-688c82a37020": "Chris",
+    "32133476-7a71-47aa-a1af-35314cb3839c": "Dana",
+    "2d9ef407-1d16-422e-9e0b-1ca0f6db8378": "Priya",
+    "4f48a892-0e24-4e16-8a8c-f470152ecd08": "Jordan",
+    "c3ed83b9-b948-41d8-ad0e-eb4b1e7fa2a0": "Sam",
+    "2f01265d-34f9-40fb-9215-d298efcd91d9": "Alex",
+    "46409d3c-1314-4598-bd9d-5593f5a91061": "Marcus",
+    "25c261e7-8529-42b5-87db-34dc3e57bc07": "Lauren"
+  },
+  "openTasks": {
+    "801941c9-9c8a-4cf3-9a73-5634f170d5db": "Thank you sent",
+    "35ce506e-137e-4be6-941c-e33ded2e7be6": "Follow up with Chris",
+    "ae912b23-90a7-4a65-a6bc-d0ee8e89b782": "Thank you sent",
+    "684c5558-a1c8-48cc-a063-5479109b45d2": "Send thank you to Sam",
+    "f7e26387-6fd3-4ba3-94b7-d7c1427e1a33": "Ping Alex after Thanksgiving",
+    "6047069e-7cf6-4489-b354-9c7522083ae0": "Send resume to Dana",
+    "d558f792-e512-4dd5-a364-c808cce51289": "Thank you sent to Dana",
+    "4f5f4100-2245-4d08-ae33-7fcd9be144fb": "Follow up with Marcus",
+    "7c35a280-c6fd-4ed5-9b40-c0bff338523a": "Check back with Jordan about superday invites",
+    "3191951c-c045-412d-b479-7b4014cf26a7": "Thank you sent",
+    "b92e5d8b-9440-4a80-bcad-55159712cbd7": "Follow up with Lauren"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Ben",
+          "quote": "Ben"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "Lazard",
+          "quote": "Lazard"
+        },
+        "group": {
+          "value": "rx",
+          "quote": "rx"
+        },
+        "city": {
+          "value": "NY",
+          "quote": "NY"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "said check back in 10 days"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Ben",
+            "quote": "Ben"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Check back with Ben",
+        "duePhrase": {
+          "value": "in 10 days",
+          "quote": "in 10 days"
+        }
+      }
+    ]
+  }
+}

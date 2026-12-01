@@ -1,0 +1,73 @@
+{
+  "key": "2270e457da53ca37",
+  "kind": "analyze",
+  "note": "Gavin Moss, Evercore analyst, talks fast. need to call again in nov (Nov 12)",
+  "writtenOn": "2026-09-29",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:26:37.137Z",
+  "people": {
+    "ea89b090-6faa-4c61-b532-18474a418564": "Riley Kerr",
+    "ce5d3e70-0233-4a62-829f-ffed484d8ae8": "Teddy Brandt",
+    "a6f286dd-d97f-445d-92d4-7a540f898fbb": "James Holt",
+    "45e0d752-defe-42d5-a02d-6b2bc410c3a2": "Stuart"
+  },
+  "openTasks": {
+    "596c8051-5559-47c4-aec8-090218869c9d": "Follow up with Riley Kerr before apps",
+    "19d97dd1-e70d-423e-b107-9bf10399e4cf": "Call again with Teddy Brandt",
+    "2df9becf-3802-4a78-b847-f798dc7ff5c5": "Reach out to James Holt following intro from Theodore",
+    "5eb4370e-5c39-4890-89b9-07ba99e54091": "Follow up with Stuart closer to app date"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Gavin Moss",
+          "quote": "Gavin Moss"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "Evercore",
+          "quote": "Evercore"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "talks fast"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Gavin Moss",
+            "quote": "Gavin Moss"
+          }
+        },
+        "text": {
+          "value": "talks fast",
+          "quote": "talks fast"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Gavin Moss",
+            "quote": "Gavin Moss"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Call again with Gavin Moss",
+        "duePhrase": {
+          "value": "Nov 12",
+          "quote": "Nov 12"
+        }
+      }
+    ]
+  }
+}

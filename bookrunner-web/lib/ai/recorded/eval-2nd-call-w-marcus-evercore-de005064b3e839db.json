@@ -1,0 +1,79 @@
+{
+  "key": "de005064b3e839db",
+  "kind": "analyze",
+  "note": "2nd call w/ Marcus (Evercore). he said reach out to Dana at Goldman FIG, she's an associate. at the end he said again that Dana is the best person to talk to about FIG",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:24:36.131Z",
+  "people": {
+    "dd4a7fab-46ea-432a-84d0-9a4c9aa48ccc": "Chris Park",
+    "8cb8b512-53b1-4ac8-a502-5d0fd2d9007a": "Dana",
+    "f52e1044-0684-40b0-8212-babbee3910db": "Priya Shah",
+    "4d415f99-240f-44d7-a540-99867793dba5": "Jordan",
+    "48ed750d-5dff-46f6-b350-4ffbf570ce75": "Marcus Lee",
+    "fcc0c573-44e1-438d-acba-e547c47b4647": "Lauren Wu",
+    "de512985-a100-4e51-91ed-349647369687": "Ben Adler",
+    "91336198-4d02-4630-b415-ea614e671150": "Kathryn Velloran",
+    "c92161de-16f6-40fe-b34b-51b6543e44a3": "Sam Torres"
+  },
+  "openTasks": {
+    "b725eaee-1ea2-419a-8ed1-68fadd2df316": "Check in with Lauren",
+    "eb1c7c87-f1d6-4520-9d04-907af74c8be4": "Reach out to Jordan (from Priya)",
+    "7d666303-f7f0-4db6-adeb-58094dcac591": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "48ed750d-5dff-46f6-b350-4ffbf570ce75",
+          "quote": "Marcus"
+        },
+        "text": {
+          "value": "2nd call with Marcus; he recommended Dana at Goldman FIG as the best person to talk to about FIG",
+          "quote": "2nd call w/ Marcus (Evercore). he said reach out to Dana at Goldman FIG, she's an associate. at the end he said again that Dana is the best person to talk to about FIG"
+        }
+      },
+      {
+        "kind": "new_intro",
+        "from": {
+          "existingId": "48ed750d-5dff-46f6-b350-4ffbf570ce75",
+          "quote": "Marcus"
+        },
+        "to": {
+          "existingId": "8cb8b512-53b1-4ac8-a502-5d0fd2d9007a",
+          "quote": "Dana"
+        },
+        "evidence": {
+          "value": "Marcus said to reach out to Dana",
+          "quote": "he said reach out to Dana at Goldman FIG"
+        }
+      },
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "8cb8b512-53b1-4ac8-a502-5d0fd2d9007a",
+          "quote": "Dana"
+        },
+        "set": {
+          "title": {
+            "value": "associate",
+            "quote": "she's an associate"
+          }
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "8cb8b512-53b1-4ac8-a502-5d0fd2d9007a",
+          "quote": "Dana"
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to Dana (intro from Marcus)",
+        "duePhrase": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "key": "0839a30b3530fc54",
+  "kind": "analyze",
+  "note": "Lucas Lemaire GS (gonzaga), friends w Davis. will mock interview me. call 11/3",
+  "writtenOn": "2026-10-22",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:27:46.088Z",
+  "people": {
+    "ea89b090-6faa-4c61-b532-18474a418564": "Riley Kerr",
+    "ce5d3e70-0233-4a62-829f-ffed484d8ae8": "Teddy Brandt",
+    "a6f286dd-d97f-445d-92d4-7a540f898fbb": "James Holt",
+    "45e0d752-defe-42d5-a02d-6b2bc410c3a2": "Stuart",
+    "7a6b6f15-0881-43bd-9143-5c263a8412ce": "Gavin Moss",
+    "e7a6c02a-6d54-4626-b4f6-baa206223593": "Joe Carr",
+    "8dbd7c9b-5d16-411a-8ddf-977b252dfffd": "Davis Burke",
+    "36a4d562-f855-4e24-b50b-25826e9feb71": "Sarah Dunn",
+    "0d162b31-25ec-4bed-96ba-4656cd7758ab": "Victor Hollis",
+    "f6709f28-ae38-4d29-abae-ee172f20d00d": "Nick Gorski",
+    "07c069ab-fea6-484a-a96a-29d634bedc70": "Thomas Grant",
+    "bd7688aa-ef2a-4488-8bdc-996b19558d48": "Josh Feng",
+    "e19100c7-9557-47dc-8094-2a2b6bca96e7": "Marlene Fahey",
+    "15a65810-201f-4b89-8864-9ea49124fa4b": "Maurice Webb",
+    "545b4cf9-9976-4fd4-a26d-ccf39702694d": "Baker Reid",
+    "3858afa3-bc9c-4ec1-9801-52db8f0ec7c9": "Vincent"
+  },
+  "openTasks": {
+    "596c8051-5559-47c4-aec8-090218869c9d": "Follow up with Riley Kerr before apps",
+    "19d97dd1-e70d-423e-b107-9bf10399e4cf": "Call again with Teddy Brandt",
+    "2df9becf-3802-4a78-b847-f798dc7ff5c5": "Reach out to James Holt following intro from Theodore",
+    "5eb4370e-5c39-4890-89b9-07ba99e54091": "Follow up with Stuart closer to app date",
+    "cc4d92cf-d1a5-47f8-907f-62b8bd718f3e": "Call again with Gavin Moss",
+    "f357120a-6be9-4cda-abfe-a84891a7bc68": "Reach out to Joe Carr before finance trek",
+    "d3e5b6cc-4152-46b0-831e-d883d2423f94": "Thank you to Sarah Dunn",
+    "e5b72d91-b8cf-4cbe-ac4e-888495e79ebc": "Reach out to Victor Hollis following intro from Sarah Dunn",
+    "695bfddf-fc57-4953-8aa2-b4a0dccebe91": "Call with Nick Gorski",
+    "1b1f94a1-dc4e-4dea-a16e-8583b5f35519": "Reach out to Thomas Grant following intro from Davis",
+    "7c3efa36-645d-42a8-a812-588f7e2d0570": "Reach out to Josh Feng following intro from Davis",
+    "dfc20f4f-3e4c-468e-89ea-53fb4d274165": "Thank you sent to Davis Burke",
+    "8b6be16f-851f-4a1e-a494-a78cfbc461d5": "Follow up with Marlene Fahey",
+    "0d9a306e-0042-4a3d-bf44-29957503ce5c": "Send thank you to Baker Reid",
+    "0b77ade8-ee77-4125-a6eb-c38a26246ba2": "Reach back out to Josh Feng"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Lucas Lemaire",
+          "quote": "Lucas Lemaire"
+        },
+        "firm": {
+          "value": "GS",
+          "quote": "GS"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "call 11/3"
+        }
+      },
+      {
+        "kind": "new_intro",
+        "from": {
+          "existingId": "8dbd7c9b-5d16-411a-8ddf-977b252dfffd",
+          "quote": "Davis"
+        },
+        "to": {
+          "newName": {
+            "value": "Lucas Lemaire",
+            "quote": "Lucas Lemaire"
+          }
+        },
+        "evidence": {
+          "value": "friends with Davis",
+          "quote": "friends w Davis"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Lucas Lemaire",
+            "quote": "Lucas Lemaire"
+          }
+        },
+        "text": {
+          "value": "Gonzaga",
+          "quote": "gonzaga"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Lucas Lemaire",
+            "quote": "Lucas Lemaire"
+          }
+        },
+        "text": {
+          "value": "Will mock interview student",
+          "quote": "will mock interview me"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Lucas Lemaire",
+            "quote": "Lucas Lemaire"
+          }
+        },
+        "taskKind": "chat",
+        "label": "Call with Lucas Lemaire",
+        "duePhrase": {
+          "value": "11/3",
+          "quote": "call 11/3"
+        }
+      }
+    ]
+  }
+}

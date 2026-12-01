@@ -3,22 +3,32 @@
   "kind": "draft",
   "note": "KIND: bump\nTO: Jordan Lee (Associate, RX, Lazard)\nLAST_TOUCH: Oct 2\n<<<SAVED_NOTES\n[N1 2026-10-02] Jordan Lee, Lazard RX, met at the info session. offered to intro me to Sarah and Priya\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.445Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:30:32.586Z",
   "people": {},
   "openTasks": {},
   "response": {
-    "subject": "Following up",
+    "subject": "Following Up",
     "greetingName": "Jordan",
-    "signoff": "Best,",
     "paragraphs": [
-      "I hope you've been well since we spoke on Oct 2. I wanted to follow up and see if you had time for a quick call."
+      "I wanted to follow up on our conversation at the Lazard info session on October 2nd — I really appreciated you taking the time to chat with me.",
+      "I know things get busy, so no pressure at all, but I wanted to check in on the introductions to Sarah and Priya you kindly offered. I'd love to connect with them when the timing works for everyone.",
+      "Thanks again for your generosity — it meant a lot, and I'm excited about the possibility of learning more about the RX group at Lazard."
     ],
+    "signoff": "Best",
     "claims": [
       {
-        "text": "met at the info session",
-        "evidence": "met at the info session"
+        "text": "our conversation at the Lazard info session on October 2nd",
+        "evidence": "[N1 2026-10-02] met at the info session"
+      },
+      {
+        "text": "the introductions to Sarah and Priya you kindly offered",
+        "evidence": "offered to intro me to Sarah and Priya"
+      },
+      {
+        "text": "the RX group at Lazard",
+        "evidence": "Jordan Lee, Lazard RX"
       }
     ]
   }

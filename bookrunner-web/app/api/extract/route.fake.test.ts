@@ -72,4 +72,13 @@ describe("#48 API key handling", () => {
     // The API routes (server only) and the local `npm run record` script.
     expect(readers.sort()).toEqual(["app/api/ai-llm.ts", "app/api/extract/route.ts", "app/api/notes/analyze/route.ts", "lib/ai/record.ts"]);
   });
+
+  it("[ai] reads OPENAI_API_KEY only in the analyze route (server only)", () => {
+    const readers = ["app", "lib", "components"]
+      .flatMap((dir) => sourceFiles(join(process.cwd(), dir)))
+      .filter((path) => !/\.test\.tsx?$/.test(path))
+      .filter((path) => readFileSync(path, "utf8").includes("OPENAI_API_KEY"))
+      .map((path) => path.replace(`${process.cwd()}/`, ""));
+    expect(readers).toEqual(["app/api/notes/analyze/route.ts"]);
+  });
 });

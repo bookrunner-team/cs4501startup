@@ -1,0 +1,160 @@
+{
+  "key": "57504c584fe85b29",
+  "kind": "analyze",
+  "note": "Ryan Kim, Barclays TMT associate SF. said I should talk to his VP Melissa Ortega and also his old analyst class buddy Tom at Moelis. reach out to Melissa this week",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:24:29.897Z",
+  "people": {
+    "67a4a450-ff93-41dd-921e-76ea0cef28fe": "Chris Park",
+    "7dc616e1-c789-4d34-a39a-97488ea8446d": "Dana",
+    "f67d9d07-183f-4847-afa5-4011ed8212ae": "Priya Shah",
+    "b1e4c0fc-e581-4186-b452-a37f26e28cf3": "Jordan",
+    "80c47900-58cc-468d-9f98-4dbcd3b81928": "Marcus Lee",
+    "b18b76d2-372e-4996-a6b7-0397b09ec111": "Lauren Wu",
+    "087969b5-9e83-4ad6-9438-4a2984c93613": "Ben Adler",
+    "8b424c7d-2877-4c5f-8b54-a7603b2ae38a": "Kathryn Velloran",
+    "f47e7b7c-2b21-4ee3-ae52-286acc87fa75": "Sam Torres"
+  },
+  "openTasks": {
+    "a747b697-11de-4e4b-a1a0-0626924f6046": "Check in with Lauren",
+    "075a0666-86ea-4b64-87af-dcef1d80f39a": "Reach out to Jordan (from Priya)",
+    "6b02133f-acc6-410f-86e0-dbac9f74fd07": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Ryan Kim",
+          "quote": "Ryan Kim"
+        },
+        "title": {
+          "value": "associate",
+          "quote": "associate"
+        },
+        "firm": {
+          "value": "Barclays",
+          "quote": "Barclays"
+        },
+        "group": {
+          "value": "TMT",
+          "quote": "TMT"
+        },
+        "city": {
+          "value": "San Francisco",
+          "quote": "SF"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "said I should talk to"
+        }
+      },
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Melissa Ortega",
+          "quote": "Melissa Ortega"
+        },
+        "title": {
+          "value": "VP",
+          "quote": "VP"
+        },
+        "firm": {
+          "value": "Barclays",
+          "quote": ""
+        },
+        "stage": {
+          "value": "to_reach",
+          "quote": "reach out to Melissa this week"
+        }
+      },
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Tom",
+          "quote": "Tom"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "Moelis",
+          "quote": "Moelis"
+        },
+        "stage": {
+          "value": "to_reach",
+          "quote": "said I should talk to his old analyst class buddy Tom at Moelis"
+        }
+      },
+      {
+        "kind": "new_intro",
+        "from": {
+          "newName": {
+            "value": "Ryan Kim",
+            "quote": "Ryan Kim"
+          }
+        },
+        "to": {
+          "newName": {
+            "value": "Melissa Ortega",
+            "quote": "Melissa Ortega"
+          }
+        },
+        "evidence": {
+          "value": "Ryan Kim said to reach out to Melissa Ortega",
+          "quote": "said I should talk to his VP Melissa Ortega"
+        }
+      },
+      {
+        "kind": "new_intro",
+        "from": {
+          "newName": {
+            "value": "Ryan Kim",
+            "quote": "Ryan Kim"
+          }
+        },
+        "to": {
+          "newName": {
+            "value": "Tom",
+            "quote": "Tom"
+          }
+        },
+        "evidence": {
+          "value": "Ryan Kim said to reach out to Tom",
+          "quote": "said I should talk to his old analyst class buddy Tom at Moelis"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Melissa Ortega",
+            "quote": "Melissa Ortega"
+          }
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to Melissa Ortega (from Ryan Kim)",
+        "duePhrase": {
+          "value": "this week",
+          "quote": "this week"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Tom",
+            "quote": "Tom"
+          }
+        },
+        "taskKind": "reach_out",
+        "label": "Reach out to Tom at Moelis (from Ryan Kim)",
+        "duePhrase": null
+      }
+    ]
+  }
+}

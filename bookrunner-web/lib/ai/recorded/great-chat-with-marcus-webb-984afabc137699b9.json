@@ -3,35 +3,47 @@
   "kind": "analyze",
   "note": "great chat with Marcus Webb, keep in touch",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.431Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:23:24.558Z",
   "people": {
-    "4cfae3c6-6de5-4f13-a7c0-2911f230e954": "Sarah Chen",
-    "075d7101-d742-420b-abc5-1ca950e4b2e2": "Jordan Lee",
-    "b145b5d3-02fd-433a-ba72-1812f053c528": "Priya Shah",
-    "cca7c50b-961e-4042-9205-93c2bd84b188": "Ben Kim",
-    "0695aff5-ff18-435f-9d96-5b5933237c26": "Marcus Webb",
-    "8b3bc3cc-353c-4d0a-82ab-1cf236dbf0c9": "Alex Rivera",
-    "9d72292f-cb79-462c-9174-b99480cc7f27": "Dana Ortiz"
+    "5d081ba2-fb2e-43e5-84b7-2b7d03d37945": "Sarah Chen",
+    "529c465f-ebd5-4e7e-8ad1-a04fd9d7c052": "Jordan Lee",
+    "bb6793a1-bc00-43e3-992a-68328b8a1436": "Priya Shah",
+    "96c32015-e436-4951-9238-e258db767403": "Ben Kim",
+    "45b9e363-feaa-4e0a-8cd7-b0da7e5479fb": "Marcus Webb",
+    "4edc3f33-2c32-4022-8e91-c83217349ee4": "Alex Rivera",
+    "a37a943c-3b9d-4d6a-972c-87f5b84b39b7": "Dana Ortiz"
   },
   "openTasks": {
-    "503d3731-43d0-42a4-8df4-3b2de54fd76a": "Reach out to Jordan",
-    "72f9efc7-1400-4d52-98a8-4736339a1e8f": "Follow up with Ben Kim"
+    "4dbdbdd1-06eb-47a9-8aa6-d8cbd0e9361d": "Reach out to Jordan",
+    "972226fd-a0d3-4606-9911-9c780f4d05f2": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
     "suggestions": [
       {
-        "kind": "timeline",
+        "kind": "update_person",
         "person": {
-          "existingId": "0695aff5-ff18-435f-9d96-5b5933237c26",
+          "existingId": "45b9e363-feaa-4e0a-8cd7-b0da7e5479fb",
           "quote": "Marcus Webb"
         },
-        "text": {
-          "value": "great chat",
-          "quote": "great chat"
+        "set": {
+          "stage": {
+            "value": "chatted",
+            "quote": "great chat with Marcus Webb"
+          }
         }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "45b9e363-feaa-4e0a-8cd7-b0da7e5479fb",
+          "quote": "Marcus Webb"
+        },
+        "taskKind": "thank_you",
+        "label": "Send thank-you to Marcus Webb",
+        "duePhrase": null
       }
     ]
   }

@@ -1,0 +1,72 @@
+{
+  "key": "0547109cb9930a66",
+  "kind": "analyze",
+  "note": "coffee w/ Tyler Brooks, 2nd yr analyst at GS M&A in NY. follow up in 2 wks",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:23:59.216Z",
+  "people": {
+    "fd3cdae8-fba7-45c0-8fa0-fb11cd0da318": "Chris Park",
+    "908c82ea-ab89-4678-88ca-8ffccb0c2cc3": "Dana",
+    "e0d28175-c21c-42c7-a435-f5057ab50d26": "Priya Shah",
+    "1e65a80d-ddb2-4007-8609-d322c6f6ba09": "Jordan",
+    "d6545576-9ca8-4810-ab0b-5621bce7c3c4": "Marcus Lee",
+    "0adeb323-1a68-4018-8301-1f164a9e8837": "Lauren Wu",
+    "104c99a2-699d-4508-8dd3-1fdb039c6ef5": "Ben Adler",
+    "1ae14ca7-12c7-494f-b16f-22a2e36db4dd": "Kathryn Velloran",
+    "543586ad-6ff8-4e71-bab5-ea04a7d92fec": "Sam Torres"
+  },
+  "openTasks": {
+    "28aa29da-32b8-48fd-a901-aeaee99e023c": "Check in with Lauren",
+    "e596b6ff-f533-4ea0-bcbc-a5de16c759af": "Reach out to Jordan (from Priya)",
+    "1327a51a-f82f-4996-8436-2586eed4bcc3": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Tyler Brooks",
+          "quote": "Tyler Brooks"
+        },
+        "title": {
+          "value": "2nd yr analyst",
+          "quote": "2nd yr analyst"
+        },
+        "firm": {
+          "value": "GS",
+          "quote": "GS"
+        },
+        "group": {
+          "value": "M&A",
+          "quote": "M&A"
+        },
+        "city": {
+          "value": "NY",
+          "quote": "NY"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "coffee w/ Tyler Brooks"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Tyler Brooks",
+            "quote": "Tyler Brooks"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Tyler Brooks",
+        "duePhrase": {
+          "value": "in 2 wks",
+          "quote": "in 2 wks"
+        }
+      }
+    ]
+  }
+}

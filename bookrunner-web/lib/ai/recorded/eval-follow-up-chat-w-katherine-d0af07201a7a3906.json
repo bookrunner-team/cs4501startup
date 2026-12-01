@@ -1,0 +1,67 @@
+{
+  "key": "d0af07201a7a3906",
+  "kind": "analyze",
+  "note": "follow up chat w/ Katherine Velorran at Lazard. she said rx is really busy. call again in 2 wks",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:25:08.538Z",
+  "people": {
+    "8439ba66-2c72-4459-b3dc-86c3e76b650c": "Chris Park",
+    "caa1353b-3829-46da-9355-7d8b9ecc9530": "Dana",
+    "103780c7-c7a8-4de7-b2a2-3b0fe462cac0": "Priya Shah",
+    "ac831224-54f9-4c32-ae21-0d90681397b4": "Jordan",
+    "fca30c20-6a9d-4371-8d4e-3ee17e4fbd51": "Marcus Lee",
+    "169f206f-364b-4858-b991-b31e8aa00238": "Lauren Wu",
+    "a6c025ab-ab69-44dc-a828-7dd3c4456384": "Ben Adler",
+    "56a8ae6e-2ca0-4355-8958-de3b8bc33dfe": "Kathryn Velloran",
+    "b5e38526-8c51-4600-92e2-7eee367465c4": "Sam Torres"
+  },
+  "openTasks": {
+    "94166393-365a-4efe-b3f2-59e0428af04c": "Check in with Lauren",
+    "76a01e80-8a30-4b04-b271-e996a6745288": "Reach out to Jordan (from Priya)",
+    "1ad9f1f5-22b8-47f8-9fe1-4206cb1ab174": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "update_person",
+        "person": {
+          "existingId": "56a8ae6e-2ca0-4355-8958-de3b8bc33dfe",
+          "quote": "Katherine Velorran"
+        },
+        "set": {
+          "stage": {
+            "value": "chatted",
+            "quote": "follow up chat w/ Katherine Velorran"
+          }
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "existingId": "56a8ae6e-2ca0-4355-8958-de3b8bc33dfe",
+          "quote": "Katherine Velorran"
+        },
+        "text": {
+          "value": "rx is really busy",
+          "quote": "rx is really busy"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "existingId": "56a8ae6e-2ca0-4355-8958-de3b8bc33dfe",
+          "quote": "Katherine Velorran"
+        },
+        "taskKind": "follow_up",
+        "label": "Call again",
+        "duePhrase": {
+          "value": "in 2 wks",
+          "quote": "in 2 wks"
+        }
+      }
+    ]
+  }
+}

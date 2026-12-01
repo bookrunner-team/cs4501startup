@@ -3,22 +3,22 @@
   "kind": "analyze",
   "note": "Alex said apply early",
   "writtenOn": "2026-10-21",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.419Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:22:43.198Z",
   "people": {
-    "4908c313-c32c-4c56-9935-9500fc18b8bc": "Sarah Chen",
-    "a7c5484d-3ce7-4f8c-a276-82f61c8a5a6c": "Jordan Lee",
-    "3a9241a7-f5e8-4a1b-9d34-34953a0264dc": "Priya Shah",
-    "8ab5ec35-7b83-42c5-bbc5-712481b46ab9": "Ben Kim",
-    "88af37d1-497a-4e90-818c-6ab971f41b10": "Marcus Webb",
-    "2d7a552e-1a11-4f7b-94c5-b587b0d51372": "Alex Rivera",
-    "ff1439c9-5899-4f3b-b618-34a7eff6777c": "Dana Ortiz",
-    "89a4741e-f79b-4895-ad93-6e1a5ea996ed": "Alex Shah"
+    "b2ada309-8991-418e-86f4-32b10a2bf5e4": "Sarah Chen",
+    "edfd66e8-0c69-4788-90be-e130a146d5fe": "Jordan Lee",
+    "4e2dabd9-7268-44c4-9dd5-72d32492aa7c": "Priya Shah",
+    "2e3abdc6-0633-4eaf-b0da-9ad61385cb3d": "Ben Kim",
+    "03fb643b-7750-4840-a3a2-d9f7a036513e": "Marcus Webb",
+    "e504aec7-24b9-42ac-bad2-801a843b5fce": "Alex Rivera",
+    "a771cf15-1d73-4692-8106-a729b94c1783": "Dana Ortiz",
+    "bc2932bb-336b-4336-a79d-bb8d15be4c23": "Alex Shah"
   },
   "openTasks": {
-    "b8eb6d0e-b6d1-43ad-91f2-b917116e876d": "Reach out to Jordan",
-    "d9d739f8-8408-4991-8af5-87a5c53d0537": "Follow up with Ben Kim"
+    "6cc658c7-0e2f-4c1c-abac-3af6257aaf01": "Reach out to Jordan",
+    "fe3443ae-63fe-4b85-bdfc-a731688021cc": "Follow up with Ben Kim"
   },
   "response": {
     "verdict": "networking_note",
@@ -26,12 +26,14 @@
       {
         "kind": "timeline",
         "person": {
-          "existingId": "2d7a552e-1a11-4f7b-94c5-b587b0d51372",
-          "quote": "Alex"
+          "newName": {
+            "value": "Alex",
+            "quote": "Alex"
+          }
         },
         "text": {
-          "value": "apply early",
-          "quote": "apply early"
+          "value": "Said to apply early.",
+          "quote": "Alex said apply early"
         }
       }
     ]

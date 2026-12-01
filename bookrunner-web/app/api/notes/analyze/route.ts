@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { AnalyzeInput, LlmClient } from "@/lib/contracts";
 import { makeAnalyzeNote } from "@/lib/ai/analyze";
+import { agreeingSecondOpinion, DEFAULT_SECOND_OPINION_MODEL, openAiSecondOpinion, type SecondOpinionClient } from "@/lib/ai/second-opinion";
 import { makeRecordedClient } from "@/lib/ai/recorded-client";
 import { ClaudeClient, LlmError } from "@/lib/llm/client";
 import { CLAUDE_MODEL } from "@/lib/llm/model";
@@ -17,4 +18,12 @@ function llmFor(input: AnalyzeInput): LlmClient {
   return new ClaudeClient(new Anthropic({ apiKey, maxRetries: 0 }), { model: CLAUDE_MODEL });
 }
 
-export const POST = makeAnalyzeHandler({ getUser: getSessionUser, usage, analyzeFor: (input) => makeAnalyzeNote({ llm: llmFor(input) }) });
+// Fake mode: always agrees. Live: OpenAI. No key: items are flagged "not double-checked".
+function secondOpinion(): SecondOpinionClient | undefined {
+  if (process.env.LLM_FAKE === "1") return agreeingSecondOpinion;
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) return undefined;
+  return openAiSecondOpinion({ apiKey, model: process.env.SECOND_OPINION_MODEL || DEFAULT_SECOND_OPINION_MODEL });
+}
+
+export const POST = makeAnalyzeHandler({ getUser: getSessionUser, usage: sharedUsage, analyzeFor: (input) => makeAnalyzeNote({ llm: llmFor(input), secondOpinion: secondOpinion() }) });

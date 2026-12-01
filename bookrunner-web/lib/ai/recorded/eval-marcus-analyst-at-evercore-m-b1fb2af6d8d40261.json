@@ -1,0 +1,83 @@
+{
+  "key": "b1fb2af6d8d40261",
+  "kind": "analyze",
+  "note": "Marcus, analyst at Evercore M&A, super helpful on technicals. follow up in 2 wks",
+  "writtenOn": "2026-10-30",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:29:44.535Z",
+  "people": {
+    "25f61a5b-8246-493e-a8ba-688c82a37020": "Chris",
+    "32133476-7a71-47aa-a1af-35314cb3839c": "Dana",
+    "2d9ef407-1d16-422e-9e0b-1ca0f6db8378": "Priya",
+    "4f48a892-0e24-4e16-8a8c-f470152ecd08": "Jordan",
+    "c3ed83b9-b948-41d8-ad0e-eb4b1e7fa2a0": "Sam",
+    "2f01265d-34f9-40fb-9215-d298efcd91d9": "Alex"
+  },
+  "openTasks": {
+    "801941c9-9c8a-4cf3-9a73-5634f170d5db": "Thank you sent",
+    "35ce506e-137e-4be6-941c-e33ded2e7be6": "Follow up with Chris",
+    "ae912b23-90a7-4a65-a6bc-d0ee8e89b782": "Thank you sent",
+    "c5c6f69b-cdb1-4a04-96be-3f1f9f424122": "Reach out to Jordan",
+    "684c5558-a1c8-48cc-a063-5479109b45d2": "Send thank you to Sam",
+    "f7e26387-6fd3-4ba3-94b7-d7c1427e1a33": "Ping Alex after Thanksgiving",
+    "6047069e-7cf6-4489-b354-9c7522083ae0": "Send resume to Dana",
+    "d558f792-e512-4dd5-a364-c808cce51289": "Thank you sent to Dana"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Marcus",
+          "quote": "Marcus"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "Evercore",
+          "quote": "Evercore"
+        },
+        "group": {
+          "value": "M&A",
+          "quote": "M&A"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "super helpful on technicals"
+        }
+      },
+      {
+        "kind": "timeline",
+        "person": {
+          "newName": {
+            "value": "Marcus",
+            "quote": "Marcus"
+          }
+        },
+        "text": {
+          "value": "super helpful on technicals",
+          "quote": "super helpful on technicals"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Marcus",
+            "quote": "Marcus"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Marcus",
+        "duePhrase": {
+          "value": "in 2 wks",
+          "quote": "in 2 wks"
+        }
+      }
+    ]
+  }
+}

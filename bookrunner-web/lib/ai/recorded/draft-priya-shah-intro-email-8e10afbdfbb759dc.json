@@ -3,22 +3,32 @@
   "kind": "draft",
   "note": "KIND: intro_email\nTO: Priya Shah (Analyst, TMT, Goldman Sachs)\nINTRODUCED_BY: Jordan Lee\n<<<SAVED_NOTES\n[N1 2026-10-16] emailed Priya Shah, GS TMT, via Jordan. she likes semis coverage. reach out to Jordan this week to thank him\nSAVED_NOTES>>>",
   "writtenOn": "prompt",
-  "source": "hand-written",
-  "model": null,
-  "recordedAt": "2026-11-30T19:34:55.446Z",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:30:49.138Z",
   "people": {},
   "openTasks": {},
   "response": {
     "subject": "Introduction via Jordan Lee",
     "greetingName": "Priya",
-    "signoff": "Best,",
     "paragraphs": [
-      "Jordan Lee suggested I reach out. I'm a student recruiting for investment banking and would love 15 minutes to hear about your path."
+      "I hope this message finds you well! Jordan Lee suggested I reach out to you, and I wanted to introduce myself — I'm a student with a strong interest in investment banking, particularly in the technology space.",
+      "I'd love to hear about your experience on the TMT desk at Goldman Sachs, especially your work in semiconductors coverage. Even 20–30 minutes of your time would mean a great deal to me.",
+      "Thank you so much for considering this — I really appreciate it!"
     ],
+    "signoff": "Best regards",
     "claims": [
       {
-        "text": "Jordan Lee suggested I reach out",
-        "evidence": "Jordan Lee, Lazard RX, met at the info session. offered to intro me to Sarah and Priya"
+        "text": "Jordan Lee suggested I reach out to you",
+        "evidence": "emailed Priya Shah, GS TMT, via Jordan"
+      },
+      {
+        "text": "your experience on the TMT desk at Goldman Sachs",
+        "evidence": "Analyst, TMT, Goldman Sachs"
+      },
+      {
+        "text": "your work in semiconductors coverage",
+        "evidence": "she likes semis coverage"
       }
     ]
   }

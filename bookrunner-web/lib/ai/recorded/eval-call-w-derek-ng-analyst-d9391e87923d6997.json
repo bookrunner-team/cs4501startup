@@ -1,0 +1,72 @@
+{
+  "key": "d9391e87923d6997",
+  "kind": "analyze",
+  "note": "call w/ Derek Ng, analyst JPN TNT in SF. follow up in 2 wks",
+  "writtenOn": "2026-10-21",
+  "source": "recorded",
+  "model": "claude-sonnet-4-6",
+  "recordedAt": "2026-12-01T08:25:00.502Z",
+  "people": {
+    "5e561960-9ef7-44e9-a10a-4ef47a805c7d": "Chris Park",
+    "f629c50b-98bc-4b52-843b-6e3cc2475d79": "Dana",
+    "61bbc824-33f3-4c19-9e7d-9e217318cb93": "Priya Shah",
+    "033d5a68-9540-44ee-961c-1a68afff45a0": "Jordan",
+    "7e6eaa79-7151-493e-9f9d-1f07fbe51402": "Marcus Lee",
+    "f422ad2d-7058-41ab-860b-2da9051a2240": "Lauren Wu",
+    "f1f1b8e7-1c0b-4b64-97f1-aff28c22cfee": "Ben Adler",
+    "870b7cdc-eaad-4c14-a0ae-5c27be8fd11a": "Kathryn Velloran",
+    "a8c43ab6-0e00-4a8b-9300-a78fa6c78d78": "Sam Torres"
+  },
+  "openTasks": {
+    "892a0aa9-d751-4ec3-88de-ff6561072a33": "Check in with Lauren",
+    "ffa0d850-4a1a-46bc-8857-f1a71aecbed2": "Reach out to Jordan (from Priya)",
+    "7f315190-8326-4a7a-a895-3b8c1f16ac5b": "Email Dana (from Chris)"
+  },
+  "response": {
+    "verdict": "networking_note",
+    "suggestions": [
+      {
+        "kind": "new_person",
+        "name": {
+          "value": "Derek Ng",
+          "quote": "Derek Ng"
+        },
+        "title": {
+          "value": "analyst",
+          "quote": "analyst"
+        },
+        "firm": {
+          "value": "JPN",
+          "quote": "JPN"
+        },
+        "group": {
+          "value": "TNT",
+          "quote": "TNT"
+        },
+        "city": {
+          "value": "SF",
+          "quote": "SF"
+        },
+        "stage": {
+          "value": "chatted",
+          "quote": "call w/ Derek Ng"
+        }
+      },
+      {
+        "kind": "new_task",
+        "person": {
+          "newName": {
+            "value": "Derek Ng",
+            "quote": "Derek Ng"
+          }
+        },
+        "taskKind": "follow_up",
+        "label": "Follow up with Derek Ng",
+        "duePhrase": {
+          "value": "in 2 wks",
+          "quote": "in 2 wks"
+        }
+      }
+    ]
+  }
+}
