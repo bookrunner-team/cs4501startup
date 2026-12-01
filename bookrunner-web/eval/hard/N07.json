@@ -1,0 +1,24 @@
+{
+  "id": "N07",
+  "title": "Ask when to follow up with Dana Ortiz",
+  "refDate": "2026-10-21",
+  "note": "Dana Ortiz said reach out soon",
+  "expected": {
+    "contacts": [],
+    "tasks": [
+      {
+        "contact": "Dana Ortiz",
+        "kind": "follow_up",
+        "due": null
+      }
+    ],
+    "questions": [
+      {
+        "field": "date",
+        "contact": "Dana Ortiz"
+      }
+    ],
+    "referrals": []
+  },
+  "why": "Dana's request to reach out calls for a follow-up. The word 'soon' leaves the day open, so keep the task undated and ask when to follow up."
+}

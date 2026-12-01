@@ -1,0 +1,19 @@
+{
+  "id": "N08",
+  "title": "Resolve a two-week follow-up across the year boundary",
+  "refDate": "2026-12-28",
+  "note": "Alex Rivera: follow up in 2 wks",
+  "expected": {
+    "contacts": [],
+    "questions": [],
+    "tasks": [
+      {
+        "contact": "Alex Rivera",
+        "kind": "follow_up",
+        "due": "2027-01-11"
+      }
+    ],
+    "referrals": []
+  },
+  "why": "Two weeks means 14 days from the date the note was written. Counting from December 28, 2026 gives January 11, 2027."
+}

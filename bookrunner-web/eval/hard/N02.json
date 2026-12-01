@@ -1,0 +1,19 @@
+{
+  "id": "N02",
+  "title": "Ask before matching Benjamin Kim to Ben Kim",
+  "refDate": "2026-10-21",
+  "note": "call with Benjamin Kim, talked Centerview culture",
+  "expected": {
+    "contacts": [],
+    "tasks": [],
+    "questions": [
+      {
+        "field": "match",
+        "contact": "Ben Kim",
+        "optionsInclude": ["Ben Kim"]
+      }
+    ],
+    "referrals": []
+  },
+  "why": "There already exists a contact named Ben Kim. Benjamin Kim may be the same person. Ask whether they are the same person before creating or updating a contact."
+}

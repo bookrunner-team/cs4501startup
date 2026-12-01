@@ -1,0 +1,13 @@
+{
+  "id": "N12",
+  "title": "Keep in touch gives no due date",
+  "refDate": "2026-10-21",
+  "note": "great chat with Marcus Webb, keep in touch",
+  "expected": {
+    "tasks": [],
+    "contacts": [],
+    "questions": [],
+    "referrals": []
+  },
+  "why": "Keep in touch expresses an intent to stay connected with Marcus and leaves the timing open. Assigning a due date would add a deadline the note never supplied."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "N04",
+  "title": "Close the existing reach-out after talking to Jordan",
+  "refDate": "2026-11-02",
+  "note": "talked to Jordan Lee, added me to the UVA list",
+  "expected": {
+    "contacts": [],
+    "tasks": [],
+    "questions": [],
+    "closeTasks": ["t-priya-jordan"],
+    "referrals": []
+  },
+  "why": "The note indicates that the user has already talked to Jordan Lee and added them to the UVA list. Therefore, the existing reach-out task for Jordan Lee should be closed, and no new tasks or contacts need to be created."
+}
