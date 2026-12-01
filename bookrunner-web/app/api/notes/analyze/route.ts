@@ -3,9 +3,9 @@ import type { AnalyzeInput, LlmClient } from "@/lib/contracts";
 import { makeAnalyzeNote } from "@/lib/ai/analyze";
 import { agreeingSecondOpinion, DEFAULT_SECOND_OPINION_MODEL, openAiSecondOpinion, type SecondOpinionClient } from "@/lib/ai/second-opinion";
 import { makeRecordedClient } from "@/lib/ai/recorded-client";
-import { sharedUsage } from "@/lib/ai/usage";
 import { ClaudeClient, LlmError } from "@/lib/llm/client";
 import { CLAUDE_MODEL } from "@/lib/llm/model";
+import { usage } from "@/lib/db/server";
 import { getSessionUser } from "../../session";
 import { makeAnalyzeHandler } from "./handler";
 
