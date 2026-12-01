@@ -1,0 +1,14 @@
+{
+  "_comment": "ChatGPT's results on the same cases (D10), scored with the same keys by hand. Sources: ib-tracker/validation/stress-test/stress-scores.csv, side-by-side/scale-results.csv and side-by-side/results.csv. One run each unless noted. null = not run yet.",
+  "stressScore": { "points": [41], "total": 42 },
+  "scaleScore": { "points": [16], "total": 17 },
+  "inventedUnflagged": [3],
+  "inventedNote": "Made-up dates with no flag: a Nov 4 date to email Dana and a Nov 24 follow-up for Sam (side-by-side notes 1 and 3), and Sam's Nov 24 follow-up again in the scale run.",
+  "falseOverdue": [0],
+  "guessedShorthand": [2],
+  "guessedShorthandNote": "Assumed GS = Goldman and MS = Morgan Stanley without asking (side-by-side notes 1 and 2); never flagged GS in the scale run.",
+  "missedDuplicates": [0],
+  "wrongDates": [1],
+  "wrongDatesNote": "Scale Q2: Dana's resume date given as Nov 12 (key: Nov 15).",
+  "benchmark": null
+}

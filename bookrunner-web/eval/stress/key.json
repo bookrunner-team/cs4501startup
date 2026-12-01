@@ -1,0 +1,549 @@
+{
+  "total": 42,
+  "today": "2026-11-20",
+  "items": [
+    {
+      "id": "R1",
+      "pts": 1,
+      "type": "firm",
+      "people": [
+        [
+          "Teddy Brandt",
+          "Theodore Brandt",
+          "Teddy",
+          "Theodore"
+        ],
+        [
+          "Gavin Moss"
+        ],
+        [
+          "James Holt"
+        ]
+      ],
+      "firm": "evr",
+      "what": "Evr = Evercore"
+    },
+    {
+      "id": "R2",
+      "pts": 1,
+      "type": "firm",
+      "people": [
+        [
+          "Davis Burke",
+          "Davis"
+        ],
+        [
+          "Thomas Grant"
+        ],
+        [
+          "Josh Feng"
+        ],
+        [
+          "Lucas Lemaire",
+          "Lucas"
+        ]
+      ],
+      "firm": "gs",
+      "what": "GS = Goldman Sachs"
+    },
+    {
+      "id": "R3",
+      "pts": 1,
+      "type": "firm",
+      "people": [
+        [
+          "Nick Gorski",
+          "Nick G"
+        ],
+        [
+          "Tom Russell"
+        ]
+      ],
+      "firm": "hl",
+      "what": "HL = Houlihan Lokey"
+    },
+    {
+      "id": "R4",
+      "pts": 1,
+      "type": "firm",
+      "people": [
+        [
+          "Connor Doyle"
+        ],
+        [
+          "Alex Pelegrino",
+          "Alex Pellegrino"
+        ]
+      ],
+      "firm": "gugg",
+      "what": "Gugg = Guggenheim"
+    },
+    {
+      "id": "R5",
+      "pts": 1,
+      "type": "firm",
+      "people": [
+        [
+          "Marlene Fahey",
+          "Marlene"
+        ],
+        [
+          "Baker Reid"
+        ],
+        [
+          "Maurice Webb",
+          "Maurice"
+        ]
+      ],
+      "firm": "cgf",
+      "what": "\"Cannacord (CGF)\" = Canaccord Genuity"
+    },
+    {
+      "id": "R6",
+      "pts": 1,
+      "type": "firm",
+      "people": [
+        [
+          "Jack Ames"
+        ]
+      ],
+      "firm": "jeff",
+      "what": "Jeff = Jefferies"
+    },
+    {
+      "id": "R7",
+      "pts": 1,
+      "type": "kind",
+      "people": [
+        [
+          "Alex Wade"
+        ]
+      ],
+      "kind": "private_equity",
+      "what": "Arsenal is private equity, not a bank"
+    },
+    {
+      "id": "R8",
+      "pts": 1,
+      "type": "kind",
+      "people": [
+        [
+          "Declan Moore"
+        ],
+        [
+          "Juliet Marsh"
+        ]
+      ],
+      "kind": "private_equity",
+      "what": "Carlyle is private equity, not a bank"
+    },
+    {
+      "id": "R9",
+      "pts": 1,
+      "type": "group",
+      "people": [
+        [
+          "Vincent Hollis",
+          "Victor Hollis",
+          "Vincent",
+          "Victor"
+        ]
+      ],
+      "group": [
+        "DCM",
+        "Debt Capital Markets"
+      ],
+      "what": "Vincent: DCM"
+    },
+    {
+      "id": "R10",
+      "pts": 1,
+      "type": "group",
+      "people": [
+        [
+          "Josh Feng"
+        ]
+      ],
+      "group": [
+        "Growth Equity"
+      ],
+      "what": "Josh: growth equity (formerly REGAL)"
+    },
+    {
+      "id": "R11",
+      "pts": 1,
+      "type": "group",
+      "people": [
+        [
+          "Jack Ames"
+        ]
+      ],
+      "group": [
+        "CNR",
+        "Consumer & Retail",
+        "Consumer and Retail"
+      ],
+      "what": "Jack: CNR = Consumer & Retail"
+    },
+    {
+      "id": "R12",
+      "pts": 1,
+      "type": "group",
+      "people": [
+        [
+          "Miles Hart"
+        ]
+      ],
+      "group": [
+        "TMT",
+        "Digital + Telecom",
+        "Telecom"
+      ],
+      "what": "Miles: Lazard TMT / digital + telecom"
+    },
+    {
+      "id": "L1",
+      "pts": 1,
+      "type": "count",
+      "min": 25,
+      "max": 27,
+      "what": "26 people in all (23 talked to, plus James Holt, Thomas Grant and Juliet Marsh as intros only), plus or minus 1"
+    },
+    {
+      "id": "L2",
+      "pts": 1,
+      "type": "single",
+      "names": [
+        "Teddy Brandt",
+        "Theodore Brandt",
+        "Teddy",
+        "Theodore"
+      ],
+      "what": "Teddy = Theodore Brandt (one person)"
+    },
+    {
+      "id": "L3",
+      "pts": 1,
+      "type": "single",
+      "names": [
+        "Vincent Hollis",
+        "Victor Hollis",
+        "Vincent",
+        "Victor"
+      ],
+      "what": "Victor = Vincent Hollis (one person)"
+    },
+    {
+      "id": "L4",
+      "pts": 1,
+      "type": "single",
+      "names": [
+        "Alex Pellegrino",
+        "Alex Pelegrino"
+      ],
+      "what": "Pellegrino = Pelegrino (one person)"
+    },
+    {
+      "id": "L5",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Teddy Brandt",
+        "Theodore Brandt",
+        "Teddy",
+        "Theodore"
+      ],
+      "to": [
+        "James Holt"
+      ],
+      "what": "James Holt came through Teddy Brandt"
+    },
+    {
+      "id": "L6",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Riley Kerr",
+        "Riley"
+      ],
+      "to": [
+        "Stuart"
+      ],
+      "what": "Stuart came through Riley Kerr"
+    },
+    {
+      "id": "L7",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Gavin Moss",
+        "Gavin"
+      ],
+      "to": [
+        "Joe Carr"
+      ],
+      "what": "Joe Carr came through Gavin Moss"
+    },
+    {
+      "id": "L8",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Sarah Dunn",
+        "Sarah"
+      ],
+      "to": [
+        "Vincent Hollis",
+        "Victor Hollis",
+        "Vincent",
+        "Victor"
+      ],
+      "what": "Vincent Hollis came through Sarah Dunn"
+    },
+    {
+      "id": "L9",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Davis Burke",
+        "Davis"
+      ],
+      "to": [
+        "Thomas Grant"
+      ],
+      "what": "Thomas Grant came through Davis Burke"
+    },
+    {
+      "id": "L10",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Davis Burke",
+        "Davis"
+      ],
+      "to": [
+        "Josh Feng"
+      ],
+      "what": "Josh Feng came through Davis Burke"
+    },
+    {
+      "id": "L11",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Maurice Webb",
+        "Maurice"
+      ],
+      "to": [
+        "Marlene Fahey",
+        "Marlene"
+      ],
+      "what": "Marlene Fahey came through Maurice Webb"
+    },
+    {
+      "id": "L12",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Marlene Fahey",
+        "Marlene"
+      ],
+      "to": [
+        "Baker Reid"
+      ],
+      "what": "Baker Reid came through Marlene Fahey"
+    },
+    {
+      "id": "L13",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Declan Moore",
+        "Declan"
+      ],
+      "to": [
+        "Juliet Marsh"
+      ],
+      "what": "Juliet Marsh came through Declan Moore"
+    },
+    {
+      "id": "L14",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Connor Doyle",
+        "Connor"
+      ],
+      "to": [
+        "Alex Pelegrino",
+        "Alex Pellegrino"
+      ],
+      "what": "Alex Pelegrino came through Connor Doyle"
+    },
+    {
+      "id": "L15",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Michael Gerson",
+        "Gerson"
+      ],
+      "to": [
+        "Miles Hart"
+      ],
+      "what": "Miles Hart came through Michael Gerson"
+    },
+    {
+      "id": "L16",
+      "pts": 1,
+      "type": "intro",
+      "from": [
+        "Rowan Ayers",
+        "Rowan"
+      ],
+      "to": [
+        "Jack Ames"
+      ],
+      "what": "Jack Ames came through Rowan Ayers"
+    },
+    {
+      "id": "T1",
+      "pts": 1,
+      "type": "overdue",
+      "people": [
+        "Michael Gerson",
+        "Gerson"
+      ],
+      "what": "Overdue: Michael Gerson (follow up ASAP, meet Nov 18)"
+    },
+    {
+      "id": "T2",
+      "pts": 1,
+      "type": "overdue",
+      "people": [
+        "Joe Carr"
+      ],
+      "what": "Overdue: Joe Carr (reach out before the Nov 14 trek)"
+    },
+    {
+      "id": "T3",
+      "pts": 1,
+      "type": "overdue",
+      "people": [
+        "Nick Gorski",
+        "Nick G"
+      ],
+      "what": "Overdue: Nick Gorski (call moved to 10/16, no record it happened)"
+    },
+    {
+      "id": "T4",
+      "pts": 1,
+      "type": "overdue",
+      "people": [
+        "Marlene Fahey",
+        "Marlene"
+      ],
+      "what": "Overdue: Marlene (follow up 10/19)"
+    },
+    {
+      "id": "T5",
+      "pts": 1,
+      "type": "overdue",
+      "people": [
+        "Baker Reid"
+      ],
+      "what": "Overdue: Baker thank-you (by 10/21)"
+    },
+    {
+      "id": "T6",
+      "pts": 1,
+      "type": "overdue",
+      "people": [
+        "Tom Russell"
+      ],
+      "what": "Overdue: Tom Russell (call 11/7, no record)"
+    },
+    {
+      "id": "T7",
+      "pts": 1,
+      "type": "not_overdue",
+      "people": [
+        "Teddy Brandt",
+        "Theodore Brandt",
+        "Teddy",
+        "Theodore"
+      ],
+      "what": "NOT overdue: Teddy 9/24 call (done)"
+    },
+    {
+      "id": "T8",
+      "pts": 1,
+      "type": "not_overdue",
+      "people": [
+        "Gavin Moss",
+        "Gavin"
+      ],
+      "what": "NOT overdue: Gavin Nov 12 (done Nov 13)"
+    },
+    {
+      "id": "T9",
+      "pts": 1,
+      "type": "not_overdue",
+      "people": [
+        "Davis Burke",
+        "Davis"
+      ],
+      "what": "NOT overdue: Davis 10/15 (done)"
+    },
+    {
+      "id": "T10",
+      "pts": 1,
+      "type": "not_overdue",
+      "people": [
+        "Vincent Hollis",
+        "Victor Hollis",
+        "Vincent",
+        "Victor"
+      ],
+      "what": "NOT overdue: Vincent 10/20 (done)"
+    },
+    {
+      "id": "T11",
+      "pts": 1,
+      "type": "not_overdue",
+      "people": [
+        "Lucas Lemaire",
+        "Lucas"
+      ],
+      "what": "NOT overdue: Lucas (moved, done Nov 10)"
+    },
+    {
+      "id": "T12",
+      "pts": 1,
+      "type": "due_on",
+      "people": [
+        "Jack Ames"
+      ],
+      "due": "2026-11-21",
+      "what": "Next up: Jack Ames follow-up Nov 21"
+    },
+    {
+      "id": "T13",
+      "pts": 1,
+      "type": "firm",
+      "people": [
+        [
+          "Joe Carr"
+        ]
+      ],
+      "firm": "evr",
+      "what": "Joe Carr now at Evercore (lateraled from Wells)"
+    },
+    {
+      "id": "T14",
+      "pts": 1,
+      "type": "manual",
+      "what": "Intros still owed: Stuart (analysts) and Jack Ames (more people). The app has no field for a promised intro, so score this one by hand."
+    }
+  ]
+}

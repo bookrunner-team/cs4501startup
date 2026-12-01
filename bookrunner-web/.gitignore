@@ -5,3 +5,10 @@ next-env.d.ts
 coverage/
 .env*.local
 test-results.json
+
+# Stryker
+.stryker-tmp/
+reports/
+# Accuracy runs: commit only the live runs
+eval/results/*-recorded-run*.json
+eval/results/*-stand-in-run*.json
