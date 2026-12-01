@@ -10,7 +10,7 @@ import type { SessionUser } from "./session";
 export interface AiRouteDeps {
   getUser: (request: Request) => Promise<SessionUser | null>;
   usage: UsageLimiter;
-  dbFor: (userId: string) => Db;
+  dbFor: (user: SessionUser) => Db;
 }
 
 export function makeAiRoute<B, R>(deps: AiRouteDeps, body: z.ZodType<B>, run: (db: Db, body: B) => Promise<R>, failedMessage: string) {
@@ -29,7 +29,7 @@ export function makeAiRoute<B, R>(deps: AiRouteDeps, body: z.ZodType<B>, run: (d
       return NextResponse.json({ error: "You've hit the hourly limit. Try again later." }, { status: 429 });
     }
     try {
-      return NextResponse.json(await run(deps.dbFor(user.id), parsed.data));
+      return NextResponse.json(await run(deps.dbFor(user), parsed.data));
     } catch (error) {
       console.error("AI route failed:", error);
       return NextResponse.json({ kind: "failed", message: failedMessage });

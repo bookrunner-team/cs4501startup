@@ -2,9 +2,9 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { AnalyzeInput, LlmClient } from "@/lib/contracts";
 import { makeAnalyzeNote } from "@/lib/ai/analyze";
 import { makeRecordedClient } from "@/lib/ai/recorded-client";
-import { sharedUsage } from "@/lib/ai/usage";
 import { ClaudeClient, LlmError } from "@/lib/llm/client";
 import { CLAUDE_MODEL } from "@/lib/llm/model";
+import { usage } from "@/lib/db/server";
 import { getSessionUser } from "../../session";
 import { makeAnalyzeHandler } from "./handler";
 
@@ -17,4 +17,4 @@ function llmFor(input: AnalyzeInput): LlmClient {
   return new ClaudeClient(new Anthropic({ apiKey, maxRetries: 0 }), { model: CLAUDE_MODEL });
 }
 
-export const POST = makeAnalyzeHandler({ getUser: getSessionUser, usage: sharedUsage, analyzeFor: (input) => makeAnalyzeNote({ llm: llmFor(input) }) });
+export const POST = makeAnalyzeHandler({ getUser: getSessionUser, usage, analyzeFor: (input) => makeAnalyzeNote({ llm: llmFor(input) }) });
