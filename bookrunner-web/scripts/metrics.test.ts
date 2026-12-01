@@ -27,4 +27,17 @@ describe("metrics", () => {
     expect(personFor("ausdin567567")).toBe("Ausdin");
     expect(personFor("Someone New")).toBe("Someone New");
   });
+
+  it("metrics › does not count a [manual] test name that appears inside a string", () => {
+    const grep = [
+      // A fixture string in a test file, like the ones in this file.
+      `scripts/metrics.test.ts:8:      'lib/a.test.ts:10:  it("[manual] merged cells fill down", () => {',`,
+      `scripts/metrics.test.ts:26:    expect(parseManualLines('x.test.ts:2:  it("[manual] real", () => {')).toHaveLength(1);`,
+      // Real declarations still count, including it.each(...)(...) and test.skip(...).
+      'lib/c.test.ts:3:  it("[manual] a real one", () => {',
+      'lib/c.test.ts:7:it.each([1, 2])("[manual] each %s", (n) => {',
+      "lib/c.test.ts:9:\ttest.skip(`[manual] skipped`, () => {",
+    ].join("\n");
+    expect(parseManualLines(grep).map((t: { line: number }) => t.line)).toEqual([3, 7, 9]);
+  });
 });

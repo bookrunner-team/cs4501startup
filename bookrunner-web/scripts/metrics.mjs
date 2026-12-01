@@ -20,7 +20,7 @@ export const AUTHOR_ALIASES = {
 export const personFor = (author) => AUTHOR_ALIASES[author.trim().toLowerCase()] ?? author.trim();
 
 // `it("[manual] ...")`, `test('[manual] ...')`, `it.each(...)("[manual] ...")`, node:test `test("[manual] ...")`
-const MANUAL_TEST = /\b(?:it|test)(?:\.\w+)*(?:\([^)]*\))?\s*\(\s*(["'`])\[manual\]/;
+const MANUAL_TEST = /^\s*(?:it|test)(?:\.\w+)*(?:\([^)]*\))?\s*\(\s*(["'`])\[manual\]/;
 
 /** Lines that declare a [manual] test, from `git grep -n` output. */
 export function parseManualLines(grepOutput) {

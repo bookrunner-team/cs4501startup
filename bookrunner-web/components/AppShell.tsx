@@ -15,7 +15,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const links = [
     { href: "/today", label: "Today", count: due },
     { href: "/board", label: "Firm board" },
-    { href: "/capture", label: "Paste notes" },
   ];
 
   return (
