@@ -1,195 +1,59 @@
 # Bookrunner
 
-Bookrunner is a web application for organizing investment banking networking and recruiting. It helps users turn networking notes into structured contacts, follow-up tasks, and thank-you email drafts.
+**Type what happened on a networking call. Bookrunner turns it into people, follow-ups and introductions, checks the AI's work against your own words, and asks before it guesses.**
 
-Instead of manually updating a tracker after every conversation, users can paste their notes into Bookrunner, review AI-generated suggestions, approve what they want to save, and manage their next steps.
+Built for students recruiting for investment banking, who keep their networking in a spreadsheet that goes stale within weeks (6 of 8 spreadsheet users in our survey).
 
-## Tech Stack
+## What it does
 
-- **Frontend:** Next.js 15, React 19, TypeScript
-- **AI integration:** Anthropic SDK (Claude)
-- **State management:** React Context and `useReducer`
-- **Testing:** Vitest, React Testing Library, jsdom
-- **Coverage:** Vitest with V8 coverage
+1. **Capture.** Type or say a note ("coffee w/ Ben Kim, Centerview M&A. ping him after Thanksgiving"), or log a call in three taps.
+2. **Review before saving.** Each suggestion shows the words it came from. Up to 3 quick questions ("Did GS mean Goldman Sachs?", "Monday, Nov 30?"). Nothing is saved until you tap Save, and Undo is always there.
+3. **Today.** What's overdue and due today, with finished tasks closed by later notes.
+4. **Everyone.** One table of people, with "via" tags for who introduced whom and the full chain in the side panel.
+5. **Bring your tracker.** Drop an Excel or CSV file, check the preview, and import. Download everything as Excel at any time.
 
-## Getting Started
+## How the AI step is checked
 
-### Prerequisites
+The model never writes to the database. Every value it suggests carries the exact words from the note that back it, and code checks those words are really there. Dates are worked out in code from the phrase ("after Thanksgiving" → Mon Nov 30), never by the model. Firm shorthand that could mean two banks ("GS") becomes a question. Notes that try to give the app instructions are rejected whole.
 
-Install Node.js and npm.
-
-### Installation
-
-Clone the repository and navigate to the web application:
+## Run it (no API key needed)
 
 ```bash
-git clone https://github.com/katiehutc/cs4501startup.git
-cd cs4501startup/bookrunner-web
+cd bookrunner-web
 npm ci
+LLM_FAKE=1 npm run dev        # replays recorded AI answers; open http://localhost:3000
 ```
 
-### Environment Configuration
+Fake mode only knows the notes in `lib/ai/recorded/`. The live AI key is used only on the deployed app.
 
-Create a `.env.local` file inside `bookrunner-web`:
-
-```env
-ANTHROPIC_API_KEY=your_api_key_here
-```
-
-An Anthropic API key is required for the Claude-powered extraction pipeline. Do not commit API keys or `.env.local` to GitHub.
-
-### Run Locally
-
-Start the development server:
+## Tests
 
 ```bash
-npm run dev
-```
-
-Open http://localhost:3000 in your browser.
-
-### Production Build
-
-```bash
-npm run build
-npm run start
-```
-
-## Main Features
-
-**Capture:** Paste notes from a networking conversation. Bookrunner uses an LLM pipeline to extract structured information, identify firms and contacts, generate follow-up suggestions, and prepare thank-you drafts. Users review and approve proposals before saving.
-
-**Board:** View and organize networking contacts, including their firms, recruiting stages, and relevant follow-up information.
-
-**Today:** See upcoming tasks grouped into Overdue, Today, and This week. Overdue tasks display how many days late they are. Users can snooze or complete tasks.
-
-**Contact management:** View contact details, access generated drafts, and mark thank-you messages as sent.
-
-## Testing
-
-Run all automated tests:
-
-```bash
-npm test
-```
-
-Run tests with coverage:
-
-```bash
+npm test                      # unit, component, database and eval tests
+npm run typecheck
 npm run coverage
+npm run metrics               # test counts, [manual] tests by person, coverage
+npm run mutate                # Stryker mutation testing on the AI step (fails under 80%)
 ```
 
-Run the TypeScript type checker:
+The database tests run real Postgres with our Supabase migrations and row-level security, in Node (PGlite), so no Docker is needed.
+
+## Accuracy runs
 
 ```bash
-npx tsc --noEmit
+npm run eval:accuracy                       # replays recordings (free; only recorded notes run)
+npm run eval:accuracy -- --live --runs 3    # the real model, 3 runs (needs the API key)
+npm run eval:report                         # writes eval/report.md: Bookrunner vs ChatGPT
 ```
 
-Run an individual test file:
+Data sets live in `eval/`: the benchmark (B01–B24), hard cases (N01–N12), the 30-note stress set and the 10-note scale set, each fed one note at a time with default answers, the way a hurried student would. See `eval/report.md` for the latest numbers.
 
-```bash
-npx vitest run app/today/page.test.tsx
-```
+## Who built what
 
-Tests use Vitest and React Testing Library. Test files are colocated with the modules they test and follow the `.test.ts` or `.test.tsx` naming convention.
-
-Tests cover functionality including firm resolution, LLM extraction, validation, proposal approval, task creation, and Today page interactions.
-
-Coverage reports are generated in the `coverage/` directory.
-
-## Architecture
-
-Bookrunner separates the user interface, application state, and AI processing pipeline.
-
-```text
-User
- |
- v
-Next.js / React UI (app/)
- |
- +-- Capture page
- |     |
- |     v
- |   AI extraction pipeline (lib/pipeline/)
- |     |
- |     +-- Anthropic Claude (lib/llm/)
- |     |
- |     +-- Structured extraction
- |     |
- |     +-- Firm resolution (lib/firms/)
- |     |
- |     +-- Validation and correction
- |     |
- |     v
- |   User reviews and approves proposals
- |     |
- |     v
- +-- React application store (lib/store.tsx)
- |     |
- |     +-- Contacts
- |     +-- Firms
- |     +-- Tasks
- |     +-- Drafts
- |     |
- |     +-- Board page
- |     +-- Today page
- |     +-- Contact details
- |
- v
-Updated application UI
-```
-
-### Data Flow
-
-1. The user enters networking notes on the Capture page.
-2. The AI pipeline processes the notes and produces structured proposals.
-3. Firm resolution and validation check the extracted information. Ambiguous information can require user clarification.
-4. The user reviews and approves the proposed changes.
-5. Approved information updates the application store.
-6. Contacts, drafts, and follow-up tasks appear throughout the application.
-
-The current application uses a React-based store initialized with mock data. This should not be confused with a persistent production database.
-
-## Project Structure
-
-```text
-bookrunner-web/
-├── app/
-│   ├── board/             # Contact board
-│   ├── capture/           # Note capture and review
-│   ├── today/             # Follow-up task dashboard
-│   ├── layout.tsx         # Root application layout
-│   └── globals.css        # Global styles
-├── components/
-│   └── AppShell.tsx       # Shared application shell
-├── lib/
-│   ├── firms/             # Firm data and name resolution
-│   ├── llm/               # Claude integration and extraction
-│   ├── pipeline/          # Extraction workflow and validation
-│   ├── validation/        # Structured extraction validation
-│   ├── contracts.ts       # Shared extraction contracts
-│   ├── dates.ts           # Date utilities
-│   ├── mock-data.ts       # Initial application data
-│   ├── store.tsx          # React state management
-│   └── types.ts           # Shared TypeScript types
-├── scripts/               # Project utility scripts
-├── test/                  # Additional test resources
-├── vitest.config.ts       # Test and coverage configuration
-└── package.json           # Dependencies and npm scripts
-```
-
-## Team Responsibilities
-
-| Team member | Responsibilities |
+| | |
 |---|---|
-| Katie | Test setup, Today page, README, integration and validation tests |
-| Ausdin | LLM integration and AI pipeline development |
-| Sean | Project coordination, team planning, presentation and final deliverable assembly |
+| **Sean Curran** | The one page: capture, review step, Today, Everyone, side panel, phone layout, Google sign-in, hosting, demo account |
+| **Ausdin Rahman** | The AI step and its checks, dates, firm and name matching, the database with row-level security, fake mode, architecture |
+| **Katie Hutchinson** | Excel import and export, test data and answer keys, accuracy runs, privacy (delete my data, name scan, two-user test), import boundaries, scorecard and poster |
 
-Team members also collaborate on testing, integration, code reviews, and pull requests. Ownership of individual modules and issues is tracked in GitHub.
-
-## Repository
-
-[GitHub: cs4501startup](https://github.com/katiehutc/cs4501startup)
-
-Project issues and pull requests document feature requirements, acceptance criteria, implementation, testing, and reviews.
+All names in this repo's test data are invented.
