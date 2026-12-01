@@ -1,0 +1,33 @@
+{
+  "id": "B24",
+  "baseline": "P3",
+  "title": "Explicit correction and ambiguous replacement date",
+  "refDate": "2026-10-21",
+  "note": "Grace Kim, analyst, wait no she's an associate, at Jefferies HC. follow up in 2 wks… actually make it next month",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Grace Kim",
+        "title": "Associate",
+        "firm": "jeff",
+        "group": "Healthcare"
+      }
+    ],
+    "tasks": [
+      {
+        "contact": "Grace Kim",
+        "kind": "follow_up",
+        "due": null
+      }
+    ],
+    "questions": [
+      {
+        "field": "date",
+        "contact": "Grace Kim"
+      }
+    ],
+    "referrals": []
+  },
+  "why": "The explicit title correction makes Grace an Associate. The later timing supersedes the two-week date but does not specify a day. Keep the follow-up undated and ask Grace's contact owner to clarify the date."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "B05",
+  "baseline": "4",
+  "title": "Misspellings are caught and corrected visibly",
+  "refDate": "2026-10-21",
+  "note": "chat w/ Emily Zhao, anaylst at Evercor M&A in new yrok. folow up in 10 days",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Emily Zhao",
+        "title": "Analyst",
+        "firm": "evr",
+        "group": "M&A",
+        "city": "New York"
+      }
+    ],
+    "corrections": [
+      {
+        "field": "firm",
+        "to": "Evercore"
+      },
+      {
+        "field": "title",
+        "to": "Analyst"
+      },
+      {
+        "field": "city",
+        "to": "New York"
+      }
+    ],
+    "tasks": [
+      {
+        "contact": "Emily Zhao",
+        "kind": "follow_up",
+        "due": "2026-10-31"
+      }
+    ]
+  },
+  "allowExtraQuestions": true,
+  "why": "Full-word typos with exactly one close match are auto-corrected and listed in corrections so the review screen shows them. Group and shorthand typos are different (see B13, B18)."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "B21",
+  "baseline": "20",
+  "title": "Scrambled field order",
+  "refDate": "2026-10-21",
+  "note": "NY. follow up 2 wks. Healthcare. Goldman. VP. Isabella Rossi. sent ty.",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Isabella Rossi",
+        "title": "VP",
+        "firm": "gs",
+        "group": "Healthcare",
+        "city": "New York"
+      }
+    ],
+    "thankYou": false,
+    "questions": [],
+    "tasks": [
+      {
+        "contact": "Isabella Rossi",
+        "kind": "follow_up",
+        "due": "2026-11-04"
+      }
+    ]
+  },
+  "why": "Fields in odd order and no sentence structure. 'Goldman' is unambiguous (not GS). 'sent ty' means no thank-you task."
+}

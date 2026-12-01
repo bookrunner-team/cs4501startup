@@ -1,0 +1,24 @@
+{
+  "id": "N09",
+  "title": "Propose and confirm next Friday for a call with Priya Shah",
+  "refDate": "2026-11-27",
+  "note": "call with Priya next Friday",
+  "expected": {
+    "contacts": [],
+    "questions": [
+      {
+        "field": "date",
+        "contact": "Priya Shah"
+      }
+    ],
+    "tasks": [
+      {
+        "contact": "Priya Shah",
+        "kind": "chat",
+        "due": "2026-12-04"
+      }
+    ],
+    "referrals": []
+  },
+  "why": "The note was written on Friday, November 27, so the following Friday is December 4, 2026. Propose that date for the call and ask the user to confirm it."
+}

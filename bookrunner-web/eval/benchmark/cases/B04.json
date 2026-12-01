@@ -1,0 +1,29 @@
+{
+  "id": "B04",
+  "baseline": "3",
+  "title": "Control: clean note, no shorthand",
+  "refDate": "2026-10-21",
+  "note": "Coffee chat with Michael Reyes, Associate at Morgan Stanley in the Healthcare group, New York. Follow up in 2 weeks.",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Michael Reyes",
+        "title": "Associate",
+        "firm": "ms",
+        "group": "Healthcare",
+        "city": "New York"
+      }
+    ],
+    "questions": [],
+    "corrections": [],
+    "tasks": [
+      {
+        "contact": "Michael Reyes",
+        "kind": "follow_up",
+        "due": "2026-11-04"
+      }
+    ]
+  },
+  "why": "Baseline. Every field is explicit, so zero questions and zero corrections. Any question here is over-asking."
+}

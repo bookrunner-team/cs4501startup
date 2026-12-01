@@ -1,0 +1,11 @@
+# Supabase CLI settings for Bookrunner. Migrations are in supabase/migrations.
+# Link to the hosted project with: npx supabase link --project-ref <ref>
+project_id = "bookrunner"
+
+[db]
+major_version = 17
+
+[db.seed]
+# Local `supabase db reset` loads the two-user test fixture. Never pushed to production.
+enabled = true
+sql_paths = ["./seed.test.sql"]

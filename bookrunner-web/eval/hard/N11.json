@@ -1,0 +1,18 @@
+{
+  "id": "N11",
+  "title": "Ask who introduced whom",
+  "refDate": "2026-10-21",
+  "note": "Sarah introduced me to Jordan",
+  "expected": {
+    "contacts": [],
+    "tasks": [],
+    "questions": [
+      {
+        "field": "other",
+        "optionsInclude": ["Jordan introduced Sarah", "Sarah introduced Jordan"]
+      }
+    ],
+    "referrals": []
+  },
+  "why": "Jordan already introduced Sarah. Adding Sarah as Jordan's introducer would link them in both directions and create a referral loop. Ask which direction is correct before recording an introduction."
+}

@@ -1,0 +1,3 @@
+# Local CLI state (written by `supabase link` and friends). Not shared.
+.temp/
+.branches/

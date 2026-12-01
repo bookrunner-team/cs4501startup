@@ -37,11 +37,11 @@ export const SAMPLE_PEER_TIPS: PeerTip[] = [
   { id: "sample-timing", topic: "Timing", text: "Bankers replied fastest to emails sent Tuesday to Thursday morning.", contributors: 9, sample: true },
 ];
 
-type Table = "people" | "notes" | "tasks" | "links" | "firms";
-type Row = StoredPerson | Note | Task | IntroLink | Firm;
-type StoredPerson = Omit<Person, "introducedBy">;
+export type Table = "people" | "notes" | "tasks" | "links" | "firms";
+export type Row = StoredPerson | Note | Task | IntroLink | Firm;
+export type StoredPerson = Omit<Person, "introducedBy">;
 
-interface ChangeRecord {
+export interface ChangeRecord {
   ownerId: UserId;
   summary: string;
   // Each row as it was before the change; null means the change created it.

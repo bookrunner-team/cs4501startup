@@ -1,0 +1,24 @@
+{
+  "id": "B22",
+  "baseline": "P1",
+  "title": "Same first name, different contact",
+  "refDate": "2026-10-21",
+  "note": "coffee w/ Chris Nguyen, MS TMT analyst SF",
+  "expected": {
+    "contacts": [
+      {
+        "action": "create",
+        "name": "Chris Nguyen",
+        "title": "Analyst",
+        "firm": "ms",
+        "group": "TMT",
+        "city": "San Francisco",
+        "referredBy": null
+      }
+    ],
+    "tasks": [],
+    "questions": [],
+    "referrals": []
+  },
+  "why": "Chris Park (c-chris) already exists at Goldman Sachs in FIG and must stay unchanged. Sharing a first name does not require a match question. The note supplies no follow-up date or introduction."
+}
