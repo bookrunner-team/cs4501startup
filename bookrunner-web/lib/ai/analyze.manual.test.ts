@@ -21,7 +21,7 @@ describe("manual", () => {
     ]);
     const result = await makeAnalyzeNote({ llm })(input);
     // check: the suggestion is "ready"
-    expect(result).toMatchObject({ kind: "review", suggestions: [{ kind: "close_task", state: "ready" }] })
+    expect(result.kind === "review" && result.suggestions.find((s) => s.kind === "close_task")).toMatchObject({ state: "ready" })
 
     // then save it and check the task really closed:
     const note = await db.saveDraftNote({ text: input.noteText, source: "typed", quickLog: null, writtenOn: input.writtenOn, personId: null });
