@@ -11,6 +11,9 @@
 import type { Db, Firm, IntroLink, ISOTime, Note, Task, UserId } from "../contracts";
 import { createMemoryDb, createMemoryStore, type ChangeRecord, type MemoryStore, type StoredPerson, type Table } from "../fakes/memory-db";
 import type { ChangeRow } from "./mapping";
+import { SAMPLE_PEER_TIPS } from "../fakes/memory-db";
+import { contributionsFrom, type ContributionRow } from "../peer/contributions";
+import { tipsFromStats, type StatRow } from "../peer/tips";
 
 export interface Snapshot {
   people: StoredPerson[];
@@ -32,13 +35,22 @@ export interface Diff {
   removeChanges: string[];
 }
 
+export interface PeerTables {
+  getSharing(): Promise<boolean>;
+  setSharing(on: boolean): Promise<void>;
+  replaceContributions(rows: ContributionRow[]): Promise<void>;
+  loadStats(): Promise<StatRow[]>;
+}
+
 export interface Tables {
   load(): Promise<Snapshot>;
   apply(diff: Diff): Promise<void>;
+  peer?: PeerTables;
 }
 
 export interface PersistedDbOptions {
   seed?: boolean; // seed the sample people if this user has no rows yet (demo and tests)
+  demo?: boolean; // the demo account also shows the two labelled sample tips
   now?: () => ISOTime;
   newId?: () => string;
 }
@@ -100,13 +112,26 @@ export function createPersistedDb(tables: Tables, userId: UserId, options: Persi
     const db = createMemoryDb({ store, userId, seed, now: options.now, newId: options.newId });
     const result = await call(db); // throws → nothing written
     const changes = diff(snapshot, store);
-    if (!isEmpty(changes)) await tables.apply(changes);
+    if (!isEmpty(changes)) {
+      await tables.apply(changes);
+      // A student who shares peer counts keeps them up to date as they save.
+      if (tables.peer && (changes.upsert.length || changes.remove.length) && (await tables.peer.getSharing())) {
+        await tables.peer.replaceContributions(contributionsFrom([...store.people.values()], [...store.links.values()]));
+      }
+    }
     return result;
+  }
+
+  // Real tips come from the nightly totals (5+ students only); the demo adds the samples.
+  async function getPeerTips() {
+    const real = tables.peer ? tipsFromStats(await tables.peer.loadStats()) : [];
+    return options.demo ? [...SAMPLE_PEER_TIPS, ...real] : real;
   }
 
   // Every Db method, run the same way.
   const shape = createMemoryDb({ seed: false });
-  return Object.fromEntries(
+  const db = Object.fromEntries(
     Object.keys(shape).map((name) => [name, (...args: unknown[]) => run((db) => (db[name as keyof Db] as (...a: unknown[]) => Promise<unknown>)(...args))]),
   ) as unknown as Db;
+  return { ...db, getPeerTips };
 }

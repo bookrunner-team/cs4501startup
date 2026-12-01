@@ -33,8 +33,8 @@ const MAX_CHAIN_STEPS = 10;
 export { BUILT_IN_FIRMS };
 
 export const SAMPLE_PEER_TIPS: PeerTip[] = [
-  { id: "sample-lazard-rx", topic: "Lazard RX", text: "Most students got in through an introduction, not a cold email.", contributors: 12, sample: true },
-  { id: "sample-timing", topic: "Timing", text: "Bankers replied fastest to emails sent Tuesday to Thursday morning.", contributors: 9, sample: true },
+  { id: "sample-lazard-rx", topic: "SAMPLE · Lazard RX", text: "Most students got in through an introduction, not a cold email.", contributors: 12, sample: true },
+  { id: "sample-timing", topic: "SAMPLE · Timing", text: "Bankers replied fastest to emails sent Tuesday to Thursday morning.", contributors: 9, sample: true },
 ];
 
 export type Table = "people" | "notes" | "tasks" | "links" | "firms";

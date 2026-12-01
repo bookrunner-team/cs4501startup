@@ -7,6 +7,7 @@ import type { ChangeRow } from "./mapping";
 import { fromRow, SQL_TABLE, toRow } from "./mapping";
 import { createPersistedDb, type Diff, type PersistedDbOptions, type Snapshot, type Tables } from "./persisted-db";
 import { RECENT_CHANGES } from "./sql-tables";
+import type { StatRow } from "../peer/tips";
 
 async function check<T>(p: PromiseLike<{ data: T | null; error: { message: string } | null }>): Promise<T> {
   const { data, error } = await p;
@@ -14,7 +15,7 @@ async function check<T>(p: PromiseLike<{ data: T | null; error: { message: strin
   return data as T;
 }
 
-export function supabaseTables(client: SupabaseClient): Tables {
+export function supabaseTables(client: SupabaseClient, userId: string): Tables {
   const all = (t: string) => check<Record<string, unknown>[]>(client.from(t).select("*"));
   return {
     async load(): Promise<Snapshot> {
@@ -39,6 +40,20 @@ export function supabaseTables(client: SupabaseClient): Tables {
       if (diff.addChanges.length) await check(client.from("changes").insert(diff.addChanges));
       if (diff.removeChanges.length) await check(client.from("changes").delete().in("id", diff.removeChanges));
     },
+    peer: {
+      async getSharing() {
+        const rows = await check<{ sharing: boolean }[]>(client.from("peer_settings").select("sharing"));
+        return Boolean(rows[0]?.sharing);
+      },
+      async setSharing(on) {
+        await check(client.from("peer_settings").upsert({ owner_id: userId, sharing: on }));
+      },
+      async replaceContributions(rows) {
+        await check(client.from("peer_contributions").delete().eq("owner_id", userId));
+        if (rows.length) await check(client.from("peer_contributions").insert(rows));
+      },
+      loadStats: () => check<StatRow[]>(client.from("peer_stats").select("*")),
+    },
   };
 }
 
@@ -49,5 +64,5 @@ export function createSupabaseDb(opts: { url: string; anonKey: string; accessTok
     global: { headers: { Authorization: `Bearer ${opts.accessToken}` } },
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  return createPersistedDb(supabaseTables(client), opts.userId, opts);
+  return createPersistedDb(supabaseTables(client, opts.userId), opts.userId, opts);
 }
