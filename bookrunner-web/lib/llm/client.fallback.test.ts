@@ -87,3 +87,15 @@ describe("schema too complex for strict mode", () => {
     expect(SCHEMA_TOO_COMPLEX.test("400 max_tokens must be positive")).toBe(false);
   });
 });
+
+describe("JSON with extra words around it", () => {
+  it("takes the object out of a sentence", async () => {
+    const { client } = sdk(GRAMMAR, text('Here is the JSON you asked for:\n{"name":"Sam Park"}\nLet me know if you need more.'));
+    await expect(client.completeJson("s", "u", SCHEMA)).resolves.toEqual({ name: "Sam Park" });
+  });
+
+  it("text with no object is still invalid JSON", async () => {
+    const { client } = sdk(GRAMMAR, text("Sorry, I can't help with that."));
+    await expect(client.completeJson("s", "u", SCHEMA)).rejects.toThrow(/invalid JSON/);
+  });
+});

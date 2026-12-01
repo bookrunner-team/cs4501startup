@@ -64,9 +64,15 @@ function describeCause(cause: unknown): string {
 }
 
 // Without structured outputs the model sometimes wraps JSON in a ```json fence.
+// It may also add a sentence before or after the JSON: take the outermost {...}.
 function stripFence(text: string): string {
   const fenced = /^\s*```(?:json)?\s*\n([\s\S]*?)\n?```\s*$/.exec(text);
-  return fenced ? fenced[1] : text;
+  if (fenced) return fenced[1];
+  const trimmed = text.trim();
+  if (trimmed.startsWith("{")) return trimmed;
+  const start = trimmed.indexOf("{");
+  const end = trimmed.lastIndexOf("}");
+  return start >= 0 && end > start ? trimmed.slice(start, end + 1) : text;
 }
 
 // Anthropic refuses schemas it finds too big or too complex to enforce ("The compiled

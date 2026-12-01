@@ -103,16 +103,21 @@ async function main() {
   // The accuracy eval's notes, recorded by running the eval with a recording model.
   // A note seen twice (same text and day) keeps its first answer.
   const evalFailures: string[] = [];
+  let fatal: string | null = null;
   const recordingAnalyze: AnalyzeNote = async (input) => {
     let raw: unknown = undefined;
     const result = await makeAnalyzeNote({
       llm: {
         async completeJson(system, user, schema) {
+          if (fatal) throw new Error(fatal);
           try {
             raw = live ? await live.completeJson(system, user, schema) : await answerFromFakes(input);
             return raw;
           } catch (error) {
-            if (raw === undefined) evalFailures.push(`${input.noteText.slice(0, 40)}: ${error instanceof Error ? error.message : String(error)}`);
+            const message = error instanceof Error ? error.message : String(error);
+            if (raw === undefined) evalFailures.push(`${input.noteText.slice(0, 40)}: ${message}`);
+            // No credits or a bad key: don't send the other notes (see the check after runAll).
+            if (/credit balance is too low|invalid x-api-key|authentication_error|permission_error/i.test(message)) fatal ??= message;
             throw error;
           }
         },
@@ -140,6 +145,7 @@ async function main() {
   };
   const before = results.length;
   await runAll(recordingAnalyze, "record", 1);
+  if (fatal) throw new Error(`Stopped: ${fatal}\nCheck the key and the account's credits (console.anthropic.com > Billing). Nothing was changed in lib/ai/recorded/.`);
   if (evalFailures.length > 0) {
     throw new Error(`${evalFailures.length} eval note(s) failed:\n  ${evalFailures.join("\n  ")}\nNothing was changed in lib/ai/recorded/.`);
   }
