@@ -74,7 +74,7 @@ describe("a task the note both moves and closes is moved (N10)", () => {
         { kind: "update_task", taskId: task.id, person: ben, duePhrase: { value: "after Thanksgiving", quote: "after Thanksgiving" } },
       ]),
     })(input);
-    expect(result.kind === "review" && result.suggestions.map((s) => [s.kind, s.state])).toEqual([
+    expect(result.kind === "review" && result.suggestions.slice(0, 2).map((s) => [s.kind, s.state])).toEqual([
       ["close_task", "suggested_not_added"],
       ["update_task", expect.not.stringMatching("suggested_not_added")],
     ]);

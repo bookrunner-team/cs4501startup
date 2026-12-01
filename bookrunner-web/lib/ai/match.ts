@@ -79,10 +79,16 @@ const NICKNAME_GROUPS: string[][] = [
   ["mandy", "amanda"],
   ["deb", "deborah", "debbie"],
   ["em", "emily", "emma", "emmy"],
+  ["theo", "theodore", "ted", "teddy"],
+  ["frank", "francis", "frankie"],
+  ["larry", "lawrence", "laurence"],
+  ["jerry", "gerald", "jerome"],
+  ["lou", "louis", "lewis"],
 ];
 
-const groupOf = new Map<string, number>();
-NICKNAME_GROUPS.forEach((group, i) => group.forEach((name) => groupOf.set(name, i)));
+// A name can be short for more than one ("Teddy": Edward or Theodore), so each maps to all its groups.
+const groupsOf = new Map<string, Set<number>>();
+NICKNAME_GROUPS.forEach((group, i) => group.forEach((name) => groupsOf.set(name, (groupsOf.get(name) ?? new Set()).add(i))));
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z' -]/g, "").replace(/\s+/g, " ").trim();
 
@@ -93,8 +99,9 @@ function split(name: string): { first: string; last: string | null } {
 
 function sameFirstName(a: string, b: string): "same" | "nickname" | null {
   if (a === b) return "same";
-  const ga = groupOf.get(a);
-  return ga !== undefined && ga === groupOf.get(b) ? "nickname" : null;
+  const ga = groupsOf.get(a);
+  const gb = groupsOf.get(b);
+  return ga && gb && [...ga].some((g) => gb.has(g)) ? "nickname" : null;
 }
 
 export function editDistance(a: string, b: string): number {
