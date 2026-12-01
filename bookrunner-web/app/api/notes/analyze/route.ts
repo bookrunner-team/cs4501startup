@@ -26,4 +26,4 @@ function secondOpinion(): SecondOpinionClient | undefined {
   return openAiSecondOpinion({ apiKey, model: process.env.SECOND_OPINION_MODEL || DEFAULT_SECOND_OPINION_MODEL });
 }
 
-export const POST = makeAnalyzeHandler({ getUser: getSessionUser, usage: sharedUsage, analyzeFor: (input) => makeAnalyzeNote({ llm: llmFor(input), secondOpinion: secondOpinion() }) });
+export const POST = makeAnalyzeHandler({ getUser: getSessionUser, usage, analyzeFor: (input) => makeAnalyzeNote({ llm: llmFor(input), secondOpinion: secondOpinion() }) });
