@@ -16,11 +16,12 @@ import { askJson } from "./ask";
 import { checkDetailed, type CheckContext, type Checked } from "./check";
 import { matchPerson } from "./match";
 import { buildQuestions } from "./questions";
+import { applySecondOpinion, SECOND_OPINION_TIMEOUT_MS, type SecondOpinionClient } from "./second-opinion";
 import { modelJsonSchema, modelOutputSchema, type ModelOutput } from "./schema";
 
 export const MAIN_MODEL_TIMEOUT_MS = 20_000;
-export const NOTE_DATA_START = "<<<STUDENT_NOTE";
-export const NOTE_DATA_END = "STUDENT_NOTE>>>";
+export { NOTE_DATA_START, NOTE_DATA_END } from "./markers";
+import { NOTE_DATA_START, NOTE_DATA_END } from "./markers";
 
 const TIMEOUT_MESSAGE = "We kept your note. Try again in a minute.";
 const BROKEN_MESSAGE = "Couldn't read that note right now. We kept it, so try again in a minute.";
@@ -28,6 +29,8 @@ const BROKEN_MESSAGE = "Couldn't read that note right now. We kept it, so try ag
 export interface AnalyzeDeps {
   llm: LlmClient;
   timeoutMs?: number;
+  secondOpinion?: SecondOpinionClient; // none: items that needed one are flagged "not double-checked"
+  secondOpinionTimeoutMs?: number;
 }
 
 // ── 1. code checks ───────────────────────────────────────────────────────────
@@ -230,8 +233,9 @@ export function makeAnalyzeNote(deps: AnalyzeDeps): AnalyzeNote {
 
     const ctx: CheckContext = { noteText: text, writtenOn: input.writtenOn, people: input.people, userFirms: input.userFirms };
     const checked = applyTaskAndIntroRules(checkDetailed(answer.output.suggestions, ctx), input);
-    const { suggestions, questions } = buildQuestions(checked, ctx);
-    // The second opinion (Feature 4) isn't wired in yet, so nothing was double-checked.
-    return { kind: "review", suggestions, questions, secondOpinion: "unavailable" };
+    // The second opinion runs before questions, so a disagreement counts toward the cap of 3.
+    const opinion = await applySecondOpinion(checked, input, deps.secondOpinion, deps.secondOpinionTimeoutMs ?? SECOND_OPINION_TIMEOUT_MS);
+    const { suggestions, questions } = buildQuestions(opinion.checked, ctx);
+    return { kind: "review", suggestions, questions, secondOpinion: opinion.status };
   };
 }

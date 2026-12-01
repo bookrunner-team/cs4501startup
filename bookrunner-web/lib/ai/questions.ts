@@ -74,6 +74,16 @@ function questionsFor(s: Suggestion, reasons: Reason[], ctx: CheckContext): Quic
         const prompt = now ? `Your record says ${now} (set by you). Change to ${r.proposed}?` : `You set this person's ${r.field} yourself. Change it to ${r.proposed}?`;
         return question(qid(s.id, "overwrite", r.field), "overwrite_yours", s.id, prompt, r.proposed, [["Keep", "keep"], [`Change to ${r.proposed}`, "change"]], "keep");
       }
+      case "second_opinion": {
+        // The outside AI disagreed with code: ask, with code's answer as the best guess.
+        if (r.aspect === "firm") {
+          return question(qid(s.id, "firm"), "which_firm", s.id, `Double-check: did "${r.written}" mean ${r.firmName}?`, r.written, [[r.firmName, r.firmId], ["Something else", "other"]], r.firmId);
+        }
+        if (r.aspect === "person") {
+          return question(qid(s.id, "person", r.path), "same_person", s.id, `Double-check: is "${r.written}" ${r.personName}?`, r.written, [["Yes", r.personId], ["No, someone new", "new"]], r.personId);
+        }
+        return question(qid(s.id, "intro"), "other", s.id, `Double-check: did ${r.fromName} introduce you to ${r.toName}?`, null, [["Yes", "keep"], ["No, the other way round", "switch"], ["Don't save it", "drop"]], "keep");
+      }
       case "loop": {
         // Saving this would make an introduction loop. The default keeps what's saved.
         const from = name(r.fromId);
@@ -152,6 +162,14 @@ export const applyAnswers: ApplyAnswers = (result, answers) => {
       }
     } else if (kind === "date") {
       target.due = answer === "none" ? null : answer;
+    } else if (kind === "intro" && s.kind === "new_intro") {
+      if (answer === "switch") {
+        const { from, to } = s;
+        target.from = to;
+        target.to = from;
+      } else if (answer === "drop") {
+        nothingLeft.add(s.id);
+      }
     } else if (kind === "loop" && answer === "keep") {
       nothingLeft.add(s.id);
     } else if (kind === "overwrite" && answer === "keep" && s.kind === "update_person") {

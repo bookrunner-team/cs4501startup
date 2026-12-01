@@ -29,7 +29,10 @@ export type Reason =
   | { kind: "firm"; written: string; resolution: Exclude<FirmResolution, { kind: "match" }> }
   | { kind: "date"; phrase: string; resolved: ResolvedDate }
   | { kind: "overwrite"; field: PersonField; personId: string; proposed: string }
-  | { kind: "loop"; fromId: string; toId: string; direct: boolean };
+  | { kind: "loop"; fromId: string; toId: string; direct: boolean }
+  | { kind: "second_opinion"; aspect: "firm"; written: string; firmId: string; firmName: string; reason: string }
+  | { kind: "second_opinion"; aspect: "person"; path: string; written: string; personId: string; personName: string; reason: string }
+  | { kind: "second_opinion"; aspect: "intro"; fromName: string; toName: string; reason: string };
 
 export interface Checked {
   suggestion: Suggestion;
