@@ -1,4 +1,5 @@
 import tsParser from "@typescript-eslint/parser";
+import reactHooks from "eslint-plugin-react-hooks";
 import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -65,6 +66,7 @@ export default [
   {
     files: ["**/*.{ts,tsx}"],
     languageOptions: { parser: tsParser },
+    plugins: { "react-hooks": reactHooks },
   },
   {
     files: ["components/**/*.{js,jsx,mjs,cjs,ts,tsx}", "lib/ai/**/*.{js,jsx,mjs,cjs,ts,tsx}"],
