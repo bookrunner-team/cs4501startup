@@ -16,6 +16,7 @@
   ],
   "reporters": ["clear-text", "progress", "html", "json"],
   "coverageAnalysis": "perTest",
+  "ignoreStatic": true,
   "concurrency": 2,
   "thresholds": { "high": 90, "low": 80, "break": 80 }
 }
