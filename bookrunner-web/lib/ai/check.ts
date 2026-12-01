@@ -13,7 +13,8 @@
 
 import type { AnalyzeInput, Firm, ISODate, ModelSuggestion, PersonField, PersonRef, Quoted, ResolvedDate, Suggestion } from "../contracts";
 import { resolveDate } from "../dates";
-import { resolveFirmText, type FirmResolution } from "../firms/catalog";
+import { BUILT_IN_FIRMS, canonicalGroup, groupGuesses, resolveFirmText, type FirmResolution } from "../firms/catalog";
+import { canonicalCity, canonicalTitle } from "./normalize";
 import { matchPerson, type MatchResult } from "./match";
 
 export interface CheckContext {
@@ -27,6 +28,7 @@ export interface CheckContext {
 export type Reason =
   | { kind: "person"; path: string; written: string; match: Exclude<MatchResult, { kind: "new" }> }
   | { kind: "firm"; written: string; resolution: Exclude<FirmResolution, { kind: "match" }> }
+  | { kind: "group"; written: string; options: string[]; firmName: string | null } // a misspelled group, or one the firm doesn't have
   | { kind: "date"; phrase: string; resolved: ResolvedDate }
   | { kind: "overwrite"; field: PersonField; personId: string; proposed: string }
   | { kind: "loop"; fromId: string; toId: string; direct: boolean }
@@ -110,12 +112,40 @@ function checkOne(m: ModelSuggestion, ctx: CheckContext, livePeople: Set<string>
       quotes[prefix + key] = ok;
       if (ok) (kept as Record<string, unknown>)[key] = value;
     }
+    // Tidy what was copied into the app's names; the quote stays as written.
+    if (kept.title) {
+      const title = canonicalTitle(kept.title.value);
+      if (title) kept.title = { ...kept.title, value: title };
+    }
+    if (kept.city) kept.city = { ...kept.city, value: canonicalCity(kept.city.value) };
+    let knownGroupName = false;
+    if (kept.group) {
+      // "TMT / digital + telecom": the first part that's a known group.
+      const group = canonicalGroup(kept.group.value) ?? kept.group.value.split(/[\/,+&()-]|\s+-\s+/).map((part) => canonicalGroup(part.trim())).find((g) => g) ?? null;
+      knownGroupName = group !== null;
+      if (group) kept.group = { ...kept.group, value: group };
+      else {
+        // "industrails", "TNT": ask, don't save a new group or merge silently (B13, B18).
+        const guesses = groupGuesses(kept.group.value);
+        if (guesses.length > 0) {
+          reasons.push({ kind: "group", written: kept.group.value, options: guesses, firmName: null });
+          delete kept.group;
+        }
+      }
+    }
     let firmId: string | null = null;
     if (kept.firm) {
       // Ambiguous shorthand, a typo or an unknown firm all become a question.
       const firm = resolveFirmText(kept.firm.value, kept.group?.value ?? knownGroup, ctx.userFirms);
-      if (firm.kind === "match") firmId = firm.firm.id;
-      else reasons.push({ kind: "firm", written: kept.firm.value, resolution: firm });
+      if (firm.kind === "match") {
+        firmId = firm.firm.id;
+        // A known group the firm doesn't have ("Centerview DCM"): ask, offering its groups (B03).
+        const builtIn = BUILT_IN_FIRMS.some((f) => f.id === firm.firm.id);
+        if (kept.group && knownGroupName && builtIn && firm.firm.groups.length > 0 && !firm.firm.groups.includes(kept.group.value)) {
+          reasons.push({ kind: "group", written: kept.group.value, options: firm.firm.groups.slice(0, 5), firmName: firm.firm.name });
+          delete kept.group;
+        }
+      } else reasons.push({ kind: "firm", written: kept.firm.value, resolution: firm });
     }
     return { kept, firmId };
   };

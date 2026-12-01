@@ -135,7 +135,10 @@ export function resolveDate(phrase: string, writtenOn: string): ResolvedDate {
   if (p === "later" || VAGUE.some((v) => p.includes(v))) return { date: null, rule: "vague", ask: true };
 
   // "in 2 wks", "in 10 days", "in a couple weeks", "in 3 months"
-  const relative = p.match(/\bin (\d+|a couple of|a couple|a few|couple|few|an|a|one|two|three|four|five|six) ?(days?|d|weeks?|wks?|w|months?|mos?)\b/);
+  // Also "follow up 2 wks" / "within 10 days" with a number and no "in" (B21), but not "2 weeks ago".
+  const relative =
+    p.match(/\b(?:in|within) (\d+|a couple of|a couple|a few|couple|few|an|a|one|two|three|four|five|six) ?(days?|d|weeks?|wks?|w|months?|mos?)\b/) ??
+    p.match(/(?:^|\s)(\d+) ?(days?|weeks?|wks?|months?|mos?)\b(?!\s*(?:ago|before|earlier))/);
   if (relative) {
     const n = amount(relative[1]);
     const unit = relative[2];
@@ -150,7 +153,7 @@ export function resolveDate(phrase: string, writtenOn: string): ResolvedDate {
   }
 
   if (/\btomorrow\b/.test(p)) return { date: addDays(writtenOn, 1), rule: "tomorrow", ask: false };
-  if (/\btoday\b|\btonight\b/.test(p)) return { date: writtenOn, rule: "today", ask: false };
+  if (/\btoday\b|\btonight\b|\basap\b|\bas soon as possible\b|\bright away\b|\bimmediately\b/.test(p)) return { date: writtenOn, rule: "today", ask: false };
 
   // "after Thanksgiving" = the Monday after (Nov 30 in 2026). Holidays are worth a check.
   if (/\bthanksgiving\b/.test(p)) {

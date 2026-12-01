@@ -119,10 +119,10 @@ describe("question wording and defaults", () => {
     expect(after.kind === "review" && after.questions.length).toBe(1);
   });
 
-  it("which firm: GS lists Goldman first as the best guess", () => {
+  it("which firm: GS lists Goldman first, but nothing is picked until the student does (B01)", () => {
     const r = analyze([{ kind: "new_person", name: { value: "Tyler Brooks", quote: "Tyler Brooks" }, firm: { value: "GS", quote: "GS" }, group: { value: "M&A", quote: "M&A" } }], "coffee w/ Tyler Brooks at GS M&A");
-    expect(r.questions[0]).toMatchObject({ kind: "which_firm", quote: "GS", defaultValue: "gs" });
-    expect(r.questions[0].options.map((o) => o.value)).toEqual(["gs", "gugg"]);
+    expect(r.questions[0]).toMatchObject({ kind: "which_firm", quote: "GS", defaultValue: "unsure" });
+    expect(r.questions[0].options.map((o) => o.value)).toEqual(["gs", "gugg", "unsure"]);
   });
 
   it("unknown firm asks to add it; leaving it blank drops the firm", () => {
@@ -147,7 +147,7 @@ describe("question wording and defaults", () => {
 
   it("date: a vague phrase offers real dates and No date", () => {
     const r = analyze([{ kind: "new_task", person: { existingId: "ben", quote: "Ben Kim" }, taskKind: "follow_up", label: "Follow up with Ben Kim", duePhrase: { value: "soon", quote: "soon" } }], "follow up w/ Ben Kim soon");
-    expect(r.questions[0]).toMatchObject({ kind: "date", prompt: "When should you follow up?", defaultValue: null });
+    expect(r.questions[0]).toMatchObject({ kind: "date", prompt: "When should you follow up?", defaultValue: "none" }); // no invented date (B06)
     expect(r.questions[0].options.map((o) => o.value)).toEqual(["2026-10-28", "2026-11-04", "none"]);
     const none = applyAnswers({ kind: "review", ...r, secondOpinion: "done" }, {});
     expect(none.kind === "review" && none.suggestions[0]).toMatchObject({ state: "ready", due: null });

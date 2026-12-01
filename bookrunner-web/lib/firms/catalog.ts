@@ -23,12 +23,12 @@ const GROUP_ALIASES: Record<string, string[]> = {
   Healthcare: ["healthcare", "hc", "health"],
   FIG: ["fig", "financialinstitutions", "financials"],
   Industrials: ["industrials", "industrial", "ind", "industrialsgroup"],
-  "Consumer & Retail": ["consumerretail", "consumer", "cr", "retail"],
+  "Consumer & Retail": ["consumerretail", "consumer", "cr", "cnr", "retail"],
   Energy: ["energy", "power", "powerutilities", "energypower"],
   "Natural Resources": ["naturalresources", "nr", "natres"],
   "Real Estate": ["realestate", "re", "reits", "reit", "relodging"],
   "Financial Sponsors": ["financialsponsors", "sponsors", "fsg"],
-  LevFin: ["levfin", "leveragedfinance", "lf"],
+  "Leveraged Finance": ["levfin", "leveragedfinance", "lf"],
   ECM: ["ecm", "equitycapitalmarkets"],
   DCM: ["dcm", "debtcapitalmarkets"],
 };
@@ -41,15 +41,25 @@ export function canonicalGroup(text: string): string | null {
   return groupKey.get(key(text)) ?? null;
 }
 
+export const GROUP_NAMES: string[] = Object.keys(GROUP_ALIASES);
+
+/** Groups a misspelled group name could be ("industrails" -> Industrials, "TNT" -> TMT). */
+export function groupGuesses(text: string): string[] {
+  const k = key(text);
+  if (k.length < 3) return [];
+  const limit = k.length <= 4 ? 1 : 2;
+  return GROUP_NAMES.filter((name) => [key(name), ...GROUP_ALIASES[name]].some((a) => a.length >= 3 && a[0] === k[0] && editDistance(a, k) <= limit));
+}
+
 // A rough starting list. Groups only matter when shorthand is shared (GS = Goldman or
 // Guggenheim), so they don't need to be complete; Katie's benchmark checks the cases.
-const BULGE = ["M&A", "TMT", "Healthcare", "FIG", "Industrials", "Consumer & Retail", "Energy", "Real Estate", "Financial Sponsors", "LevFin", "ECM", "DCM"];
-const MIDDLE = ["M&A", "TMT", "Healthcare", "FIG", "Industrials", "Consumer & Retail", "Energy", "Financial Sponsors", "LevFin", "ECM", "DCM"];
+const BULGE = ["M&A", "TMT", "Healthcare", "FIG", "Industrials", "Consumer & Retail", "Energy", "Real Estate", "Financial Sponsors", "Leveraged Finance", "ECM", "DCM"];
+const MIDDLE = ["M&A", "TMT", "Healthcare", "FIG", "Industrials", "Consumer & Retail", "Energy", "Financial Sponsors", "Leveraged Finance", "ECM", "DCM"];
 const BOUTIQUE = ["M&A", "TMT", "Healthcare", "FIG", "Industrials", "Consumer & Retail", "Energy"];
 const TIER_GROUPS = { "Bulge bracket": BULGE, "Middle market": MIDDLE, "Elite boutique": BOUTIQUE } as const;
 
 const EXTRA_GROUPS: Record<string, string[]> = {
-  gs: ["Natural Resources", "Restructuring"],
+  gs: ["Natural Resources"], // no Restructuring: "GS RX" means Guggenheim (benchmark B02)
   ms: ["Restructuring"],
   jpm: ["Restructuring"],
   gugg: ["Restructuring", "Real Estate"],

@@ -30,6 +30,9 @@ const parseQid = (id: string) => {
   return { suggestionId, kind, detail };
 };
 
+// Pre-selected when code can't tell: the student's tap decides, and tapping nothing saves no guess.
+export const NOT_SURE = "Not sure yet";
+
 function question(id: string, kind: QuestionKind, suggestionId: Id, prompt: string, quote: string | null, options: [string, string][], defaultValue: string | null): QuickQuestion {
   return { id, kind, suggestionId, prompt, quote, options: options.map(([label, value]) => ({ label, value })), defaultValue, blocksSaving: BLOCKING.includes(kind) };
 }
@@ -52,12 +55,19 @@ function questionsFor(s: Suggestion, reasons: Reason[], ctx: CheckContext): Quic
         const res = r.resolution;
         if (res.kind === "ambiguous") {
           const names = res.options.map((f) => f.name);
-          return question(qid(s.id, "firm"), "which_firm", s.id, `Did "${r.written}" mean ${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}?`, r.written, res.options.map((f) => [f.name, f.id]), res.options[0].id);
+          // No default: shared shorthand stays blank until the student picks (B01).
+          return question(qid(s.id, "firm"), "which_firm", s.id, `Did "${r.written}" mean ${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}?`, r.written, [...res.options.map((f): [string, string] => [f.name, f.id]), [NOT_SURE, "unsure"]], "unsure");
         }
         if (res.kind === "typo") {
-          return question(qid(s.id, "firm"), "which_firm", s.id, `Did "${r.written}" mean ${res.guesses[0].name}?`, r.written, [...res.guesses.map((f): [string, string] => [f.name, f.id]), ["Something else", "other"]], res.guesses[0].id);
+          // A guess, not a correction: no default (B13).
+          return question(qid(s.id, "firm"), "which_firm", s.id, `Did "${r.written}" mean ${res.guesses[0].name}?`, r.written, [...res.guesses.map((f): [string, string] => [f.name, f.id]), ["Something else", "other"], [NOT_SURE, "unsure"]], "unsure");
         }
         return question(qid(s.id, "firm"), "which_firm", s.id, `Add ${r.written} as a new firm?`, r.written, [["Yes, add it", "add"], ["No, leave the firm blank", "blank"]], "add");
+      }
+      case "group": {
+        const list = r.options.length === 1 ? r.options[0] : `${r.options.slice(0, -1).join(", ")} or ${r.options[r.options.length - 1]}`;
+        const prompt = r.firmName ? `${r.firmName} doesn't have a ${r.written} group. Which group?` : `Did "${r.written}" mean ${list}?`;
+        return question(qid(s.id, "group"), "group", s.id, prompt, r.written, [...r.options.map((g): [string, string] => [g, g]), ["Leave blank", "blank"]], "blank");
       }
       case "date": {
         const { date, rule } = r.resolved;
@@ -66,7 +76,8 @@ function questionsFor(s: Suggestion, reasons: Reason[], ctx: CheckContext): Quic
         }
         const what = s.kind === "new_task" && s.taskKind !== "follow_up" ? "should this happen" : "should you follow up";
         const prompt = rule === "impossible_date" ? "That date doesn't exist. When did you mean?" : rule === "past_date" ? "That date has passed. When should it be?" : `When ${what}?`;
-        return question(qid(s.id, "date"), "date", s.id, prompt, r.phrase, [["In 1 week", addDays(ctx.writtenOn, 7)], ["In 2 weeks", addDays(ctx.writtenOn, 14)], ["No date", "none"]], null);
+        // Tapping nothing means no date, never an invented one (B06, B12, B24).
+        return question(qid(s.id, "date"), "date", s.id, prompt, r.phrase, [["In 1 week", addDays(ctx.writtenOn, 7)], ["In 2 weeks", addDays(ctx.writtenOn, 14)], ["No date", "none"]], "none");
       }
       case "overwrite": {
         const current = ctx.people.find((p) => p.id === r.personId);
@@ -157,12 +168,19 @@ export const applyAnswers: ApplyAnswers = (result, answers) => {
       }
     } else if (kind === "firm") {
       const fields = (s.kind === "update_person" ? s.set : target) as Record<string, unknown>;
-      if (answer === "blank" || answer === "other") {
+      if (answer === "unsure") {
+        target.firmId = null; // keep what they wrote; the firm stays unset until they pick one
+      } else if (answer === "blank" || answer === "other") {
         delete fields.firm;
         target.firmId = null;
         if (s.kind === "update_person" && Object.keys(s.set).length === 0) nothingLeft.add(s.id);
       } else if (answer !== "add") {
         target.firmId = answer;
+      }
+    } else if (kind === "group") {
+      if (answer !== "blank" && q.quote) {
+        const fields = (s.kind === "update_person" ? s.set : target) as Record<string, unknown>;
+        fields.group = { value: answer, quote: q.quote };
       }
     } else if (kind === "date") {
       target.due = answer === "none" ? null : answer;
