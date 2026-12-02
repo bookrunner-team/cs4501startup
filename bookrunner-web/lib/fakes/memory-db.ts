@@ -80,6 +80,17 @@ export interface MemoryDbOptions {
 
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+function standardTaskLabels(kind: Task["kind"]): ((name: string) => string)[] {
+  switch (kind) {
+    case "thank_you":
+      return [(name) => `Send thank-you to ${name}`, (name) => `Send ${name} a thank-you`];
+    case "follow_up":
+      return [(name) => `Follow up with ${name}`, (name) => `Check whether ${name} made the intro`];
+    default:
+      return [];
+  }
+}
+
 const firstName = (name: string) => norm(name).split(" ")[0];
 
 export function createMemoryDb(options: MemoryDbOptions = {}): Db {
@@ -262,6 +273,34 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
     if (!p.lastTouch || p.lastTouch < day) put(change, "people", { ...p, lastTouch: day, updatedAt: now() });
   }
 
+  // Older reminders have literal labels. Only reformat exact standard templates
+  // for names known to have belonged to the linked contact.
+  function taskLabels(tasks: Task[]): Task[] {
+    const formerNames = new Map<Id, Set<string>>();
+    for (const change of mine(store.changes.values())) {
+      for (const entry of change.before.values()) {
+        if (entry.table !== "people" || !entry.row) continue;
+        const { id, name } = entry.row as StoredPerson;
+        if (change.summary !== `Changed ${name}'s name`) continue;
+        const names = formerNames.get(id) ?? new Set<string>();
+        names.add(name);
+        formerNames.set(id, names);
+      }
+    }
+    return tasks.map((task) => {
+      const current = getPerson(task.personId).name;
+      const templates = standardTaskLabels(task.kind);
+      for (const name of [current, ...(formerNames.get(task.personId) ?? [])]) {
+        for (const format of templates) {
+          if (task.label.toLowerCase() === format(name).toLowerCase()) {
+            return { ...task, label: format(current) };
+          }
+        }
+      }
+      return task;
+    });
+  }
+
   const db: Db = {
     async listPeople() {
       return peopleView();
@@ -270,7 +309,7 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
     async listTasks(filter) {
       const live = new Set(mine(store.people.values()).filter((p) => p.removedAt === null).map((p) => p.id));
       return clone(
-        mine(store.tasks.values()).filter((t) => live.has(t.personId) && (!filter?.status || t.status === filter.status)),
+        taskLabels(mine(store.tasks.values()).filter((t) => live.has(t.personId) && (!filter?.status || t.status === filter.status))),
       );
     },
 
@@ -308,7 +347,7 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
       getPerson(personId);
       return clone({
         notes: mine(store.notes.values()).filter((n) => n.personId === personId).sort((a, b) => a.writtenOn.localeCompare(b.writtenOn)),
-        tasks: mine(store.tasks.values()).filter((t) => t.personId === personId),
+        tasks: taskLabels(mine(store.tasks.values()).filter((t) => t.personId === personId)),
       });
     },
 
@@ -386,6 +425,15 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
       return commit(change);
     },
 
+    async setPersonArchived(personId, archived) {
+      const person = getPerson(personId);
+      if (person.removedAt) throw new Error("Contact was removed");
+      const change = begin(`${archived ? "Archived" : "Restored"} ${person.name}`);
+      const timestamp = now();
+      put(change, "people", { ...person, archivedAt: archived ? person.archivedAt ?? timestamp : null, updatedAt: timestamp });
+      return commit(change);
+    },
+
     async updateField(personId, field: PersonField, value) {
       const p = getPerson(personId);
       if (field === "name" && (typeof value !== "string" || !value.trim())) throw new Error("A name is needed");
@@ -399,7 +447,8 @@ export function createMemoryDb(options: MemoryDbOptions = {}): Db {
 
     async setTaskStatus(taskId, status) {
       const t = getTask(taskId);
-      const change = begin(status === "done" ? `Done: ${t.label}` : `Reopened: ${t.label}`);
+      const [{ label }] = taskLabels([t]);
+      const change = begin(status === "done" ? `Done: ${label}` : `Reopened: ${label}`);
       put(change, "tasks", status === "done"
         ? { ...t, status, doneAt: now() }
         : { ...t, status, doneAt: null, doneByNoteId: null });

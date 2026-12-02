@@ -426,7 +426,7 @@ function QuickLog({ people, today, saveQuickLog, onLogged, picked }: QuickLogPro
 
   const { shortList, others } = useMemo(() => {
     const active = people
-      .filter((p) => p.removedAt === null)
+      .filter((p) => p.removedAt === null && !p.archivedAt)
       .sort((a, b) => (b.lastTouch ?? "").localeCompare(a.lastTouch ?? "") || a.name.localeCompare(b.name));
     return { shortList: active.slice(0, SHORT_LIST), others: active.slice(SHORT_LIST) };
   }, [people]);

@@ -7,7 +7,7 @@ import { draftKeyFor } from "@/lib/ui/draft-storage";
 import { peopleMissingNotes } from "@/lib/ui/questions";
 import { deleteMyData, importPeople, loadExportData } from "./actions/account";
 import { getDbFor } from "./actions/db";
-import { loadPerson, mergePeople, setPersonIntroducers, updatePersonField } from "./actions/people";
+import { loadPerson, mergePeople, setPersonArchived, setPersonIntroducers, updatePersonField } from "./actions/people";
 import { logQuickChat } from "./actions/quick-log";
 import { saveReview, undoChange } from "./actions/review";
 import { setTaskStatus } from "./actions/tasks";
@@ -30,7 +30,7 @@ export default async function Home() {
     db.listFirms(),
     db.getPeerTips().catch(() => []), // tips are extra; the page works without them
   ]);
-  const missingNotes = await peopleMissingNotes(people, (id) => db.getHistory(id));
+  const missingNotes = await peopleMissingNotes(people.filter((person) => !person.archivedAt), (id) => db.getHistory(id));
 
   return (
     <div className="op">
@@ -47,6 +47,7 @@ export default async function Home() {
           fixedToday={pinnedToday()}
           actions={{
             setTaskStatus,
+            setPersonArchived,
             updateField: updatePersonField,
             setIntroducers: setPersonIntroducers,
             mergePeople,

@@ -55,6 +55,7 @@ export interface Person {
   lastTouch: ISODate | null;
   createdAt: ISOTime;
   updatedAt: ISOTime;
+  archivedAt?: ISOTime | null; // hidden from active views while retaining the contact and history
   removedAt: ISOTime | null; // soft delete, so chains through this person don't break
 }
 
@@ -287,6 +288,7 @@ export interface Db {
 
   saveDraftNote(note: Pick<Note, "text" | "source" | "quickLog" | "writtenOn" | "personId">): Promise<Note>;
   saveReviewedNote(noteId: Id, accepted: Suggestion[], answers: Record<Id, string>): Promise<Change>;
+  setPersonArchived(personId: Id, archived: boolean): Promise<Change>;
   updateField(personId: Id, field: PersonField, value: unknown): Promise<Change>; // marks the field "you"
   setTaskStatus(taskId: Id, status: Task["status"]): Promise<Change>;
   mergePeople(keepId: Id, dropId: Id): Promise<Change>;

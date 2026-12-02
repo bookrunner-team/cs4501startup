@@ -572,9 +572,8 @@ button.op-via:hover { text-decoration: underline; }
 .op-avatar-btn { background: none; border: 0; padding: 0; border-radius: 50%; cursor: pointer; display: inline-flex; }
 .op-person-text { min-width: 0; }
 .op-person-name-line, .op-person-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
-.op-person-name .op-cell-btn { font-weight: 800; font-size: 15px; }
+.op-person-name { font-weight: 800; font-size: 15px; }
 .op-person-sub { color: var(--op-muted); font-size: 13px; }
-.op-person-sub .op-cell-btn { color: var(--op-muted); }
 .op-editable { display: inline-flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .op-cell-btn { background: none; border: 1px dashed transparent; border-radius: 6px; padding: 1px 4px; margin: 0 -4px; font: inherit; color: inherit; cursor: text; text-align: left; }
 .op-cell-btn:hover, .op-cell-btn:focus-visible { border-color: var(--op-line); background: #fff; }
@@ -584,6 +583,7 @@ button.op-via:hover { text-decoration: underline; }
 .op-placeholder { color: #9A9389; font-style: italic; }
 .op-you { display: inline-block; color: var(--op-teal); font-size: 16px; line-height: 1; margin-left: 2px; cursor: help; }
 .op-stage { font-weight: 700; border-color: transparent; }
+.op-stage-label { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 12px; }
 .op-stage-to_reach { background: #F1EEE9; color: var(--op-muted); }
 .op-stage-emailed { background: var(--op-teal-soft); color: var(--op-teal); }
 .op-stage-chat_booked { background: var(--op-amber-soft); color: var(--op-amber); }
@@ -591,7 +591,6 @@ button.op-via:hover { text-decoration: underline; }
 .op-stage-introduced_you { background: var(--op-purple-soft); color: var(--op-purple); }
 .op-came { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
 .op-via-removed { background: #F1EEE9; color: var(--op-muted); }
-.op-cell-edit { color: var(--op-muted); font-size: 12px; }
 .op-next { min-width: 140px; }
 .op-nowrap { white-space: nowrap; }
 .op-picker { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--op-line); border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(43, 42, 40, 0.08); min-width: 200px; }

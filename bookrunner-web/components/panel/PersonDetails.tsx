@@ -25,6 +25,7 @@ export interface PersonDetailsProps {
   onOpenWriting: (writing: Writing) => void;
   onEdit: (person: Person, field: PersonField, value: string | null) => Promise<string | null>;
   onEditIntroducers: (person: Person, introducerIds: Id[]) => Promise<string | null>;
+  onToggleArchived?: (person: Person) => Promise<void>;
   onMerge: (keepId: Id, dropId: Id) => Promise<string | null>;
 }
 
@@ -32,6 +33,7 @@ export interface PersonDetailsProps {
 // (each editable), what's happened (newest first), and Merge for duplicates.
 export function PersonDetails(props: PersonDetailsProps) {
   const { person, people, firms, load, onOpenPerson } = props;
+  const [archiving, setArchiving] = useState(false);
   const [details, setDetails] = useState<PersonDetailsResult | null>(null);
 
   // Reload whenever the page's data changes (an edit, a merge, a saved note).
@@ -119,6 +121,18 @@ export function PersonDetails(props: PersonDetailsProps) {
       </section>
 
       <MergeBox person={person} people={people} onMerge={props.onMerge} />
+      {props.onToggleArchived ? (
+        <button type="button" className="op-link-btn" disabled={archiving} onClick={async () => {
+          setArchiving(true);
+          try {
+            await props.onToggleArchived?.(person);
+          } finally {
+            setArchiving(false);
+          }
+        }}>
+          {person.archivedAt ? "Restore contact" : "Archive contact"}
+        </button>
+      ) : null}
     </>
   );
 }

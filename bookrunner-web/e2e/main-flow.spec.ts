@@ -52,8 +52,9 @@ test("e2e › an instruction note is refused, nothing to save", async ({ page })
   await expect(page.getByLabel("What we'll save")).toHaveCount(0);
 });
 
-test("e2e › edit a cell in Everyone, then undo it", async ({ page }) => {
-  await page.getByRole("button", { name: "Edit group for Ben Kim" }).click();
+test("e2e › edit a contact in their profile, then undo it", async ({ page }) => {
+  await page.getByRole("table", { name: "Everyone" }).getByRole("button", { name: "Open Ben Kim" }).click();
+  await page.getByRole("dialog", { name: "Ben Kim" }).getByRole("button", { name: "Edit group for Ben Kim" }).click();
   const group = page.getByRole("textbox", { name: "Group for Ben Kim" });
   await group.fill("RX");
   await group.press("Enter");

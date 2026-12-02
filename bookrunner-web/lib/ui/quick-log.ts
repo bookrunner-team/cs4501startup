@@ -97,7 +97,7 @@ export async function saveQuickLog(db: Db, input: QuickLogInput): Promise<QuickL
   }
 
   try {
-    const person = (await db.listPeople()).find((p) => p.id === input.personId && p.removedAt === null);
+    const person = (await db.listPeople()).find((p) => p.id === input.personId && p.removedAt === null && !p.archivedAt);
     if (!person) return { ok: false, message: "Pick who the chat was with." };
 
     const text = quickLogText(input.rating, actions);
