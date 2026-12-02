@@ -15,7 +15,7 @@ type Candidate = AnalyzeInput["people"][number];
 
 export type MatchResult =
   | { kind: "exact"; personId: Id }
-  | { kind: "ask_same"; personId: Id; reason: "nickname" | "typo" | "first_name_only" }
+  | { kind: "ask_same"; personId: Id; reason: "nickname" | "typo" | "first_name_only" | "last_name_only" }
   | { kind: "ask_which"; personIds: Id[] }
   | { kind: "new" };
 
@@ -137,7 +137,7 @@ export function matchPerson(written: string, people: Candidate[]): MatchResult {
   if (exact.length === 1) return { kind: "exact", personId: exact[0].id };
   if (exact.length > 1) return { kind: "ask_which", personIds: exact.map((p) => p.id) };
 
-  const close: { id: Id; reason: "nickname" | "typo" | "first_name_only" }[] = [];
+  const close: { id: Id; reason: "nickname" | "typo" | "first_name_only" | "last_name_only" }[] = [];
 
   for (const p of live) {
     const them = split(p.name);
@@ -154,6 +154,11 @@ export function matchPerson(written: string, people: Candidate[]): MatchResult {
       if (typos <= MAX_LAST_NAME_TYPOS && typos < them.last.length) close.push({ id: p.id, reason: "typo" });
       // Otherwise same first name, different last name: a different person.
     }
+  }
+
+  // "connected through Gerson": one word that is only someone's last name (S27). Asks, never assumes.
+  if (close.length === 0 && last === null) {
+    for (const p of live) if (split(p.name).last === first) close.push({ id: p.id, reason: "last_name_only" });
   }
 
   if (close.length === 1) return { kind: "ask_same", personId: close[0].id, reason: close[0].reason };
