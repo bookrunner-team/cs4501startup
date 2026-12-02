@@ -31,6 +31,7 @@ const GROUP_ALIASES: Record<string, string[]> = {
   "Leveraged Finance": ["levfin", "leveragedfinance", "lf"],
   ECM: ["ecm", "equitycapitalmarkets"],
   DCM: ["dcm", "debtcapitalmarkets"],
+  "Growth Equity": ["growthequity", "growthinvesting"],
 };
 const groupKey = new Map<string, string>();
 for (const [name, aliases] of Object.entries(GROUP_ALIASES)) {
