@@ -30,12 +30,12 @@ afterEach(() => {
 });
 
 describe("auth", () => {
-  it("[ai] signed-out visitor sees sign-in and demo buttons", async () => {
+  it("[ai] signed-out visitor sees Google sign-in and no sample-data button", async () => {
     mocks.getCurrentUser.mockResolvedValue(null);
     await renderPage();
 
     expect(screen.getByRole("button", { name: "Sign in with Google" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: /Try with sample data/ })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /sample data/i })).toBeNull();
     expect(mocks.redirect).not.toHaveBeenCalled();
   });
 

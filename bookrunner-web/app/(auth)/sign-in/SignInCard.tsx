@@ -7,20 +7,15 @@ import { getBrowserSupabase } from "../_lib/supabase-browser";
 
 interface Props {
   configured: boolean;
-  // A demo account is set up (DEMO_USER_EMAIL and DEMO_PASSWORD on the server).
-  demoAvailable?: boolean;
   next: string;
   error: string | null;
 }
 
-const DEMO_FAILED = "Sample data isn't available right now. Sign in with Google instead.";
-
-export function SignInCard({ configured, demoAvailable = false, next, error }: Props) {
+export function SignInCard({ configured, next, error }: Props) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(
-    error === "demo" ? DEMO_FAILED : error ? "Sign-in didn't finish. Try again, or try with sample data." : null,
+    error ? "Sign-in didn't finish. Try again." : null,
   );
-  const [demoBusy, setDemoBusy] = useState(false);
 
   async function signIn() {
     const supabase = getBrowserSupabase();
@@ -54,15 +49,6 @@ export function SignInCard({ configured, demoAvailable = false, next, error }: P
         <button type="button" className="op-btn op-btn-primary" onClick={signIn} disabled={!configured || busy} aria-busy={busy}>
           {busy ? "Opening Google…" : "Sign in with Google"}
         </button>
-        {/* A plain form post, so it works before the page's script loads (a phone on a QR code). */}
-        <form action="/demo/start" method="post" onSubmit={() => setDemoBusy(true)}>
-          <button type="submit" className="op-btn op-btn-quiet" disabled={!configured || !demoAvailable || demoBusy} aria-busy={demoBusy} aria-describedby="demo-note">
-            Try with sample data
-          </button>
-        </form>
-        <p id="demo-note" className="op-small op-muted">
-          {demoAvailable ? "A shared sample account with 7 made-up people. It starts fresh each time." : "Sample data isn't set up on this site yet."}
-        </p>
       </div>
 
       <p className="op-small op-muted">We only ask Google for your name, email and profile picture. No Gmail, no Calendar.</p>
