@@ -57,7 +57,16 @@ export function toBenchmarkOutput(result: AnalyzeResult, input: AnalyzeInput, id
         out.contacts.push({ action: "create", name: s.name.value, title: s.title?.value ?? null, firm: s.firmId, group: s.group?.value ?? null, city: s.city?.value ?? null });
         break;
       case "update_person": {
+        // A stage-only change isn't a contact edit in the benchmark's terms (stage is graded by tasks), so skip it.
+        if (Object.keys(s.set).every((k) => k === "stage") && s.firmId === undefined) break;
         const c: BenchmarkOutput["contacts"][number] = { action: "update", match: ref(s.person) };
+        // The expected update records the person's full row, so start from what the tracker already has.
+        const who = s.person;
+        const existing = "existingId" in who ? input.people.find((p) => p.id === who.existingId) : undefined;
+        if (existing) {
+          c.firm = existing.firmId;
+          c.group = existing.group;
+        }
         if (s.set.title) c.title = s.set.title.value;
         if (s.firmId !== undefined) c.firm = s.firmId;
         if (s.set.group) c.group = s.set.group.value;
