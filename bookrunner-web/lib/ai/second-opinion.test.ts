@@ -61,7 +61,7 @@ describe("second opinion (Feature 4)", () => {
     const { client, asked } = opinion(true);
     const r = review(await makeAnalyzeNote({ llm, secondOpinion: client })(input));
     expect(asked).toEqual([]); // never called
-    expect(r.suggestions.map((s) => s.check.secondOpinion)).toEqual(["not_needed", "not_needed", "not_needed", "not_needed"]);
+    expect(r.suggestions.map((s) => s.check.secondOpinion)).toEqual(["not_needed", "not_needed", "not_needed", "not_needed", "not_needed"]); // + the owed thank-you
     expect(r.secondOpinion).toBe("done");
   });
 

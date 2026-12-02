@@ -144,6 +144,8 @@ describe("fake mode", () => {
     const input = await caseInput("E10");
     const res = await POST(new Request("http://localhost/api/notes/analyze", { method: "POST", body: JSON.stringify(input) }));
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ kind: "review", suggestions: [{ kind: "new_person", state: "ready" }] });
+    const body = await res.json();
+    expect(body.kind).toBe("review");
+    expect(body.suggestions[0]).toMatchObject({ kind: "new_person", state: "ready" });
   });
 });

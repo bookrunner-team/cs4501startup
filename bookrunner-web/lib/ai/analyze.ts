@@ -152,11 +152,51 @@ async function askModel(input: AnalyzeInput, deps: AnalyzeDeps): Promise<ModelAn
 // ── 4. task and intro rules ──────────────────────────────────────────────────
 
 const KEEP_IN_TOUCH = /\b(keep|stay) in touch\b|\bstay connected\b/i;
+// Words that show the student was in touch with someone.
+const CONTACT = /\b(talk(ed|ing)?|spoke|speak|call(ed)?|chat(ted)?|met|meet(ing)?|coffee|lunch|email(ed)?|text(ed)?|messag(ed|e)|dm'?d|followed up|caught up|heard back|replied|responded|got back|connected|done|finished|did|sent|zoom)\b/i;
 // "sent ty", "sent a thank you", "already thanked him": no thank-you task (B21).
 const THANKED = /\b(sent|already sent|emailed|wrote)\s+(a |my |the )?(ty|thank[- ]?you( note| email)?|thanks)\b|\balready thanked\b/i;
 
 function notAdded(c: Checked): Checked {
   return { suggestion: { ...c.suggestion, state: "suggested_not_added" }, reasons: [] };
+}
+
+// After a chat a thank-you is owed, unless the note says it was sent (scale Q1, Today's
+// "thank-yous"). Only for the note's main person, the one named first, so someone just
+// mentioned ("her analyst Jordan") gets none. No date: the note gave none, so code doesn't
+// invent one, and an owed thank-you never shows as overdue.
+function addOwedThankYou(checked: Checked[], input: AnalyzeInput, ctx: CheckContext): Checked[] {
+  if (THANKED.test(input.noteText)) return checked;
+  const lower = input.noteText.toLowerCase();
+  const refs = checked.flatMap((c) => {
+    const s = c.suggestion;
+    if (s.state === "suggested_not_added") return [];
+    const ref: PersonRef | undefined = s.kind === "new_person" ? { newName: s.name } : (s as { person?: PersonRef }).person;
+    if (!ref) return [];
+    const quote = "existingId" in ref ? ref.quote : ref.newName.quote ?? ref.newName.value;
+    const at = quote ? lower.indexOf(quote.toLowerCase()) : -1;
+    return at >= 0 ? [{ ref, at, name: "existingId" in ref ? quote : ref.newName.value }] : [];
+  });
+  if (refs.length === 0) return checked;
+  const main = refs.reduce((a, b) => (b.at < a.at ? b : a));
+  // Only after a conversation: the note shows contact, or it's someone new you just met.
+  // "ping Ben Kim after Thanksgiving" is a reminder, not a chat.
+  if ("existingId" in main.ref && !CONTACT.test(input.noteText)) return checked;
+  const same = (r: PersonRef | undefined) =>
+    !!r && ("existingId" in main.ref ? "existingId" in r && r.existingId === main.ref.existingId : "newName" in r && r.newName.value === main.ref.newName.value);
+  const already =
+    checked.some((c) => c.suggestion.kind === "new_task" && c.suggestion.taskKind === "thank_you" && same(c.suggestion.person)) ||
+    ("existingId" in main.ref && input.openTasks.some((t) => t.kind === "thank_you" && t.personId === (main.ref as { existingId: string }).existingId));
+  if (already) return checked;
+  const first = main.name.split(/\s+/)[0];
+  const [owed] = checkDetailed([{ kind: "new_task", person: main.ref, taskKind: "thank_you", label: `Send ${first} a thank-you`, duePhrase: null }], ctx);
+  if (owed.suggestion.state === "suggested_not_added") return checked;
+  // Never a question of its own: only when it needs none, or the same one is already asked.
+  const asked = (r: Checked["reasons"][number]) =>
+    r.kind === "person" &&
+    checked.some((c) => c.reasons.some((o) => o.kind === "person" && o.written.toLowerCase() === r.written.toLowerCase() && JSON.stringify(o.match) === JSON.stringify(r.match)));
+  if (!owed.reasons.every(asked)) return checked;
+  return [...checked, owed];
 }
 
 function applyTaskAndIntroRules(checked: Checked[], input: AnalyzeInput): Checked[] {
@@ -188,6 +228,18 @@ function applyTaskAndIntroRules(checked: Checked[], input: AnalyzeInput): Checke
       continue;
     }
 
+    // Closing needs evidence of the right thing: a thank-you closes only when the note says it
+    // was sent, any other task only when the note shows contact ("talked", "call", "met").
+    // "he said he already intro'd me to Jack" closes nothing (stress S18, S30).
+    if (s.kind === "close_task" && open.has(s.taskId)) {
+      const task = input.openTasks.find((t) => t.id === s.taskId);
+      const evidence = s.evidence.quote ?? "";
+      const ok = task?.kind === "thank_you" ? THANKED.test(input.noteText) || /\bthank(ed|s)?\b|\bty\b/i.test(evidence) : CONTACT.test(input.noteText);
+      if (!ok) {
+        out.push(notAdded(c));
+        continue;
+      }
+    }
     if ((s.kind === "close_task" || s.kind === "update_task") && !open.has(s.taskId)) {
       out.push(notAdded(c)); // only open tasks can be closed or moved
       continue;
@@ -276,7 +328,7 @@ export function makeAnalyzeNote(deps: AnalyzeDeps): AnalyzeNote {
     if (answer.output.verdict === "off_topic") return { kind: "rejected", code: "NOT_NETWORKING_NOTE", message: "This doesn't look like a networking note." };
 
     const ctx: CheckContext = { noteText: text, writtenOn: input.writtenOn, people: input.people, userFirms: input.userFirms };
-    const checked = applyTaskAndIntroRules(checkDetailed(answer.output.suggestions, ctx), input);
+    const checked = addOwedThankYou(applyTaskAndIntroRules(checkDetailed(answer.output.suggestions, ctx), input), input, ctx);
     // The second opinion runs before questions, so a disagreement counts toward the cap of 3.
     const opinion = await applySecondOpinion(checked, input, deps.secondOpinion, deps.secondOpinionTimeoutMs ?? SECOND_OPINION_TIMEOUT_MS);
     const { suggestions, questions } = buildQuestions(opinion.checked, ctx);

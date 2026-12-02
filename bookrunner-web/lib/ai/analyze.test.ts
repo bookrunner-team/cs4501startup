@@ -94,7 +94,8 @@ describe("tasks", () => {
       { kind: "new_task", person: marcus, taskKind: "follow_up", label: "Follow up with Marcus Webb", duePhrase: { value: "keep in touch", quote: "keep in touch" } },
     ]);
     const r = review(await makeAnalyzeNote({ llm })(input));
-    expect(r.suggestions.filter((s) => s.kind === "new_task" && s.state !== "suggested_not_added")).toEqual([]);
+    // (the thank-you owed after any chat is a separate rule; this checks the follow-up)
+    expect(r.suggestions.filter((s) => s.kind === "new_task" && s.taskKind !== "thank_you" && s.state !== "suggested_not_added")).toEqual([]);
     expect(r.questions).toEqual([]);
   });
 
@@ -103,8 +104,9 @@ describe("tasks", () => {
     const { input, personId, openTask } = await sampleNote("Ben Kim moved our call to next week", "2026-10-28");
     const llm = modelSays([{ kind: "new_task", person: { existingId: personId("Ben Kim"), quote: "Ben Kim" }, taskKind: "follow_up", label: "Call Ben Kim", duePhrase: { value: "next week", quote: "next week" } }]);
     const r = review(await makeAnalyzeNote({ llm })(input));
-    expect(r.suggestions).toHaveLength(1);
-    expect(r.suggestions[0]).toMatchObject({ kind: "update_task", taskId: openTask("Follow up with Ben Kim"), due: "2026-11-02", state: "ready" });
+    const moves = r.suggestions.filter((s) => !(s.kind === "new_task" && s.taskKind === "thank_you"));
+    expect(moves).toHaveLength(1);
+    expect(moves[0]).toMatchObject({ kind: "update_task", taskId: openTask("Follow up with Ben Kim"), due: "2026-11-02", state: "ready" });
   });
 
   it("closing or moving a task that isn't open fails the check", async () => {
@@ -174,7 +176,7 @@ describe("AI failures", () => {
   it("a retry that works gives a normal result", async () => {
     const { input, personId } = await sampleNote("great chat with Ben Kim");
     const llm = modelSays("{\"contact\": ", [{ kind: "timeline", person: { existingId: personId("Ben Kim"), quote: "Ben Kim" }, text: { value: "great chat", quote: "great chat" } }]);
-    expect(kinds(review(await makeAnalyzeNote({ llm })(input)).suggestions)).toEqual(["timeline:ready"]);
+    expect(kinds(review(await makeAnalyzeNote({ llm })(input)).suggestions)).toEqual(["timeline:ready", "new_task:ready"]); // + the owed thank-you
   });
 
   it("ai › main model timeout returns failed and keeps the note", async () => {

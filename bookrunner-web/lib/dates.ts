@@ -204,5 +204,16 @@ export function resolveDate(phrase: string, writtenOn: string): ResolvedDate {
     if (dow >= 0 && word.length >= 3) return { date: onOrAfter(addDays(writtenOn, 1), dow), rule: "weekday", ask: false };
   }
 
+  // "on the 20th", "the 3rd": that day this month, or next month if it has passed (scale C10).
+  const ordinal = p.match(/\bthe (\d{1,2})(?:st|nd|rd|th)\b/);
+  if (ordinal) {
+    const day = Number(ordinal[1]);
+    const [y, m] = writtenOn.split("-").map(Number);
+    const thisMonth = isoOf(y, m, day);
+    const next = m === 12 ? isoOf(y + 1, 1, day) : isoOf(y, m + 1, day);
+    const date = thisMonth && thisMonth >= writtenOn ? thisMonth : next;
+    if (date) return { date, rule: "day_of_month", ask: false };
+  }
+
   return { date: null, rule: "unknown", ask: true };
 }
