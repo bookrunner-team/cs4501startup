@@ -1,7 +1,8 @@
 {
   "_comment": "The stress and scale results (D10) were scored by hand. Sources: ib-tracker/validation/stress-test/stress-scores.csv, side-by-side/scale-results.csv and side-by-side/results.csv. One run each unless noted. null = not run yet.",
-  "stressScore": { "points": [41], "total": 42 },
-  "scaleScore": { "points": [16], "total": 17 },
+  "stressScore": { "points": [40], "total": 42 },
+  "scaleScore": { "points": [15], "total": 17 },
+  "stressAndScaleRescoreNote": "Hand rescore from the reported results and GS behavior. Stress goes from 41/42 to 40/42 because R2 goes from 1/1 to 0/1 for assuming Goldman Sachs without asking. Scale goes from 16/17 to 15/17 because Q3 goes from 3/3 to 2/3 for omitting Goldman Sachs from the uncontacted banks after assuming GS meant Goldman Sachs. All other item scores carry forward from the original hand scoring. The raw ChatGPT outputs were unavailable for replay.",
   "inventedUnflagged": [3],
   "inventedNote": "Made-up dates with no flag: a Nov 4 date to email Dana and a Nov 24 follow-up for Sam (side-by-side notes 1 and 3), and Sam's Nov 24 follow-up again in the scale run.",
   "falseOverdue": [0],
