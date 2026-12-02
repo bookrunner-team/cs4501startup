@@ -22,7 +22,7 @@ test("e2e › no API key reaches the browser", async ({ page }) => {
 });
 
 test("e2e › signed out, the AI route answers 401", async ({ request }) => {
-  // Needs feat/real-session on the deployment; before it, every caller is the demo visitor.
+  // Signed out (no session cookie), the route refuses before reading the body.
   const r = await request.post("/api/notes/analyze", { data: {}, headers: { cookie: "" } });
   expect(r.status()).toBe(401);
 });

@@ -1,17 +1,22 @@
 import { expect, type Page, test } from "@playwright/test";
 
-export const signedIn = Boolean(process.env.E2E_STORAGE_STATE);
-
-/** Skip the rest of the file when there's no saved sign-in (see e2e/README.md). */
-export function needsSignIn() {
-  test.skip(!signedIn, "Needs E2E_STORAGE_STATE: a saved sign-in (see e2e/README.md)");
+/**
+ * Sign in with "Try with sample data": the shared demo account, reset to the 7 sample people
+ * each time. Skips the test (with the reason) when the site has no demo account set up.
+ */
+export async function signInWithDemo(page: Page) {
+  await page.context().clearCookies();
+  await page.goto("/sign-in");
+  const demo = page.getByRole("button", { name: "Try with sample data" });
+  test.skip(!(await demo.isEnabled()), "This site has no demo account (DEMO_USER_EMAIL and DEMO_PASSWORD on Vercel)");
+  await demo.click();
+  await expect(page.getByRole("heading", { name: "Hi there. How did your last chat go?" })).toBeVisible();
 }
 
 /** Type a note in the capture box and send it to the AI step; resolves when the review shows. */
 export async function analyze(page: Page, note: string) {
-  await page.goto("/");
   await page.getByLabel("Your note").fill(note);
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).first().click();
   await expect(page.getByLabel("What we'll save")).toBeVisible();
 }
 
@@ -20,5 +25,5 @@ export async function saveReview(page: Page) {
   const save = page.getByRole("button", { name: "Save", exact: true }).last();
   await expect(save).toBeEnabled();
   await save.click();
-  await expect(page.getByRole("button", { name: "Undo" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Undo" }).first()).toBeVisible();
 }

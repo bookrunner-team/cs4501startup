@@ -9,16 +9,11 @@ E2E_BASE_URL=https://<live-url> npx playwright test
 ```
 
 ## Signing in
-Google sign-in can't be scripted, so save a signed-in session once and reuse it:
+The signed-in tests use **"Try with sample data"**: the shared demo account, reset to the 7
+sample people each time, so no Google login or saved session is needed. The site needs
+`DEMO_USER_EMAIL` and `DEMO_PASSWORD` set on Vercel; without them those tests are skipped
+(with that reason).
 
-```bash
-npx playwright codegen --save-storage=e2e/.auth/state.json https://<live-url>
-# sign in with Google in the window that opens, then close it
-E2E_STORAGE_STATE=e2e/.auth/state.json E2E_BASE_URL=https://<live-url> npx playwright test
-```
+Each AI test uses one of the demo account's 5 notes an hour: a full run uses 5.
 
-`e2e/.auth/` is git-ignored: the file holds a session cookie, so never commit or share it.
-Use the demo account (or a throwaway Google account), not anyone's real tracker.
-Without `E2E_STORAGE_STATE`, only the signed-out checks run.
-
-Tests marked `fixme` wait on UI that isn't built yet; turn each on as it lands.
+The Excel import test is marked `fixme`: the import only shows on an empty account.
