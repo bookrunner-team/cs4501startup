@@ -200,4 +200,36 @@ describe("today", () => {
     expect(screen.getByRole("heading", { name: "December 2026" })).toBeTruthy();
     expect(screen.getByText("Nothing due on Tue, Dec 1.")).toBeTruthy();
   });
+
+  it("[manual] completing a task on Tomorrow strikes it through and Undo reopens it", async () => {
+    const ben = await person("Ben Kim");
+    const label = "Send Ben the deck";
+    const note = await db.saveDraftNote({
+      text: "Send Ben Kim the deck tomorrow", source: "typed", quickLog: null, writtenOn: TODAY, personId: ben.id,
+    });
+    await db.saveReviewedNote(note.id, [{
+      id: "tomorrow-deck", kind: "new_task", person: { existingId: ben.id, quote: "Ben Kim" },
+      taskKind: "follow_up", label, due: "2026-12-01", duePhrase: { value: "tomorrow", quote: "tomorrow" },
+      confidence: 1, state: "ready", check: { quotes: {}, dateFromCode: true, secondOpinion: "not_needed" },
+    }], {});
+    const tomorrowTask = (await db.listTasks()).find((entry) => entry.label === label)!;
+    const { setTaskStatus } = await renderToday();
+
+    expect(screen.queryByText(label)).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: /^Tomorrow/ }));
+    const markDone = () => within(rowFor(label)).getByRole("button", { name: `Mark done: ${label}` });
+    fireEvent.click(markDone());
+
+    const undo = await within(rowFor(label)).findByRole("button", { name: "Undo" });
+    expect(within(rowFor(label)).getByTestId("task-label").closest("s")).toBeTruthy();
+    expect(setTaskStatus).toHaveBeenNthCalledWith(1, tomorrowTask.id, "done");
+    expect((await db.listTasks()).find(({ id }) => id === tomorrowTask.id)?.status).toBe("done");
+
+    fireEvent.click(undo);
+    await waitFor(() => expect(markDone()).toBeTruthy());
+    expect(within(rowFor(label)).getByTestId("task-label").closest("s")).toBeNull();
+    expect(within(rowFor(label)).queryByRole("button", { name: "Undo" })).toBeNull();
+    expect(setTaskStatus).toHaveBeenNthCalledWith(2, tomorrowTask.id, "open");
+    expect((await db.listTasks()).find(({ id }) => id === tomorrowTask.id)?.status).toBe("open");
+  });
 });
