@@ -17,7 +17,10 @@ export interface AnalyzeHandlerDeps {
   analyzeFor: (input: AnalyzeInput) => AnalyzeNote;
 }
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const fieldSource = z.enum(["you", "ai", "import"]);
+// Stryker restore all
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const inputSchema = z.object({
   noteText: z.string(),
   writtenOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -34,6 +37,7 @@ const inputSchema = z.object({
   introLinks: z.array(z.object({ fromPersonId: z.string(), toPersonId: z.string() })),
   userFirms: z.array(z.object({ id: z.string(), name: z.string(), kind: z.enum(["bank", "private_equity", "other"]), aliases: z.array(z.string()), groups: z.array(z.string()), ownerId: z.string().nullable() })),
 });
+// Stryker restore all
 
 export function makeAnalyzeHandler(deps: AnalyzeHandlerDeps) {
   return async function POST(request: Request): Promise<Response> {

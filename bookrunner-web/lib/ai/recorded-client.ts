@@ -10,7 +10,9 @@ import { createHash } from "node:crypto";
 import type { AnalyzeInput, LlmClient } from "../contracts";
 import { RECORDINGS, type Recording } from "./recorded";
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 export const NO_RECORDING_MESSAGE = "No recording for this note. In fake mode only recorded notes work; run npm run record to add more.";
+// Stryker restore all
 
 export class NoRecordingError extends Error {
   readonly userMessage = NO_RECORDING_MESSAGE;
@@ -59,7 +61,9 @@ export function makeRecordedClient(input: AnalyzeInput, recordings: Recording[] 
 
 // Drafts and briefs: their prompts hold no database ids (notes are labelled N1, N2...),
 // so the recording is keyed by the prompt itself.
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 export const PROMPT_KEY_DATE = "prompt";
+// Stryker restore all
 
 export function promptKey(user: string): string {
   const promptOnly = user.replace(/\n\nYour previous answer[^\n]*\n/, "\n"); // a retry note doesn't change the answer

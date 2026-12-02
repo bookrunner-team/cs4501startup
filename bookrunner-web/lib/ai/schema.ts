@@ -8,16 +8,25 @@
 import { z } from "zod";
 import type { ModelSuggestion } from "../contracts";
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const quoted = <T extends z.ZodType>(value: T) => z.strictObject({ value, quote: z.string().nullable() });
+// Stryker restore all
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const stage = z.enum(["to_reach", "emailed", "chat_booked", "chatted", "introduced_you"]);
+// Stryker restore all
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const taskKind = z.enum(["thank_you", "follow_up", "reach_out", "chat", "add_notes"]);
+// Stryker restore all
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const personRef = z.union([
   z.strictObject({ existingId: z.string(), quote: z.string() }),
   z.strictObject({ newName: quoted(z.string()) }),
 ]);
+// Stryker restore all
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const personFields = {
   title: quoted(z.string()).optional(),
   firm: quoted(z.string()).optional(),
@@ -25,7 +34,9 @@ const personFields = {
   city: quoted(z.string()).optional(),
   stage: quoted(stage).optional(),
 };
+// Stryker restore all
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 export const modelSuggestionSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("new_person"), name: quoted(z.string()), ...personFields }),
   z.strictObject({ kind: z.literal("update_person"), person: personRef, set: z.strictObject(personFields) }),
@@ -35,11 +46,14 @@ export const modelSuggestionSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("new_intro"), from: personRef, to: personRef, evidence: quoted(z.string()) }),
   z.strictObject({ kind: z.literal("timeline"), person: personRef, text: quoted(z.string()) }),
 ]);
+// Stryker restore all
 
 // verdict lets the model flag a note that isn't about networking, or that tries to
 // give the app instructions; code checks for instructions on its own first.
 export const VERDICTS = ["networking_note", "off_topic", "contains_instructions"] as const;
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 export const modelOutputSchema = z.strictObject({ verdict: z.enum(VERDICTS), suggestions: z.array(modelSuggestionSchema) });
+// Stryker restore all
 export type ModelOutput = { verdict: (typeof VERDICTS)[number]; suggestions: ModelSuggestion[] };
 
 // Sent to the model as structured output. Anthropic's structured outputs support anyOf
@@ -50,7 +64,9 @@ export type ModelOutput = { verdict: (typeof VERDICTS)[number]; suggestions: Mod
 // quotes as plain strings, "" meaning "not in the note", and blankQuotesToNull turns ""
 // back into null before the answer is checked. ModelSuggestion doesn't change.
 export const MAX_UNION_FIELDS = 16;
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const NO_QUOTE_HINT = 'Exact words from the note, or "" if the note doesn\'t say it.';
+// Stryker restore all
 
 export function forAnthropic(node: unknown): unknown {
   if (Array.isArray(node)) return node.map(forAnthropic);

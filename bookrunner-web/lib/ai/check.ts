@@ -44,7 +44,9 @@ export interface Checked {
 type State = Suggestion["state"];
 type Fields = { title?: Quoted<string>; firm?: Quoted<string>; group?: Quoted<string>; city?: Quoted<string>; stage?: Quoted<string> };
 const OPTIONAL_FIELDS = ["title", "firm", "group", "city", "stage"] as const;
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const FIELD_FOR: Record<(typeof OPTIONAL_FIELDS)[number], PersonField> = { title: "title", firm: "firmId", group: "group", city: "city", stage: "stage" };
+// Stryker restore all
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 

@@ -1,10 +1,16 @@
 import type { ResolvedDate } from "./contracts";
 
 // The demo runs on a fixed "today" so the mock data always lines up.
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 export const TODAY = "2026-10-21";
+// Stryker restore all
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// Stryker restore all
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+// Stryker restore all
 
 function parse(date: string): Date {
   const [y, m, d] = date.split("-").map(Number);
@@ -48,13 +54,19 @@ export function todayIn(timeZone: string, now: Date = new Date()): string {
 // Vague, past or impossible phrases give no date and ask. Nothing is silently fixed.
 
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const WEEKDAY_NAMES = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+// Stryker restore all
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+// Stryker restore all
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const VAGUE = [
   "soon", "down the line", "closer to apps", "closer to recruiting", "sometime", "some time",
   "eventually", "at some point", "in a bit", "in a while", "when things calm down", "keep in touch",
 ];
+// Stryker restore all
 
 function weekday(date: string): number {
   return parse(date).getUTCDay();
@@ -99,7 +111,9 @@ function weekdayIndex(word: string): number {
   return WEEKDAY_NAMES.findIndex((d) => d.startsWith(w));
 }
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const NUMBER_WORDS: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, couple: 2, "a couple": 2, "a couple of": 2, few: 3, "a few": 3 };
+// Stryker restore all
 
 function amount(text: string): number | null {
   if (/^\d+$/.test(text)) return Number(text);
