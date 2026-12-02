@@ -160,4 +160,123 @@ describe("today", () => {
     // Only the two dated seed tasks say overdue.
     expect(screen.getAllByText(/overdue/i)).toHaveLength(2);
   });
+
+  it("[ai] tabs look ahead: Tomorrow, Next week, This month", async () => {
+    const ben = await person("Ben Kim");
+    await renderToday([
+      task(ben.id, { label: "Send Ben the deck", due: "2026-12-01" }), // tomorrow
+      task(ben.id, { label: "Coffee with Ben", kind: "chat", due: "2026-12-06" }), // within 7 days
+      task(ben.id, { label: "Ask Ben about January", due: "2026-12-20" }), // later (next month)
+    ]);
+    const tab = (name: RegExp) => screen.getByRole("tab", { name });
+    expect(tab(/^Tomorrow/).textContent).toBe("Tomorrow1");
+
+    fireEvent.click(tab(/^Tomorrow/));
+    expect(screen.getByRole("heading", { name: "Tomorrow" })).toBeTruthy();
+    expect(rows().map((r) => within(r).getByTestId("task-label").textContent)).toEqual(["Send Ben the deck"]);
+    expect(within(rowFor("Send Ben the deck")).getByText(/Due tomorrow/)).toBeTruthy();
+
+    fireEvent.click(tab(/^Next week/));
+    expect(rows().map((r) => within(r).getByTestId("task-label").textContent)).toEqual(["Send Ben the deck", "Coffee with Ben"]);
+
+    // Nov 30 is the last day of the month, so nothing else is due this month.
+    fireEvent.click(tab(/^This month/));
+    expect(screen.getByText("Nothing else due this month.")).toBeTruthy();
+  });
+
+  it("[ai] calendar shows tasks on their day and lists a clicked day", async () => {
+    const ben = await person("Ben Kim");
+    await renderToday([task(ben.id, { label: "Send Ben the deck", due: "2026-11-12" })]);
+    fireEvent.click(screen.getByRole("tab", { name: "Calendar" }));
+    expect(screen.getByRole("heading", { name: "November 2026" })).toBeTruthy();
+    // Today is selected first.
+    expect(screen.getByRole("gridcell", { name: /Mon, Nov 30 \(today\)/ }).getAttribute("aria-selected")).toBe("true");
+
+    fireEvent.click(screen.getByRole("gridcell", { name: "Thu, Nov 12: 1 task" }));
+    expect(rows().map((r) => within(r).getByTestId("task-label").textContent)).toEqual(["Send Ben the deck"]);
+    expect(within(rowFor("Send Ben the deck")).getByText(/Overdue since/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+    expect(screen.getByRole("heading", { name: "December 2026" })).toBeTruthy();
+    expect(screen.getByText("Nothing due on Tue, Dec 1.")).toBeTruthy();
+  });
+
+  it("[manual] completing a task on Tomorrow strikes it through and Undo reopens it", async () => {
+    const ben = await person("Ben Kim");
+    const label = "Send Ben the deck";
+    const note = await db.saveDraftNote({
+      text: "Send Ben Kim the deck tomorrow", source: "typed", quickLog: null, writtenOn: TODAY, personId: ben.id,
+    });
+    await db.saveReviewedNote(note.id, [{
+      id: "tomorrow-deck", kind: "new_task", person: { existingId: ben.id, quote: "Ben Kim" },
+      taskKind: "follow_up", label, due: "2026-12-01", duePhrase: { value: "tomorrow", quote: "tomorrow" },
+      confidence: 1, state: "ready", check: { quotes: {}, dateFromCode: true, secondOpinion: "not_needed" },
+    }], {});
+    const tomorrowTask = (await db.listTasks()).find((entry) => entry.label === label)!;
+    const { setTaskStatus } = await renderToday();
+
+    expect(screen.queryByText(label)).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: /^Tomorrow/ }));
+    const markDone = () => within(rowFor(label)).getByRole("button", { name: `Mark done: ${label}` });
+    fireEvent.click(markDone());
+
+    const undo = await within(rowFor(label)).findByRole("button", { name: "Undo" });
+    expect(within(rowFor(label)).getByTestId("task-label").closest("s")).toBeTruthy();
+    expect(setTaskStatus).toHaveBeenNthCalledWith(1, tomorrowTask.id, "done");
+    expect((await db.listTasks()).find(({ id }) => id === tomorrowTask.id)?.status).toBe("done");
+
+    fireEvent.click(undo);
+    await waitFor(() => expect(markDone()).toBeTruthy());
+    expect(within(rowFor(label)).getByTestId("task-label").closest("s")).toBeNull();
+    expect(within(rowFor(label)).queryByRole("button", { name: "Undo" })).toBeNull();
+    expect(setTaskStatus).toHaveBeenNthCalledWith(2, tomorrowTask.id, "open");
+    expect((await db.listTasks()).find(({ id }) => id === tomorrowTask.id)?.status).toBe("open");
+  });
+
+  it("[manual] Next week includes the seventh day and excludes the eighth", async () => {
+    const ben = await person("Ben Kim");
+    await renderToday([
+      task(ben.id, { label: "Send Ben the deck", due: "2026-12-07" }),
+      task(ben.id, { label: "Ask Ben for feedback", due: "2026-12-08" }),
+      task(ben.id, { label: "Unscheduled follow-up", due: null }),
+    ]);
+
+    fireEvent.click(screen.getByRole("tab", { name: /^Next week/ }));
+
+    expect(rows().map((row) => within(row).getByTestId("task-label").textContent)).toEqual(["Send Ben the deck"]);
+  });
+
+  it("[manual] selecting a busy calendar day reveals tasks hidden by the preview limit", async () => {
+    const ben = await person("Ben Kim");
+    const labels = ["Send Ben the deck", "Ask Ben for feedback", "Confirm Ben’s meeting"];
+    await renderToday(labels.map((label) => task(ben.id, { label, due: "2026-11-12" })));
+    fireEvent.click(screen.getByRole("tab", { name: "Calendar" }));
+
+    const day = screen.getByRole("gridcell", { name: "Thu, Nov 12: 3 tasks" });
+    expect(within(day).getByText("+1 more")).toBeTruthy();
+    expect(labels.filter((label) => within(day).queryByText(label))).toHaveLength(2);
+    fireEvent.click(day);
+
+    expect(day.getAttribute("aria-selected")).toBe("true");
+    expect(rows().map((row) => within(row).getByTestId("task-label").textContent).sort()).toEqual([...labels].sort());
+  });
+
+  it("[manual] the calendar crosses into January and returns to today", async () => {
+    const ben = await person("Ben Kim");
+    await renderToday([task(ben.id, { label: "Wish Ben a happy new year", due: "2027-01-01" })]);
+    fireEvent.click(screen.getByRole("tab", { name: "Calendar" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+
+    const january = screen.getByRole("grid", { name: "January 2027" });
+    expect(within(january).getByRole("gridcell", { name: "Fri, Jan 1: 1 task" }).getAttribute("aria-selected")).toBe("true");
+    expect(within(rowFor("Wish Ben a happy new year")).getByTestId("task-label")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "This month" }));
+
+    const november = screen.getByRole("grid", { name: "November 2026" });
+    expect(within(november).getByRole("gridcell", { name: "Mon, Nov 30 (today): nothing due" }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByText("Nothing due on Mon, Nov 30.")).toBeTruthy();
+  });
 });

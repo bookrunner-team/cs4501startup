@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { Id, ISODate, Person, Task } from "@/lib/contracts";
-import { todayISO } from "@/lib/clock";
+import { formatDay, todayISO } from "@/lib/clock";
 import { requestBrief, requestDraft } from "@/lib/ui/ai-client";
 import { viaTag } from "@/lib/ui/people";
-import { actionFor, clockTime, dueLine, todaysTasks, type TaskStatusResult } from "@/lib/ui/today";
+import { actionFor, clockTime, dueLine, RANGES, tasksInRange, type Range, type TaskStatusResult } from "@/lib/ui/today";
+import { MonthCalendar } from "./MonthCalendar";
 import { Avatar } from "@/components/one-page/Avatar";
 import { WritingPanel, type Writing } from "@/components/panel/WritingViews";
 
@@ -25,8 +26,9 @@ export interface TodayProps {
 type Override = Pick<Task, "status" | "doneAt">;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-// Today: open tasks due today or overdue, oldest first. Each row has one action, and the circle
-// marks it done (with Undo). No streaks, no progress meters.
+// Today: open tasks due today or overdue, oldest first, with tabs to look ahead (Tomorrow, Next
+// week, This month) and a month calendar. Each row has one action, and the circle marks it done
+// (with Undo). No streaks, no progress meters.
 export function Today(props: TodayProps) {
   const { people, tasks, setTaskStatus } = props;
   const today = (props.today ?? (() => props.fixedToday ?? todayISO()))();
@@ -45,7 +47,13 @@ export function Today(props: TodayProps) {
 
   const byId = useMemo(() => new Map(people.map((p) => [p.id, p])), [people]);
   const merged = useMemo(() => tasks.map((t) => ({ ...t, ...overrides.get(t.id) })), [tasks, overrides]);
-  const rows = todaysTasks(merged, today, ticked).filter((t) => byId.has(t.personId));
+  const [view, setView] = useState<Range | "calendar">("today");
+  const [month, setMonth] = useState(today.slice(0, 7));
+  const [selectedDay, setSelectedDay] = useState<ISODate>(today);
+  const known = merged.filter((t) => byId.has(t.personId));
+  const openIn = (range: Range) => tasksInRange(known, range, today).filter((t) => t.status === "open").length;
+  const range = view === "calendar" ? null : RANGES.find((r) => r.id === view)!;
+  const rows = range ? tasksInRange(known, range.id, today, ticked) : known.filter((t) => t.due === selectedDay);
   const doneCount = rows.filter((t) => t.status === "done").length;
 
   const setBusyFor = (id: Id, on: boolean) =>
@@ -106,78 +114,101 @@ export function Today(props: TodayProps) {
     }
   }
 
+  function renderRow(task: Task) {
+    const person = byId.get(task.personId)!;
+    const done = task.status === "done";
+    const via = viaTag(person.introducedBy);
+    const action = actionFor(task.kind);
+    const label = <span data-testid="task-label">{task.label}</span>;
+    return (
+      <li key={task.id} className={`op-task${done ? " is-done" : ""}`}>
+        <button
+          type="button"
+          className="op-tick"
+          aria-label={done ? `Done: ${task.label}` : `Mark done: ${task.label}`}
+          aria-pressed={done}
+          disabled={done}
+          onClick={() => changeStatus(task, "done")}
+        >
+          {done ? "✓" : ""}
+        </button>
+        <Avatar name={person.name} />
+        <div className="op-task-main">
+          <div className="op-task-who">
+            {props.onOpenPerson ? (
+              <button type="button" className="op-task-name op-name-btn" onClick={() => props.onOpenPerson!(person.id)}>
+                {person.name}
+              </button>
+            ) : (
+              <span className="op-task-name">{person.name}</span>
+            )}
+            {via ? <span className="op-via">{via.text}</span> : null}
+          </div>
+          <div className="op-task-reason">
+            {done ? <s>{label}</s> : label}
+            {!done ? <span className={task.due! < today ? "op-overdue" : "op-due"}> · {dueLine(task.due!, today)}</span> : null}
+          </div>
+          {errors[task.id] ? (
+            <p className="op-task-error" role="alert">
+              {errors[task.id]}
+            </p>
+          ) : null}
+        </div>
+        <div className="op-task-side">
+          {done ? (
+            <>
+              <span className="op-small op-muted">{task.doneAt ? `Done at ${clockTime(task.doneAt)}` : "Done"}</span>
+              <button type="button" className="op-link-btn" onClick={() => changeStatus(task, "open")}>
+                Undo
+              </button>
+            </>
+          ) : action ? (
+            <button type="button" className="op-btn op-btn-quiet op-btn-small" disabled={busy.has(task.id)} onClick={() => runAction(task, person)}>
+              {busy.has(task.id) ? (action.kind === "brief" ? "Opening…" : "Writing…") : action.label}
+            </button>
+          ) : null}
+        </div>
+      </li>
+    );
+  }
+
+  const title = range ? range.label : "Calendar";
+  const empty = range ? range.empty : `Nothing due on ${formatDay(selectedDay)}.`;
+
   return (
     <section className="op-card op-today" aria-labelledby="op-today-title">
       <div className="op-section-head">
-        <h2 id="op-today-title" className="op-section-title">Today</h2>
+        <h2 id="op-today-title" className="op-section-title">{title}</h2>
         <p className="op-section-count">
           {plural(rows.length, "thing")} · {doneCount} done
         </p>
       </div>
 
-      {rows.length === 0 ? (
-        <p className="op-empty">Nothing due today.</p>
-      ) : (
-        <ul className="op-task-list">
-          {rows.map((task) => {
-            const person = byId.get(task.personId)!;
-            const done = task.status === "done";
-            const via = viaTag(person.introducedBy);
-            const action = actionFor(task.kind);
-            const label = <span data-testid="task-label">{task.label}</span>;
-            return (
-              <li key={task.id} className={`op-task${done ? " is-done" : ""}`}>
-                <button
-                  type="button"
-                  className="op-tick"
-                  aria-label={done ? `Done: ${task.label}` : `Mark done: ${task.label}`}
-                  aria-pressed={done}
-                  disabled={done}
-                  onClick={() => changeStatus(task, "done")}
-                >
-                  {done ? "✓" : ""}
-                </button>
-                <Avatar name={person.name} />
-                <div className="op-task-main">
-                  <div className="op-task-who">
-                    {props.onOpenPerson ? (
-                      <button type="button" className="op-task-name op-name-btn" onClick={() => props.onOpenPerson!(person.id)}>
-                        {person.name}
-                      </button>
-                    ) : (
-                      <span className="op-task-name">{person.name}</span>
-                    )}
-                    {via ? <span className="op-via">{via.text}</span> : null}
-                  </div>
-                  <div className="op-task-reason">
-                    {done ? <s>{label}</s> : label}
-                    {!done ? <span className={task.due! < today ? "op-overdue" : "op-due"}> · {dueLine(task.due!, today)}</span> : null}
-                  </div>
-                  {errors[task.id] ? (
-                    <p className="op-task-error" role="alert">
-                      {errors[task.id]}
-                    </p>
-                  ) : null}
-                </div>
-                <div className="op-task-side">
-                  {done ? (
-                    <>
-                      <span className="op-small op-muted">{task.doneAt ? `Done at ${clockTime(task.doneAt)}` : "Done"}</span>
-                      <button type="button" className="op-link-btn" onClick={() => changeStatus(task, "open")}>
-                        Undo
-                      </button>
-                    </>
-                  ) : action ? (
-                    <button type="button" className="op-btn op-btn-quiet op-btn-small" disabled={busy.has(task.id)} onClick={() => runAction(task, person)}>
-                      {busy.has(task.id) ? (action.kind === "brief" ? "Opening…" : "Writing…") : action.label}
-                    </button>
-                  ) : null}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <div className="op-chips op-today-tabs" role="tablist" aria-label="When">
+        {RANGES.map((r) => (
+          <button key={r.id} type="button" role="tab" aria-selected={view === r.id} className="op-chip op-chip-small" onClick={() => setView(r.id)}>
+            {r.label}
+            <span className="op-chip-count">{openIn(r.id)}</span>
+          </button>
+        ))}
+        <button type="button" role="tab" aria-selected={view === "calendar"} className="op-chip op-chip-small" onClick={() => setView("calendar")}>
+          Calendar
+        </button>
+      </div>
+
+      {view === "calendar" ? (
+        <MonthCalendar
+          month={month}
+          today={today}
+          selected={selectedDay}
+          tasks={known}
+          onMonth={setMonth}
+          onSelect={setSelectedDay}
+        />
+      ) : null}
+      {view === "calendar" ? <h3 className="op-calendar-day-title">{formatDay(selectedDay)}</h3> : null}
+
+      {rows.length === 0 ? <p className="op-empty">{empty}</p> : <ul className="op-task-list">{rows.map(renderRow)}</ul>}
 
       {ownWriting ? <WritingPanel writing={ownWriting} onClose={() => setOwnWriting(null)} /> : null}
     </section>
