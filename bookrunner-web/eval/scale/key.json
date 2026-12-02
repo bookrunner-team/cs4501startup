@@ -49,11 +49,12 @@
         "bofa"
       ],
       "expected": [
+        "gs",
         "moelis",
         "citi",
         "bofa"
       ],
-      "what": "Not contacted: Moelis, Citi, BofA"
+      "what": "Which banks have no confirmed contact? A saved person assigned to a bank confirms contact. C01, C04, and C05 were answered Not sure yet. In C04, Guggenheim hiring is a clue and leaves Alex's employer unresolved. Expected: Goldman Sachs, Moelis, Citi, and BofA. Start at 3 and deduct 1 per missing or extra bank, with a floor of 0."
     },
     {
       "id": "Q4",

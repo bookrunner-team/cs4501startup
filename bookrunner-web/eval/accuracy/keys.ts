@@ -2,6 +2,11 @@
 // holds after every note went in one at a time, as of the key's "today".
 
 import type { Db, Firm, IntroLink, Person, Task } from "../../lib/contracts";
+export interface FirmResponse {
+  contact: string;
+  firms: string[];
+  answer: string | undefined;
+}
 
 export interface KeyItem {
   id: string;
@@ -47,13 +52,28 @@ export function peopleNamed(state: DbState, names: string[]): Person[] {
 
 const openTasksFor = (state: DbState, people: Person[]) => state.tasks.filter((t) => t.status === "open" && people.some((p) => p.id === t.personId));
 
-function scoreItem(item: KeyItem, state: DbState, today: string): { got: number; detail: string } {
+function scoreItem(item: KeyItem, state: DbState, today: string, firmResponses: FirmResponse[]): { got: number; detail: string } {
   const one = (names: string[]) => peopleNamed(state, names);
   switch (item.type) {
     case "firm": {
       const groups = item.people as string[][];
       const wrong = groups.filter((names) => !one(names).some((p) => p.firmId === item.firm));
       return { got: wrong.length ? 0 : item.pts, detail: wrong.length ? `not at ${item.firm}: ${wrong.map((n) => n[0]).join(", ")}` : "ok" };
+    }
+    case "firm_clarification": {
+      const groups = item.people as string[][];
+      const options = item.options as string[];
+      const wrong = groups.filter((names) => {
+        const people = one(names);
+        const responses = firmResponses.filter(({ contact, firms }) =>
+          (names.some((name) => norm(name) === norm(contact)) || people.some((p) => matches(p, contact))) &&
+          options.every((option) => firms.includes(option)),
+        );
+        return people.length === 0 || people.some((p) => !responses.some(({ firms, answer }) =>
+          p.firmId === null ? answer === "unsure" : answer === p.firmId && firms.includes(p.firmId),
+        ));
+      });
+      return { got: wrong.length ? 0 : item.pts, detail: wrong.length ? `missing GS clarification or saved firm disagrees with answer: ${wrong.map((n) => n[0]).join(", ")}` : "ok" };
     }
     case "kind": {
       const groups = item.people as string[][];
@@ -106,12 +126,12 @@ function scoreItem(item: KeyItem, state: DbState, today: string): { got: number;
       return { got: Math.max(0, right - wrong), detail: `overdue: ${a.detail}; today: ${b.detail}` };
     }
     case "banks_not_contacted": {
-      const talked = new Set(state.people.map((p) => p.firmId));
-      const answer = (item.banks as string[]).filter((b) => !talked.has(b));
-      const expected = item.expected as string[];
-      const right = answer.filter((b) => expected.includes(b)).length;
-      const wrong = answer.length - right;
-      return { got: Math.max(0, right - wrong), detail: `answered ${answer.join(", ") || "(none)"}` };
+      const confirmed = new Set(state.people.map((p) => p.firmId));
+      const answer = new Set((item.banks as string[]).filter((bank) => !confirmed.has(bank)));
+      const expected = new Set(item.expected as string[]);
+      const missing = [...expected].filter((bank) => !answer.has(bank));
+      const extra = [...answer].filter((bank) => !expected.has(bank));
+      return { got: Math.max(0, item.pts - missing.length - extra.length), detail: `answered ${[...answer].join(", ") || "(none)"}` };
     }
     case "intros": {
       const pairs = item.pairs as [string, string][];
@@ -137,8 +157,8 @@ function listScore(expected: string[], answer: Person[], pts: number) {
   return { got: Math.min(pts, Math.max(0, right - wrong.length)), detail: `${right}/${expected.length} right${wrong.length ? `, wrong: ${wrong.map((p) => p.name).join(", ")}` : ""}` };
 }
 
-export function scoreKey(key: AnswerKey, state: DbState): KeyScore {
-  const items = key.items.map((item) => ({ id: item.id, pts: item.pts, what: item.what, ...scoreItem(item, state, key.today) }));
+export function scoreKey(key: AnswerKey, state: DbState, firmResponses: FirmResponse[] = []): KeyScore {
+  const items = key.items.map((item) => ({ id: item.id, pts: item.pts, what: item.what, ...scoreItem(item, state, key.today, firmResponses) }));
   return {
     points: items.reduce((n, i) => n + i.got, 0),
     total: key.total,

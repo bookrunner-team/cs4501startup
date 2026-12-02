@@ -93,3 +93,22 @@ A `contact` reference is an existing id (`c-marcus`), an existing name (`Marcus 
 | B22 | P1 | Create Chris Nguyen and preserve Chris Park |
 | B23 | P2 | Update Marcus Lee’s firm and record the move in his timeline |
 | B24 | P3 | Apply the explicit title correction and ask about the revised follow-up date |
+
+## Ausdin's historical ChatGPT baseline
+
+[`../chatgpt.json`](../chatgpt.json) records Ausdin's reported adjusted scores of **12/24** for B01–B24 and **6/12** for N01–N12. The historical keys are from main through PR #122, commit `ff657b0022ad5316796acb85dae55190c158d147`, before the B02, R2, and Q3 changes. Ausdin converted firm IDs in ChatGPT's clarification options to display names. He also reworded the N02 match question to explicitly name Ben Kim, changing the wording of the answer being graded.
+
+Both sets used `scoreCase` from [`score.mjs`](score.mjs). The benchmark used [`seed-db.json`](seed-db.json), and the hard cases used `seededDemoDb` from [`../accuracy/runner.ts`](../accuracy/runner.ts).
+
+The supplied download folder contained Ausdin's RTF note and two screenshots. The two prompts (`1-benchmark-prompt.md` and `2-hard-prompt.md`), the two raw answer files (`benchmark-answers.json` and `hard-answers.json`), and `score.mts` were missing. The RTF gives these invocations from `bookrunner-web` with the script and answers at that directory's root.
+
+```sh
+npx tsx score.mts benchmark benchmark-answers.json
+npx tsx score.mts hard hard-answers.json
+```
+
+The script's adjustment behavior, raw scores, and commands for an archived layout are unverified. Keep the reported adjusted values identifiable when adding any rescore. Ausdin owns the final rerun on main and poster update.
+
+## Scale Q3 replay evidence
+
+Ausdin's [Bookrunner Q3 export](../scale/scale-q3-bookrunner-output.json) records the questions asked and the saved firm assignments. Rescoring those assignments reproduces **2/3** with the PR #122 scorer and key, which expected Moelis, Citi, and BofA. The revised scorer and key award **3/3** to the same answer of Goldman Sachs, Moelis, Citi, and BofA. This checks Q3 for the supplied replay.

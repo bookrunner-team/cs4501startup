@@ -10,7 +10,7 @@ import { inventedItems, unflagged } from "./invented";
 import { falseOverdue, scoreKey, type AnswerKey, type DbState } from "./keys";
 import { buildReport } from "./report";
 import { runSequence, seededBenchmarkDb, type NoteRun } from "./runner";
-import type { RunResult } from "./suite";
+import { runKeyedSet, type RunResult } from "./suite";
 
 const EVAL = join(__dirname, "..");
 const readJson = <T>(...p: string[]): T => JSON.parse(readFileSync(join(EVAL, ...p), "utf8")) as T;
@@ -198,8 +198,8 @@ const link = (from: string, to: string): IntroLink => ({ id: `${from}>${to}`, ow
 
 function perfectScale(): DbState {
   const people = [
-    person("chris", "Chris", "gs", "FIG"), person("priya", "Priya", "ms", "M&A"), person("sam", "Sam", "pwp", "Restructuring"), person("alex", "Alex", "gs", "Healthcare"),
-    person("dana", "Dana", "gs", "FIG"), person("marcus", "Marcus", "evr", "M&A"), person("jordan", "Jordan", "ms", "M&A"), person("lauren", "Lauren", "jpm", "TMT"),
+    person("chris", "Chris", null, "FIG"), person("priya", "Priya", "ms", "M&A"), person("sam", "Sam", "pwp", "Restructuring"), person("alex", "Alex", null, "Healthcare"),
+    person("dana", "Dana", null, "FIG"), person("marcus", "Marcus", "evr", "M&A"), person("jordan", "Jordan", "ms", "M&A"), person("lauren", "Lauren", "jpm", "TMT"),
     person("ben", "Ben", "laz", "Restructuring"), person("nina", "Nina", "cvp", "M&A"),
   ];
   const tasks = [
@@ -229,6 +229,18 @@ describe("eval keys", () => {
     expect(scoreKey(scaleKey, state).points).toBe(16);
   });
 
+  it("eval › scale Q3 deducts one point per missing or extra bank", () => {
+    const scoreQ3 = (state: DbState) => scoreKey(scaleKey, state).items.find(({ id }) => id === "Q3")?.got;
+    const state = perfectScale();
+    expect(scoreQ3(state)).toBe(3);
+    state.people.push(person("goldman", "Confirmed Contact", "gs"));
+    expect(scoreQ3(state)).toBe(2);
+    const extraBank = perfectScale();
+    extraBank.people.find(({ id }) => id === "lauren")!.firmId = null;
+    expect(scoreQ3(extraBank)).toBe(2);
+    expect(scoreQ3({ ...state, people: [] })).toBe(0);
+  });
+
   it("eval › stress key counts duplicates and lost intros", () => {
     const key = readJson<AnswerKey>("stress", "key.json");
     const state: DbState = {
@@ -250,6 +262,43 @@ describe("eval keys", () => {
     const md = buildReport(runs, readJson("chatgpt.json"));
     expect(md).toContain("| Stress set, one note at a time | ≥ 40 / 42 each run | 40–42 / 42 | 41 / 42 | ✅ |");
     expect(md).toContain("| Invented items saved without a flag | 0 in every run | 0 | 3 | ✅ |");
+    expect(md).toContain("| Benchmark B01–B24 | all pass | 24 / 24 | 12 / 24 | ✅ |");
+    expect(md).toContain("| Hard cases N01–N12 | all pass | 12 / 12 | 6 / 12 | ✅ |");
     expect(md).not.toContain("No live runs yet");
+  });
+
+  it("eval › stress R2 checks each GS question, replay answer, and saved firm", () => {
+    const key = readJson<AnswerKey>("stress", "key.json");
+    const people = ["Davis Burke", "Thomas Grant", "Josh Feng", "Lucas Lemaire"].map((name) => person(name, name, null));
+    const state: DbState = { people, tasks: [], links: [], firms: BUILT_IN_FIRMS };
+    const questions = people.map(({ name }) => ({ contact: name, firms: ["gs", "gugg"], answer: "unsure" }));
+    expect(scoreKey(key, state).items.find(({ id }) => id === "R2")?.got).toBe(0);
+    expect(scoreKey(key, state, questions.slice(1)).items.find(({ id }) => id === "R2")?.got).toBe(0);
+    expect(scoreKey(key, state, questions).items.find(({ id }) => id === "R2")?.got).toBe(1);
+    people[0].firmId = "gs";
+    expect(scoreKey(key, state, questions).items.find(({ id }) => id === "R2")?.got).toBe(0);
+    questions[0].answer = "gs";
+    expect(scoreKey(key, state, questions).items.find(({ id }) => id === "R2")?.got).toBe(1);
+    people[0].firmId = null;
+    expect(scoreKey(key, state, questions).items.find(({ id }) => id === "R2")?.got).toBe(0);
+  });
+
+  it("eval › stress R2 uses the answer picked during the replay", async () => {
+    const key = readJson<AnswerKey>("stress", "key.json");
+    const r2 = key.items.find(({ id }) => id === "R2")!;
+    const names = (r2.people as string[][]).map(([name]) => name);
+    const notes = names.map((name) => ({ id: name, note: name, writtenOn: key.today }));
+    const analyze: AnalyzeNote = async ({ noteText }) => ({
+      kind: "review", secondOpinion: "done",
+      suggestions: [{ ...checked(), id: "s1", kind: "new_person", name: { value: noteText, quote: noteText }, firmId: null, state: "needs_answer" }],
+      questions: [{
+        id: "s1|firm|", kind: "which_firm", suggestionId: "s1", prompt: "Goldman Sachs or Guggenheim Securities?",
+        quote: "GS", options: [{ label: "Goldman Sachs", value: "gs" }, { label: "Guggenheim Securities", value: "gugg" },
+          { label: "Not sure yet", value: "unsure" }], defaultValue: "unsure", blocksSaving: true,
+      }],
+    });
+    const { score } = await runKeyedSet(analyze, notes, { ...key, items: [r2], total: 1 });
+    expect(score.errors).toEqual([]);
+    expect(score.points).toBe(1);
   });
 });
