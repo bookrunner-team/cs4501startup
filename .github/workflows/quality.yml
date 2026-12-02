@@ -95,6 +95,7 @@ jobs:
               - 'bookrunner-web/lib/ai/**'
               - 'bookrunner-web/lib/firms/**'
               - 'bookrunner-web/lib/dates.ts'
+              - 'bookrunner-web/lib/db/server.test.ts'
               - 'bookrunner-web/app/api/**'
               - 'bookrunner-web/stryker.conf.json'
       - uses: actions/setup-node@v4
