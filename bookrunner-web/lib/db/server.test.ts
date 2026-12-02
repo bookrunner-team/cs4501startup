@@ -1,6 +1,12 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+// Load module initializers during test collection so Stryker can distinguish
+// them from code exercised during a test. Config and auth are read per call.
+import { POST } from "@/app/api/notes/analyze/route";
+import { getSessionUser } from "@/app/api/session";
+import { dbFor, usage } from "./server";
+
 const { getCurrentUser, getServerSupabase } = vi.hoisted(() => ({ getCurrentUser: vi.fn(), getServerSupabase: vi.fn() }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/app/(auth)/_lib/supabase-server", () => ({ getCurrentUser, getServerSupabase }));
@@ -26,7 +32,6 @@ function fakeClient(usageRows: number) {
 }
 
 beforeEach(() => {
-  vi.resetModules();
   getCurrentUser.mockReset();
   getServerSupabase.mockReset();
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
@@ -39,11 +44,9 @@ describe("who is calling (app/api/session.ts)", () => {
   it("api › data routes return 401 when signed out", async () => {
     withSupabase();
     getCurrentUser.mockResolvedValue(null);
-    const { getSessionUser } = await import("@/app/api/session");
     expect(await getSessionUser(new Request("http://x"))).toBeNull();
 
     // And the real analyze route answers 401.
-    const { POST } = await import("@/app/api/notes/analyze/route");
     const res = await POST(new Request("http://x/api/notes/analyze", { method: "POST", body: "{}" }));
     expect(res.status).toBe(401);
   });
@@ -51,7 +54,6 @@ describe("who is calling (app/api/session.ts)", () => {
   it("a signed-in user is themselves, not the demo visitor", async () => {
     withSupabase();
     getCurrentUser.mockResolvedValue({ id: "user-1", email: "student@example.com", name: null, avatarUrl: null });
-    const { getSessionUser } = await import("@/app/api/session");
     expect(await getSessionUser(new Request("http://x"))).toEqual({ id: "user-1", demo: false });
   });
 
@@ -59,12 +61,10 @@ describe("who is calling (app/api/session.ts)", () => {
     withSupabase();
     vi.stubEnv("DEMO_USER_EMAIL", "demo@example.com");
     getCurrentUser.mockResolvedValue({ id: "demo-1", email: "Demo@Example.com", name: null, avatarUrl: null });
-    const { getSessionUser } = await import("@/app/api/session");
     expect(await getSessionUser(new Request("http://x"))).toEqual({ id: "demo-1", demo: true });
   });
 
   it("with no Supabase keys (local fake mode), everyone is the demo visitor", async () => {
-    const { getSessionUser } = await import("@/app/api/session");
     expect(await getSessionUser(new Request("http://x"))).toEqual({ id: "demo-visitor", demo: true });
     expect(getCurrentUser).not.toHaveBeenCalled();
   });
@@ -72,7 +72,6 @@ describe("who is calling (app/api/session.ts)", () => {
 
 describe("the Db a route gets (lib/db/server.ts)", () => {
   it("with no Supabase keys, the seeded memory db", async () => {
-    const { dbFor } = await import("./server");
     expect((await dbFor("u1").listPeople()).length).toBe(7);
   });
 
@@ -87,7 +86,6 @@ describe("the Db a route gets (lib/db/server.ts)", () => {
         return { select: () => chain };
       },
     });
-    const { dbFor } = await import("./server");
     expect(await dbFor("u1").listPeople()).toEqual([]); // a new real user starts empty, not seeded
     expect(selected).toEqual(expect.arrayContaining(["people", "notes", "tasks", "intro_links", "firms", "changes"]));
   });
@@ -95,7 +93,6 @@ describe("the Db a route gets (lib/db/server.ts)", () => {
   it("a request with no session can't reach the database", async () => {
     withSupabase();
     getServerSupabase.mockResolvedValue(null);
-    const { dbFor } = await import("./server");
     await expect(dbFor("u1").listPeople()).rejects.toThrow(/signed in/i);
   });
 });
@@ -105,7 +102,6 @@ describe("the usage cap (lib/db/server.ts)", () => {
     withSupabase();
     const under = fakeClient(4);
     getServerSupabase.mockResolvedValue(under.client);
-    const { usage } = await import("./server");
     expect(await usage.take("u1", 5)).toBe(true);
     expect(under.inserted).toEqual([{ table: "usage_events", row: {} }]);
 
@@ -116,7 +112,6 @@ describe("the usage cap (lib/db/server.ts)", () => {
   });
 
   it("counts in memory without Supabase", async () => {
-    const { usage } = await import("./server");
     for (let i = 0; i < 5; i++) expect(await usage.take("u1", 5)).toBe(true);
     expect(await usage.take("u1", 5)).toBe(false);
   });
