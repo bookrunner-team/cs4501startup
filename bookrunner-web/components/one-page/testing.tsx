@@ -55,6 +55,7 @@ export async function renderOnePage(
 
   const actions = {
     setTaskStatus: changed((id: string, status: "open" | "done") => db.setTaskStatus(id, status)),
+    setPersonArchived: changed((id: string, archived: boolean) => db.setPersonArchived(id, archived)),
     updateField: changed((id: string, field: Parameters<Db["updateField"]>[1], value: unknown) => db.updateField(id, field, value)),
     setIntroducers: changed((id: string, ids: string[]) => db.setIntroducers(id, ids)),
     mergePeople: changed((keep: string, drop: string) => db.mergePeople(keep, drop)),

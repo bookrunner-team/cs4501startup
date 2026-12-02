@@ -105,8 +105,10 @@ describe("page", () => {
     // An unsaved note, and an edit saved through the server action.
     fireEvent.change(screen.getByLabelText("Your note"), { target: { value: "coffee w/ Owen Hart, Evercore" } });
     const ben = () => screen.getAllByRole("row").find((r) => within(r).queryByRole("button", { name: "Open Ben Kim" }))!;
-    fireEvent.click(within(ben()).getByRole("button", { name: "Edit group for Ben Kim" }));
-    const group = within(ben()).getByRole("textbox", { name: "Group for Ben Kim" });
+    fireEvent.click(within(ben()).getByRole("button", { name: "Open Ben Kim" }));
+    const profile = within(await screen.findByRole("dialog", { name: "Ben Kim" }));
+    fireEvent.click(await profile.findByRole("button", { name: "Edit group for Ben Kim" }));
+    const group = profile.getByRole("textbox", { name: "Group for Ben Kim" });
     fireEvent.change(group, { target: { value: "RX" } });
     fireEvent.blur(group);
     expect(await screen.findByText("Changed Ben Kim's group")).toBeTruthy();
@@ -116,6 +118,6 @@ describe("page", () => {
     render(await Home());
     await act(async () => {});
     await waitFor(() => expect((screen.getByLabelText("Your note") as HTMLTextAreaElement).value).toBe("coffee w/ Owen Hart, Evercore"));
-    expect(within(ben()).getByRole("button", { name: "Edit group for Ben Kim" }).textContent).toBe("RX");
+    expect(within(ben()).getByText("RX")).toBeTruthy();
   });
 });

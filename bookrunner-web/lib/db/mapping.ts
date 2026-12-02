@@ -23,7 +23,7 @@ export const toRow = {
   people: (p: StoredPerson): Row => ({
     id: p.id, owner_id: p.ownerId, name: p.name, first_name_only: p.firstNameOnly, nicknames: p.nicknames, title: p.title,
     firm_id: p.firmId, group_name: p.group, city: p.city, stage: p.stage, came_through: p.cameThrough, field_sources: p.fieldSources,
-    last_touch: p.lastTouch, created_at: p.createdAt, updated_at: p.updatedAt, removed_at: p.removedAt,
+    last_touch: p.lastTouch, created_at: p.createdAt, updated_at: p.updatedAt, removed_at: p.removedAt, archived_at: p.archivedAt ?? null,
   }),
   notes: (n: Note): Row => ({
     id: n.id, owner_id: n.ownerId, person_id: n.personId, text: n.text, source: n.source, quick_log: n.quickLog,
@@ -45,7 +45,7 @@ export const fromRow = {
     nicknames: (r.nicknames as string[]) ?? [], title: (r.title as string) ?? null, firmId: (r.firm_id as string) ?? null,
     group: (r.group_name as string) ?? null, city: (r.city as string) ?? null, stage: r.stage as Person["stage"],
     cameThrough: (r.came_through as string) ?? null, fieldSources: (r.field_sources as Person["fieldSources"]) ?? {},
-    lastTouch: day(r.last_touch), createdAt: time(r.created_at)!, updatedAt: time(r.updated_at)!, removedAt: time(r.removed_at),
+    lastTouch: day(r.last_touch), createdAt: time(r.created_at)!, updatedAt: time(r.updated_at)!, removedAt: time(r.removed_at), archivedAt: time(r.archived_at),
   }),
   notes: (r: Row): Note => ({
     id: r.id as string, ownerId: r.owner_id as string, personId: (r.person_id as string) ?? null, text: r.text as string,

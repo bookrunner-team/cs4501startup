@@ -24,6 +24,7 @@ import { Today } from "@/components/today/Today";
 // The server actions the page passes down (app/actions/*). Tests pass the same functions bound to a memory Db.
 export interface OnePageActions {
   setTaskStatus: (taskId: Id, status: Task["status"]) => Promise<TaskStatusResult>;
+  setPersonArchived: (personId: Id, archived: boolean) => Promise<ChangeResult>;
   updateField: (personId: Id, field: PersonField, value: unknown) => Promise<ChangeResult>;
   setIntroducers: (personId: Id, introducerIds: Id[]) => Promise<ChangeResult>;
   mergePeople: (keepId: Id, dropId: Id) => Promise<ChangeResult>;
@@ -122,6 +123,14 @@ export function OnePage(props: OnePageProps) {
     return finish(result);
   }
 
+  async function toggleArchived(person: Person) {
+    try {
+      finish(await actions.setPersonArchived(person.id, !person.archivedAt));
+    } catch {
+      finish({ ok: false, message: "Couldn't change the archive status. Try again." });
+    }
+  }
+
   async function editIntroducers(person: Person, ids: Id[]): Promise<string | null> {
     try {
       return finish(await actions.setIntroducers(person.id, ids));
@@ -163,8 +172,9 @@ export function OnePage(props: OnePageProps) {
   }, [panel, panelPerson]);
 
   const today = todayFn();
-  const questions = leftoverQuestions(people, today, dismissed);
-  const nudges = missingNotes.map((id) => byId.get(id)).filter((p): p is Person => !!p);
+  const activePeople = people.filter((person) => !person.archivedAt);
+  const questions = leftoverQuestions(activePeople, today, dismissed);
+  const nudges = missingNotes.map((id) => byId.get(id)).filter((p): p is Person => !!p && !p.archivedAt);
   const hasSide = questions.length > 0 || nudges.length > 0;
   const empty = serverPeople.length === 0;
 
@@ -198,7 +208,7 @@ export function OnePage(props: OnePageProps) {
       <div className="op-area-today">
         <Today
           people={people}
-          tasks={tasks}
+          tasks={tasks.filter((task) => !byId.get(task.personId)?.archivedAt)}
           setTaskStatus={actions.setTaskStatus}
           today={props.today}
           fixedToday={fixedToday}
@@ -226,8 +236,6 @@ export function OnePage(props: OnePageProps) {
           tasks={tasks}
           firms={firms}
           onOpenPerson={openPerson}
-          onEdit={editField}
-          onEditIntroducers={editIntroducers}
           tools={people.length > 0 ? <ExcelExport loadData={actions.loadExportData} /> : null}
         />
       </div>
@@ -250,6 +258,7 @@ export function OnePage(props: OnePageProps) {
             onEdit={editField}
             onEditIntroducers={editIntroducers}
             onMerge={merge}
+            onToggleArchived={toggleArchived}
           />
         </PersonPanel>
       ) : null}

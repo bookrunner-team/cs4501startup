@@ -41,6 +41,11 @@ export async function updatePersonField(personId: string, field: PersonField, va
   return change((db) => db.updateField(personId, field, checked.value));
 }
 
+export async function setPersonArchived(personId: string, archived: boolean): Promise<ChangeResult> {
+  if (!isId(personId) || typeof archived !== "boolean") return { ok: false, message: COULDNT_SAVE };
+  return change((db) => db.setPersonArchived(personId, archived));
+}
+
 // The "Came through" cell: introductions live only in IntroLink.
 export async function setPersonIntroducers(personId: string, introducerIds: string[]): Promise<ChangeResult> {
   if (!isId(personId) || !Array.isArray(introducerIds) || introducerIds.length > MAX_INTRODUCERS || !introducerIds.every(isId)) {
