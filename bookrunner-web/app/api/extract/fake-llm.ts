@@ -1,6 +1,8 @@
 import { FakeLlmClient } from "../../../lib/llm/client";
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const FIRM_ANSWER = /\nFirm: (.+)$/;
+// Stryker restore all
 
 // Scripted for Playwright: the first request asks which firm, and the re-run with the answer goes through.
 export function makeFakeLlm(note: string): FakeLlmClient {

@@ -22,6 +22,7 @@ export type MatchResult =
 export const MAX_LAST_NAME_TYPOS = 2;
 
 // Each group is one name. Lowercase.
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const NICKNAME_GROUPS: string[][] = [
   ["ben", "benjamin", "benji", "benny"],
   ["alex", "alexander", "alexandra", "al", "xander", "lex"],
@@ -85,10 +86,13 @@ const NICKNAME_GROUPS: string[][] = [
   ["jerry", "gerald", "jerome"],
   ["lou", "louis", "lewis"],
 ];
+// Stryker restore all
 
 // A name can be short for more than one ("Teddy": Edward or Theodore), so each maps to all its groups.
 const groupsOf = new Map<string, Set<number>>();
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 NICKNAME_GROUPS.forEach((group, i) => group.forEach((name) => groupsOf.set(name, (groupsOf.get(name) ?? new Set()).add(i))));
+// Stryker restore all
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z' -]/g, "").replace(/\s+/g, " ").trim();
 

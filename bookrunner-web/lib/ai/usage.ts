@@ -6,7 +6,9 @@
 
 export const HOURLY_LIMIT = 30;
 export const DEMO_HOURLY_LIMIT = 5;
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const HOUR_MS = 60 * 60 * 1000;
+// Stryker restore all
 
 export interface UsageLimiter {
   // Records one call and returns true, or returns false (recording nothing) when over the limit.

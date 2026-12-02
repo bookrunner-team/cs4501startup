@@ -20,8 +20,12 @@ import { addDays, formatLong } from "../dates";
 import { BUILT_IN_FIRMS } from "../firms/catalog";
 import { nameSpans, type CheckContext, type Checked, type Reason } from "./check";
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const BLOCKING: QuestionKind[] = ["which_firm", "same_person", "which_person", "name"];
+// Stryker restore all
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const SEP = "|";
+// Stryker restore all
 
 // The question id says what it applies to: "<suggestionId>|<kind>|<path or field>".
 const qid = (suggestionId: Id, kind: string, detail = "") => [suggestionId, kind, detail].join(SEP);
@@ -31,7 +35,9 @@ const parseQid = (id: string) => {
 };
 
 // Pre-selected when code can't tell: the student's tap decides, and tapping nothing saves no guess.
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 export const NOT_SURE = "Not sure yet";
+// Stryker restore all
 
 function question(id: string, kind: QuestionKind, suggestionId: Id, prompt: string, quote: string | null, options: [string, string][], defaultValue: string | null): QuickQuestion {
   return { id, kind, suggestionId, prompt, quote, options: options.map(([label, value]) => ({ label, value })), defaultValue, blocksSaving: BLOCKING.includes(kind) };
@@ -168,7 +174,9 @@ function linkedTo(q: QuickQuestion, suggestions: Suggestion[]): { s: Suggestion;
   return out;
 }
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const PERSON_FIELD_KEY: Partial<Record<PersonField, string>> = { title: "title", firmId: "firm", group: "group", city: "city", stage: "stage" };
+// Stryker restore all
 
 export const applyAnswers: ApplyAnswers = (result, answers) => {
   const suggestions: Suggestion[] = JSON.parse(JSON.stringify(result.suggestions));

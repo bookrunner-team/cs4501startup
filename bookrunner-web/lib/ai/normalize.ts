@@ -7,6 +7,7 @@ import { editDistance } from "./match";
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
 // Rank words, most specific first ("vice president" before "president", "md" etc.).
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const TITLES: [string, string[]][] = [
   ["MD", ["managing director", "md"]],
   ["ED", ["executive director", "ed"]],
@@ -16,6 +17,7 @@ const TITLES: [string, string[]][] = [
   ["Analyst", ["analyst", "summer analyst", "sa"]],
   ["Intern", ["intern", "summer intern"]],
 ];
+// Stryker restore all
 
 /** The rank in a title as written, or null if there's none: "2nd yr analyst" -> "Analyst". */
 export function canonicalTitle(text: string): string | null {
@@ -34,6 +36,7 @@ export function canonicalTitle(text: string): string | null {
   return null;
 }
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const CITIES: [string, string[]][] = [
   ["New York", ["new york", "ny", "nyc", "new york city", "manhattan"]],
   ["San Francisco", ["san francisco", "sf", "san fran", "bay area"]],
@@ -49,6 +52,7 @@ const CITIES: [string, string[]][] = [
   ["Menlo Park", ["menlo park"]],
   ["London", ["london"]],
 ];
+// Stryker restore all
 
 /** A known city as the app writes it: "NY" -> New York, "new yrok" -> New York; else the text, tidied. */
 export function canonicalCity(text: string): string {

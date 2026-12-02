@@ -13,9 +13,12 @@
 import type { Firm, FirmKind } from "../contracts";
 import { FIRMS } from "./data";
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+// Stryker restore all
 
 // Group names as students write them → one canonical key.
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const GROUP_ALIASES: Record<string, string[]> = {
   "M&A": ["ma", "manda", "mergers", "mergersandacquisitions"],
   Restructuring: ["rx", "restructuring", "rsg", "restructuringandspecialsituations"],
@@ -33,6 +36,7 @@ const GROUP_ALIASES: Record<string, string[]> = {
   DCM: ["dcm", "debtcapitalmarkets"],
   "Growth Equity": ["growthequity", "growthinvesting"],
 };
+// Stryker restore all
 const groupKey = new Map<string, string>();
 for (const [name, aliases] of Object.entries(GROUP_ALIASES)) {
   groupKey.set(key(name), name);
@@ -54,11 +58,18 @@ export function groupGuesses(text: string): string[] {
 
 // A rough starting list. Groups only matter when shorthand is shared (GS = Goldman or
 // Guggenheim), so they don't need to be complete; Katie's benchmark checks the cases.
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const BULGE = ["M&A", "TMT", "Healthcare", "FIG", "Industrials", "Consumer & Retail", "Energy", "Real Estate", "Financial Sponsors", "Leveraged Finance", "ECM", "DCM"];
+// Stryker restore all
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const MIDDLE = ["M&A", "TMT", "Healthcare", "FIG", "Industrials", "Consumer & Retail", "Energy", "Financial Sponsors", "Leveraged Finance", "ECM", "DCM"];
+// Stryker restore all
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const BOUTIQUE = ["M&A", "TMT", "Healthcare", "FIG", "Industrials", "Consumer & Retail", "Energy"];
+// Stryker restore all
 const TIER_GROUPS = { "Bulge bracket": BULGE, "Middle market": MIDDLE, "Elite boutique": BOUTIQUE } as const;
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const EXTRA_GROUPS: Record<string, string[]> = {
   gs: ["Natural Resources"], // no Restructuring: "GS RX" means Guggenheim (benchmark B02)
   ms: ["Restructuring"],
@@ -74,7 +85,9 @@ const EXTRA_GROUPS: Record<string, string[]> = {
   ducera: ["Restructuring"],
   citi: ["Natural Resources"],
 };
+// Stryker restore all
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const EXTRA_ALIASES: Record<string, string[]> = {
   laz: ["Laz"],
   evr: ["Evr", "Evercore Partners", "Evercore ISI"],
@@ -82,7 +95,9 @@ const EXTRA_ALIASES: Record<string, string[]> = {
   moelis: ["Moe"],
   pjt: ["PJT Partners"],
 };
+// Stryker restore all
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 const PRIVATE_EQUITY: { id: string; name: string; aliases: string[] }[] = [
   { id: "blackstone", name: "Blackstone", aliases: ["BX", "Blackstone Group"] },
   { id: "kkr", name: "KKR", aliases: ["Kohlberg Kravis Roberts"] },
@@ -104,7 +119,9 @@ const PRIVATE_EQUITY: { id: string; name: string; aliases: string[] }[] = [
   { id: "permira", name: "Permira", aliases: [] },
   { id: "arsenal", name: "Arsenal Capital Partners", aliases: ["Arsenal", "Arsenal Capital"] },
 ];
+// Stryker restore all
 
+// Stryker disable all: built once when the file loads. Stryker's Vitest runner can't switch these mutants on (a hand-planted one fails tests but is reported "Survived"), so they'd only add false survivors.
 export const BUILT_IN_FIRMS: Firm[] = [
   ...FIRMS.map((f): Firm => ({
     id: f.id,
@@ -116,6 +133,7 @@ export const BUILT_IN_FIRMS: Firm[] = [
   })),
   ...PRIVATE_EQUITY.map((f): Firm => ({ ...f, kind: "private_equity", groups: [], ownerId: null })),
 ];
+// Stryker restore all
 
 export type FirmResolution =
   | { kind: "match"; firm: Firm }
