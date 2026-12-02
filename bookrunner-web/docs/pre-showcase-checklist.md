@@ -20,9 +20,9 @@ Live URL: `https://cs4501startup.vercel.app`
 - [ ] A spoken note works on a phone (microphone permission granted)
 
 ## The demo
-- [ ] Sign in with the demo works (or a Google account set up for the demo)
-- [ ] **The demo resets:** the demo account starts from the sample people every time (no leftovers from rehearsal)
-- [ ] The demo's usage cap won't run out mid-demo (5 notes an hour for the demo visitor)
+- [ ] Sign in with the team Google account we demo with (no sample-data button any more)
+- [ ] **That account is ready:** the people and notes we want to show are there, and nothing private or leftover from rehearsal
+- [ ] The account's usage cap won't run out mid-demo (don't burn notes rehearsing right before)
 - [ ] The two labelled SAMPLE peer tips show
 - [ ] Katie's X01 Excel file imports
 - [ ] Backup ready: if the AI is down, `LLM_FAKE=1` in Vercel + redeploy, and demo with the recorded note `coffee w/ Sam Park, Evercore`

@@ -52,19 +52,10 @@ describe("auth", () => {
     expect((screen.getByRole("button", { name: "Sign in with Google" }) as HTMLButtonElement).disabled).toBe(false);
   });
 
-  it("[ai] Try with sample data posts to /demo/start", () => {
-    render(<SignInCard configured demoAvailable next="/" error={null} />);
-    const demo = screen.getByRole("button", { name: "Try with sample data" }) as HTMLButtonElement;
-    expect(demo.disabled).toBe(false);
-    expect(demo.type).toBe("submit");
-    const form = demo.closest("form")!;
-    expect(form.getAttribute("action")).toBe("/demo/start");
-    expect(form.getAttribute("method")).toBe("post");
-  });
-
-  it("[ai] the demo button waits when no demo account is set up, and explains a failed demo", () => {
-    render(<SignInCard configured demoAvailable={false} next="/" error="demo" />);
-    expect((screen.getByRole("button", { name: "Try with sample data" }) as HTMLButtonElement).disabled).toBe(true);
-    expect(screen.getByRole("alert").textContent).toBe("Sample data isn't available right now. Sign in with Google instead.");
+  it("[ai] there is no sample-data button, and a failed sign-in just says to try again", () => {
+    render(<SignInCard configured next="/" error="demo" />);
+    expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["Sign in with Google"]);
+    expect(screen.queryByText(/sample/i)).toBeNull();
+    expect(screen.getByRole("alert").textContent).toBe("Sign-in didn't finish. Try again.");
   });
 });

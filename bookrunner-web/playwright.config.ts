@@ -1,7 +1,7 @@
 // End-to-end tests (Feature 13). They run against a real deployment, the live site by default
 // for the showcase checklist:
 //   E2E_BASE_URL=https://<live-url> npx playwright test
-// Signed-in tests sign in with "Try with sample data" (the demo account); see e2e/README.md.
+// Signed-in tests skip: the sign-in page has no sample-data button any more; see e2e/README.md.
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({

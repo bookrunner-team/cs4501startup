@@ -9,11 +9,9 @@ E2E_BASE_URL=https://<live-url> npx playwright test
 ```
 
 ## Signing in
-The signed-in tests use **"Try with sample data"**: the shared demo account, reset to the 7
-sample people each time, so no Google login or saved session is needed. The site needs
-`DEMO_USER_EMAIL` and `DEMO_PASSWORD` set on Vercel; without them those tests are skipped
-(with that reason).
-
-Each AI test uses one of the demo account's 5 notes an hour: a full run uses 5.
+The sign-in page offers Google only: we demo with our own accounts, so the "Try with sample
+data" button is gone. Google sign-in can't be automated, so the signed-in tests skip (with
+that reason) and the main flow is checked by hand with a team account (see the pre-showcase
+checklist). The public tests (site up, Google sign-in offered, no secret in the browser) still run.
 
 The Excel import test is marked `fixme`: the import only shows on an empty account.
