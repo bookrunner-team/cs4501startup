@@ -34,7 +34,7 @@ const NICKNAME_GROUPS: string[][] = [
   ["matt", "matthew", "matty"],
   ["dan", "daniel", "danny"],
   ["jon", "jonathan", "johnny"],
-  ["kate", "katherine", "katie", "kathy", "kat", "kit"],
+  ["kate", "katherine", "katharine", "kathryn", "catherine", "cathy", "katie", "kathy", "kat", "kit"],
   ["cathy", "catherine", "cat"],
   ["liz", "elizabeth", "beth", "lizzie", "betsy", "eliza"],
   ["jim", "james", "jimmy", "jamie"],

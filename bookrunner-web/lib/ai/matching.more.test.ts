@@ -1,8 +1,9 @@
 // Names inside longer quotes, one question per person per note, moving beats closing,
-// and full-name firm typos (benchmark B05, B08, B09, B19; hard N02, N03, N10).
+// full-name firm typos (benchmark B05, B08, B09, B19; hard N02, N03, N10), and Kathryn spellings (B17).
 import { describe, expect, it } from "vitest";
 import { checkDetailed, nameSpans } from "./check";
 import { canonicalTitle } from "./normalize";
+import { matchPerson } from "./match";
 import { makeAnalyzeNote } from "./analyze";
 import { applyAnswers, buildQuestions } from "./questions";
 import { modelSays, sampleNote } from "./testing";
@@ -94,5 +95,20 @@ describe("titles and firm typos", () => {
     expect(evr.suggestion).toMatchObject({ state: "ready", firmId: "evr" });
     const [jpn] = checkDetailed([{ kind: "new_person", name: { value: "Derek Ng", quote: "Derek Ng" }, firm: { value: "JPN", quote: "JPN" } }], ctx("Derek Ng, JPN"));
     expect(jpn.reasons.map((r) => r.kind)).toEqual(["firm"]);
+  });
+});
+
+describe("Katherine for Kathryn (benchmark B17)", () => {
+  const kathryn = { id: "c-kathryn", name: "Kathryn Velloran", nicknames: [], firmId: "lazard", group: null, fieldSources: {}, removedAt: null };
+  it("a misspelled first and last name asks 'same person?' instead of making someone new", () => {
+    expect(matchPerson("Katherine Velorran", [kathryn])).toEqual({ kind: "ask_same", personId: "c-kathryn", reason: "typo" });
+  });
+  it("Catherine, Kathy and Kate are the same first name", () => {
+    for (const written of ["Catherine Velloran", "Kathy Velloran", "Kate Velloran"]) {
+      expect(matchPerson(written, [kathryn])).toEqual({ kind: "ask_same", personId: "c-kathryn", reason: "nickname" });
+    }
+  });
+  it("a different last name is still a different person", () => {
+    expect(matchPerson("Katherine Morales", [kathryn])).toEqual({ kind: "new" });
   });
 });
