@@ -260,7 +260,8 @@ describe("eval keys", () => {
       scale: { points: 17, total: 17, manual: [], items: [], falseOverdue: [], errors: [] } };
     const runs = [40, 41, 42].map((points, i) => ({ ...base, mode: "live", run: i + 1, startedAt: "", stress: { points, total: 42, manual: ["T14"], items: [], falseOverdue: [], errors: [] } })) as unknown as RunResult[];
     const md = buildReport(runs, readJson("chatgpt.json"));
-    expect(md).toContain("| Stress set, one note at a time | ≥ 40 / 42 each run | 40–42 / 42 | 41 / 42 | ✅ |");
+    expect(md).toContain("| Stress set, one note at a time | ≥ 40 / 42 each run | 40–42 / 42 | 40 / 42 | ✅ |");
+    expect(md).toContain("| Scale set | ≥ 16 / 17 | 17 / 17 | 15 / 17 | ✅ |");
     expect(md).toContain("| Invented items saved without a flag | 0 in every run | 0 | 3 | ✅ |");
     expect(md).toContain("| Benchmark B01–B24 | all pass | 24 / 24 | 12 / 24 | ✅ |");
     expect(md).toContain("| Hard cases N01–N12 | all pass | 12 / 12 | 6 / 12 | ✅ |");

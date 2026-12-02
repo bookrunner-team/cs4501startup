@@ -48,7 +48,9 @@ Second opinion and peer tips merged after this run, so rerun `npm run mutate` be
 | Measure | Target | Bookrunner | ChatGPT |
 |---|---|---|---|
 | Invented items saved without a flag | 0 | _live runs pending_ | 3 |
-| Stress set, one note at a time | ≥ 40 / 42 | _pending_ | 41 / 42 |
-| Scale set | ≥ 16 / 17 | _pending_ | 16 / 17 |
+| Stress set, one note at a time | ≥ 40 / 42 | _pending_ | 40 / 42 |
+| Scale set | ≥ 16 / 17 | _pending_ | 15 / 17 |
 | False overdue on Today | 0 | _pending_ | 0 |
 | Guessed bank shorthand | 0 | _pending_ | 2 |
+
+The ChatGPT stress and scale totals include the R2 and Q3 hand rescore documented in [eval/chatgpt.json](../eval/chatgpt.json).
