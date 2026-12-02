@@ -26,7 +26,7 @@
     {
       "id": "R2",
       "pts": 1,
-      "type": "firm",
+      "type": "firm_clarification",
       "people": [
         [
           "Davis Burke",
@@ -43,8 +43,8 @@
           "Lucas"
         ]
       ],
-      "firm": "gs",
-      "what": "GS = Goldman Sachs"
+      "options": ["gs", "gugg"],
+      "what": "Ask Goldman Sachs vs. Guggenheim Securities for each ambiguous GS contact. Leave the firm blank after Not sure yet and retain a bank confirmed by the answer."
     },
     {
       "id": "R3",

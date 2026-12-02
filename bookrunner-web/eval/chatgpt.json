@@ -1,5 +1,5 @@
 {
-  "_comment": "ChatGPT's results on the same cases (D10), scored with the same keys by hand. Sources: ib-tracker/validation/stress-test/stress-scores.csv, side-by-side/scale-results.csv and side-by-side/results.csv. One run each unless noted. null = not run yet.",
+  "_comment": "The stress and scale results (D10) were scored by hand. Sources: ib-tracker/validation/stress-test/stress-scores.csv, side-by-side/scale-results.csv and side-by-side/results.csv. One run each unless noted. null = not run yet.",
   "stressScore": { "points": [41], "total": 42 },
   "scaleScore": { "points": [16], "total": 17 },
   "inventedUnflagged": [3],
@@ -10,5 +10,7 @@
   "missedDuplicates": [0],
   "wrongDates": [1],
   "wrongDatesNote": "Scale Q2: Dana's resume date given as Nov 12 (key: Nov 15).",
-  "benchmark": null
+  "benchmark": { "passed": [12], "total": 24 },
+  "hard": { "passed": [6], "total": 12 },
+  "benchmarkAndHardNote": "Ausdin's reported adjusted scores using the historical keys before the B02, R2, and Q3 changes (Bookrunner main through PR #122). He converted firm IDs in ChatGPT's clarification options to display names. He also reworded the N02 match question to explicitly name Ben Kim, changing the wording of the answer being graded. Both sets used scoreCase from eval/benchmark/score.mjs. B01–B24 used eval/benchmark/seed-db.json and N01–N12 used seededDemoDb from eval/accuracy/runner.ts. See eval/benchmark/README.md for the evidence and reproduction status."
 }

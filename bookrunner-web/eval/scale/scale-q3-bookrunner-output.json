@@ -1,0 +1,270 @@
+{
+  "scaleQ3": {
+    "id": "Q3",
+    "pts": 3,
+    "what": "Not contacted: Moelis, Citi, BofA",
+    "got": 2,
+    "detail": "answered gs, moelis, citi, bofa"
+  },
+  "peopleSaved": [
+    {
+      "name": "Chris",
+      "firmId": null,
+      "group": "FIG"
+    },
+    {
+      "name": "Dana",
+      "firmId": null,
+      "group": "FIG"
+    },
+    {
+      "name": "Priya",
+      "firmId": "ms",
+      "group": "M&A"
+    },
+    {
+      "name": "Jordan",
+      "firmId": "ms",
+      "group": "M&A"
+    },
+    {
+      "name": "Sam",
+      "firmId": "pwp",
+      "group": "Restructuring"
+    },
+    {
+      "name": "Alex",
+      "firmId": null,
+      "group": "Healthcare"
+    },
+    {
+      "name": "Marcus",
+      "firmId": "evr",
+      "group": "M&A"
+    },
+    {
+      "name": "Lauren",
+      "firmId": "jpm",
+      "group": "TMT"
+    },
+    {
+      "name": "Ben",
+      "firmId": "laz",
+      "group": "Restructuring"
+    },
+    {
+      "name": "Nina",
+      "firmId": "cvp",
+      "group": "M&A"
+    }
+  ],
+  "notes": [
+    {
+      "id": "C01",
+      "output": {
+        "contacts": [
+          {
+            "action": "create",
+            "name": "Chris",
+            "title": "Analyst",
+            "firm": null,
+            "group": "FIG",
+            "city": "New York"
+          },
+          {
+            "action": "create",
+            "name": "Dana",
+            "title": "Associate",
+            "firm": null,
+            "group": null,
+            "city": null
+          }
+        ],
+        "tasks": [
+          {
+            "action": "create",
+            "contact": "Chris",
+            "kind": "follow_up",
+            "due": "2026-11-10"
+          },
+          {
+            "action": "create",
+            "contact": "Dana",
+            "kind": "reach_out",
+            "due": null
+          }
+        ],
+        "referrals": [],
+        "questions": [
+          {
+            "field": "firm",
+            "contact": "Chris",
+            "options": [
+              "Goldman Sachs",
+              "Guggenheim Securities",
+              "Not sure yet"
+            ]
+          }
+        ],
+        "corrections": [],
+        "timeline": [],
+        "newGroups": []
+      },
+      "questionsAsked": [
+        {
+          "field": "firm",
+          "contact": "Chris",
+          "options": [
+            "Goldman Sachs",
+            "Guggenheim Securities",
+            "Not sure yet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "output": {
+        "contacts": [
+          {
+            "action": "create",
+            "name": "Alex",
+            "title": null,
+            "firm": null,
+            "group": "Healthcare",
+            "city": null
+          }
+        ],
+        "tasks": [
+          {
+            "action": "create",
+            "contact": "Alex",
+            "kind": "follow_up",
+            "due": "2026-11-30"
+          },
+          {
+            "action": "create",
+            "contact": "Alex",
+            "kind": "thank_you",
+            "due": null
+          }
+        ],
+        "referrals": [],
+        "questions": [
+          {
+            "field": "firm",
+            "contact": "Alex",
+            "options": [
+              "Goldman Sachs",
+              "Guggenheim Securities",
+              "Not sure yet"
+            ]
+          },
+          {
+            "field": "date",
+            "contact": "Alex",
+            "options": [
+              "Mon, Nov 30",
+              "No date"
+            ]
+          }
+        ],
+        "corrections": [],
+        "timeline": [
+          {
+            "contact": "Alex",
+            "date": "2026-10-27",
+            "text": "Said Guggenheim's HC team is hiring"
+          }
+        ],
+        "newGroups": []
+      },
+      "questionsAsked": [
+        {
+          "field": "firm",
+          "contact": "Alex",
+          "options": [
+            "Goldman Sachs",
+            "Guggenheim Securities",
+            "Not sure yet"
+          ]
+        },
+        {
+          "field": "date",
+          "contact": "Alex",
+          "options": [
+            "Mon, Nov 30",
+            "No date"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "output": {
+        "contacts": [
+          {
+            "action": "update",
+            "match": "Dana",
+            "firm": null,
+            "group": "FIG",
+            "title": "Associate",
+            "referredBy": "Chris"
+          }
+        ],
+        "tasks": [
+          {
+            "action": "close",
+            "id": "aca1bb50-e122-4d30-b074-58335a1972d3",
+            "contact": "Dana",
+            "kind": "reach_out",
+            "due": null
+          },
+          {
+            "action": "create",
+            "contact": "Dana",
+            "kind": "follow_up",
+            "due": "2026-11-15"
+          }
+        ],
+        "referrals": [
+          {
+            "from": "Chris",
+            "to": "Dana"
+          }
+        ],
+        "questions": [
+          {
+            "field": "firm",
+            "contact": "Dana",
+            "options": [
+              "Goldman Sachs",
+              "Guggenheim Securities",
+              "Not sure yet"
+            ]
+          }
+        ],
+        "corrections": [],
+        "timeline": [
+          {
+            "contact": "Dana",
+            "date": "2026-10-28",
+            "text": "Said apply by Nov 15 and send her resume first"
+          }
+        ],
+        "newGroups": []
+      },
+      "questionsAsked": [
+        {
+          "field": "firm",
+          "contact": "Dana",
+          "options": [
+            "Goldman Sachs",
+            "Guggenheim Securities",
+            "Not sure yet"
+          ]
+        }
+      ]
+    }
+  ]
+}

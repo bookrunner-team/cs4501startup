@@ -85,7 +85,16 @@ export async function runKeyedSet(analyze: AnalyzeNote, notes: { id: string; not
   const db = createMemoryDb({ store: createMemoryStore(), userId: "eval-user", seed: false });
   const runs = await runSequence(db, analyze, notes);
   const state = await snapshot(db);
-  return { runs, score: { ...scoreKey(key, state), falseOverdue: falseOverdue(key, state), errors: runs.filter((r) => r.error).map((r) => `${r.id}: ${r.error}`) } };
+  const firmResponses = runs.flatMap(({ result, output, answers, error }) => {
+    if (error || result.kind !== "review") return [];
+    // The adapter emits one output question per review question, in review order.
+    return result.questions.flatMap((question, index) => {
+      const contact = output.questions[index]?.contact;
+      if (!contact || question.kind !== "which_firm" || question.quote?.trim().toLowerCase() !== "gs") return [];
+      return [{ contact, firms: question.options.map(({ value }) => value), answer: answers[question.id] }];
+    });
+  });
+  return { runs, score: { ...scoreKey(key, state, firmResponses), falseOverdue: falseOverdue(key, state), errors: runs.filter((r) => r.error).map((r) => `${r.id}: ${r.error}`) } };
 }
 
 export async function runAll(analyze: AnalyzeNote, mode: string, run: number): Promise<RunResult> {
