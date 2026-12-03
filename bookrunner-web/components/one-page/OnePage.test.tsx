@@ -79,8 +79,8 @@ describe("tips", () => {
   it("[ai] the sample tips come last on the page, after Everyone", async () => {
     await renderOnePage(createMemoryDb({ userId: "u1" }));
     const everyone = screen.getByRole("heading", { name: "Everyone" });
-    const tips = screen.getByRole("region", { name: "Tips from other students" });
+    const tips = screen.getByRole("region", { name: "Sample Bookrunner Tips" });
     expect(before(everyone, tips)).toBe(true);
-    expect(within(tips).getAllByText("Sample tip")).toHaveLength(2);
+    expect(within(tips).getAllByText("Sample tip")).toHaveLength(4);
   });
 });

@@ -21,9 +21,8 @@ describe("tips", () => {
 
   it("[ai] labels sample tips as samples", () => {
     render(<PeerTips tips={[tip({ sample: true })]} />);
-    const card = screen.getByRole("region", { name: "Tips from other students" });
+    const card = screen.getByRole("region", { name: "Sample Bookrunner Tips" });
     expect(within(card).getByText("Sample tip")).toBeTruthy();
-    expect(within(card).getByText(/These are made-up examples/)).toBeTruthy();
   });
 
   it("[ai] hides tips with fewer than 5 contributors, and the card when none are left", () => {

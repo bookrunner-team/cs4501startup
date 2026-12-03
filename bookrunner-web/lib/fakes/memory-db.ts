@@ -16,7 +16,6 @@ import type {
   IntroLink,
   ISOTime,
   Note,
-  PeerTip,
   Person,
   PersonField,
   PersonRef,
@@ -26,16 +25,12 @@ import type {
 } from "../contracts";
 import { BUILT_IN_FIRMS, resolveFirmText } from "../firms/catalog";
 import { nicknameToRemember } from "../ai/match";
+import { SAMPLE_PEER_TIPS } from "../peer/sample-tips";
 import { SEED_INTROS, SEED_NOTES, SEED_PEOPLE, SEED_TASKS } from "./seed";
 
 const MAX_CHAIN_STEPS = 10;
 
 export { BUILT_IN_FIRMS };
-
-export const SAMPLE_PEER_TIPS: PeerTip[] = [
-  { id: "sample-lazard-rx", topic: "SAMPLE · Lazard RX", text: "Most students got in through an introduction, not a cold email.", contributors: 12, sample: true },
-  { id: "sample-timing", topic: "SAMPLE · Timing", text: "Bankers replied fastest to emails sent Tuesday to Thursday morning.", contributors: 9, sample: true },
-];
 
 export type Table = "people" | "notes" | "tasks" | "links" | "firms";
 export type Row = StoredPerson | Note | Task | IntroLink | Firm;
