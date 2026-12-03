@@ -23,7 +23,7 @@ Live URL: `https://cs4501startup.vercel.app`
 - [ ] Sign in with the team Google account we demo with (no sample-data button any more)
 - [ ] **That account is ready:** the people and notes we want to show are there, and nothing private or leftover from rehearsal
 - [ ] The account's usage cap won't run out mid-demo (don't burn notes rehearsing right before)
-- [ ] The two labelled SAMPLE peer tips show
+- [ ] All four labelled SAMPLE peer tips show
 - [ ] Katie's X01 Excel file imports
 - [ ] Backup ready: if the AI is down, `LLM_FAKE=1` in Vercel + redeploy, and demo with the recorded note `coffee w/ Sam Park, Evercore`
 

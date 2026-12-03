@@ -49,7 +49,7 @@ describe("page", () => {
   });
 
   it("[ai] empty account shows getting-started states", async () => {
-    mocks.emptyDb = createMemoryDb({ userId: "brand-new", seed: false });
+    mocks.emptyDb = { ...createMemoryDb({ userId: "brand-new", seed: false }), getPeerTips: async () => [] };
     mocks.getCurrentUser.mockResolvedValue({ id: "brand-new", email: "new@example.com", name: null, avatarUrl: null });
     render(await Home());
 
@@ -63,6 +63,10 @@ describe("page", () => {
     expect(screen.getByText("Nothing due today.")).toBeTruthy();
     expect(screen.getByText("No one yet. Add a note above and they'll show up here.")).toBeTruthy();
     expect(screen.queryByRole("complementary", { name: "Quick questions" })).toBeNull();
+    const tips = screen.getByRole("region", { name: "Sample Bookrunner Tips" });
+    expect(within(tips).getAllByRole("listitem")).toHaveLength(4);
+    expect(within(tips).getAllByText("Sample tip")).toHaveLength(4);
+    expect(within(tips).queryByText(/From \d+ students/)).toBeNull();
     // Delete my data lives in the account menu.
     const menu = screen.getByRole("group", { name: "Account" });
     expect(within(menu).getByRole("button", { name: "Delete my data" })).toBeTruthy();

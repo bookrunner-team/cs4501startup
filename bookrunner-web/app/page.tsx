@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/app/(auth)/_lib/supabase-server";
 import { OnePage } from "@/components/one-page/OnePage";
 import { PageHeader } from "@/components/one-page/PageHeader";
 import { pinnedToday } from "@/lib/clock";
+import { SAMPLE_PEER_TIPS } from "@/lib/peer/sample-tips";
 import { draftKeyFor } from "@/lib/ui/draft-storage";
 import { peopleMissingNotes } from "@/lib/ui/questions";
 import { deleteMyData, importPeople, loadExportData } from "./actions/account";
@@ -42,7 +43,7 @@ export default async function Home() {
           firms={firms}
           introLinks={introLinks}
           missingNotes={missingNotes}
-          tips={tips}
+          tips={[...tips.filter((tip) => !tip.sample), ...SAMPLE_PEER_TIPS]}
           draftKey={draftKeyFor(user.id)}
           fixedToday={pinnedToday()}
           actions={{

@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { beforeAll, describe, expect, it } from "vitest";
-import { SAMPLE_PEER_TIPS, createMemoryDb } from "../fakes/memory-db";
+import { createMemoryDb } from "../fakes/memory-db";
+import { SAMPLE_PEER_TIPS } from "./sample-tips";
 import { createPersistedDb } from "../db/persisted-db";
 import { sqlTables } from "../db/sql-tables";
 import { startTestDatabase } from "../db/test-db";
@@ -94,12 +95,12 @@ describe("peer tips (Feature 12)", () => {
     expect(await lazardRxTip()).toBeUndefined();
   });
 
-  it("peer › sample tips are labelled SAMPLE", async () => {
+  it("peer › sample tips are marked as samples and carry no contributor count", async () => {
     const tips = await createMemoryDb().getPeerTips();
-    expect(tips.length).toBe(2);
+    expect(tips.length).toBe(4);
     for (const t of tips) {
       expect(t.sample).toBe(true);
-      expect(t.topic.startsWith("SAMPLE")).toBe(true);
+      expect(t.contributors).toBe(0);
     }
     expect(SAMPLE_PEER_TIPS.every((t) => t.sample)).toBe(true);
   });

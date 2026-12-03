@@ -11,7 +11,7 @@
 import type { Db, Firm, IntroLink, ISOTime, Note, Task, UserId } from "../contracts";
 import { createMemoryDb, createMemoryStore, type ChangeRecord, type MemoryStore, type StoredPerson, type Table } from "../fakes/memory-db";
 import type { ChangeRow } from "./mapping";
-import { SAMPLE_PEER_TIPS } from "../fakes/memory-db";
+import { SAMPLE_PEER_TIPS } from "../peer/sample-tips";
 import { contributionsFrom, type ContributionRow } from "../peer/contributions";
 import { tipsFromStats, type StatRow } from "../peer/tips";
 
@@ -50,7 +50,7 @@ export interface Tables {
 
 export interface PersistedDbOptions {
   seed?: boolean; // seed the sample people if this user has no rows yet (demo and tests)
-  demo?: boolean; // the demo account also shows the two labelled sample tips
+  demo?: boolean; // include sample tips in the demo database response
   now?: () => ISOTime;
   newId?: () => string;
 }
