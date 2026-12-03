@@ -203,7 +203,7 @@ export function OnePage(props: OnePageProps) {
             </p>
             <ExcelImport onImport={(rows) => void importRows(rows)} />
           </section>
-        ) : null}
+        ) : <ExcelImport onImport={(rows) => void importRows(rows)} />}
       </div>
       <div className="op-area-today">
         <Today
